@@ -162,6 +162,7 @@ body{
 
 .children{display:grid;overflow:hidden}
 .children[hidden]{display:none}
+.leaf[hidden]{display:none}
 
 /* ---------- Feuilles (fiches) ---------- */
 .leaf{

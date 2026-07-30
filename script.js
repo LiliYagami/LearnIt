@@ -498,6 +498,7 @@ function buildEpreuvesTree() {
       leaf.className = 'leaf no-check';
       leaf.dataset.bloc = bloc.id;
       leaf.dataset.ep = ep.id;
+      leaf.dataset.search = (bloc.label + ' ' + ep.label).toLowerCase();
       leaf.innerHTML =
         '<span class="label">' + esc(ep.label) + '</span>' +
         (tagText ? '<span class="epreuve-tag">' + esc(tagText) + '</span>' : '');
@@ -509,6 +510,40 @@ function buildEpreuvesTree() {
     wrap.appendChild(body);
     treeEp.appendChild(wrap);
   });
+}
+
+function filterEpreuves(query) {
+  const q = query.trim().toLowerCase();
+  const treeEp = el('treeEpreuves');
+  const sections = treeEp.querySelectorAll('.section');
+
+  const stale = treeEp.querySelector('.no-result');
+  if (stale) stale.remove();
+
+  if (!q) {
+    sections.forEach(s => { s.hidden = false; });
+    treeEp.querySelectorAll('.leaf').forEach(l => { l.hidden = false; });
+    return;
+  }
+
+  let anyVisible = false;
+  sections.forEach(section => {
+    let sectionHit = false;
+    section.querySelectorAll('.leaf').forEach(leaf => {
+      const hit = leaf.dataset.search.includes(q);
+      leaf.hidden = !hit;
+      if (hit) sectionHit = true;
+    });
+    section.hidden = !sectionHit;
+    if (sectionHit) anyVisible = true;
+  });
+
+  if (!anyVisible) {
+    const p = document.createElement('p');
+    p.className = 'no-result';
+    p.textContent = 'Aucune épreuve ne correspond.';
+    treeEp.appendChild(p);
+  }
 }
 
 async function openEpreuve(blocId, epId) {
@@ -583,6 +618,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   el('tabCours').addEventListener('click', () => switchTab('cours'));
   el('tabEpreuves').addEventListener('click', () => switchTab('epreuves'));
+  el('searchEp').addEventListener('input', (e) => filterEpreuves(e.target.value));
   el('backBtnEp').addEventListener('click', () => {
     document.body.classList.remove('reading-ep');
     window.scrollTo({ top: 0, behavior: 'smooth' });
