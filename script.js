@@ -1,7 +1,8 @@
 /* ============================================================
    LearnIt — script.js
-   1. Stockage       2. Arbre       3. Progression
-   4. Lecteur        5. Markdown    6. Init
+   1. Stockage       2. Arbre          3. Progression
+   4. Lecteur        5. Markdown       6. Recherche
+   7. Épreuves       8. Init
    ============================================================ */
 
 /* ==================== 1. STOCKAGE ==================== */
@@ -148,11 +149,11 @@ function toggle(id, head, body) {
 }
 
 function setAll(open) {
-  document.querySelectorAll('.node').forEach(n => {
+  treeEl.querySelectorAll('.node').forEach(n => {
     n.classList.toggle('open', open);
     n.setAttribute('aria-expanded', String(open));
   });
-  document.querySelectorAll('.children').forEach(c => { c.hidden = !open; });
+  treeEl.querySelectorAll('.children').forEach(c => { c.hidden = !open; });
   opened = new Set();
   if (open) {
     CURRICULUM.forEach(s => { opened.add(s.id); s.modules.forEach(m => opened.add(m.id)); });
@@ -175,7 +176,7 @@ function toggleDone(id, force) {
 
 function refresh() {
   /* feuilles */
-  document.querySelectorAll('.leaf').forEach(leaf => {
+  treeEl.querySelectorAll('.leaf').forEach(leaf => {
     const isDone = done.has(leaf.dataset.id);
     leaf.classList.toggle('done', isDone);
     leaf.querySelector('.check').setAttribute('aria-checked', String(isDone));
@@ -240,7 +241,7 @@ async function openFile(id) {
   current = id;
   Store.set(KEY_LAST, id);
 
-  document.querySelectorAll('.leaf').forEach(l =>
+  treeEl.querySelectorAll('.leaf').forEach(l =>
     l.classList.toggle('active', l.dataset.id === id));
 
   el('crumb').textContent = section.label + ' / ' + module.label + ' / ' + file.label;
@@ -416,15 +417,15 @@ function mdToHtml(md) {
 
 function filterTree(query) {
   const q = query.trim().toLowerCase();
-  const sections = document.querySelectorAll('.section');
+  const sections = treeEl.querySelectorAll('.section');
 
   const stale = treeEl.querySelector('.no-result');
   if (stale) stale.remove();
 
   if (!q) {
     sections.forEach(s => { s.hidden = false; });
-    document.querySelectorAll('.leaf').forEach(l => { l.hidden = false; });
-    document.querySelectorAll('.node').forEach(n => {
+    treeEl.querySelectorAll('.leaf').forEach(l => { l.hidden = false; });
+    treeEl.querySelectorAll('.node').forEach(n => {
       n.hidden = false;
       const body = n.nextElementSibling;
       if (body && body.classList.contains('children')) {
@@ -466,11 +467,126 @@ function filterTree(query) {
   }
 }
 
-/* ==================== 7. INIT ==================== */
+/* ==================== 7. BANQUE D'ÉPREUVES ==================== */
+/* Vue séparée de l'arbre de cours : liste par bloc officiel (Tronc Commun /
+   Spécialité / EPP), énoncé affiché en premier, corrigé masqué jusqu'à clic. */
+
+let currentEpreuve = null;
+
+function buildEpreuvesTree() {
+  const treeEp = el('treeEpreuves');
+  treeEp.innerHTML = '';
+
+  EPREUVES.forEach(bloc => {
+    const wrap = document.createElement('div');
+    wrap.className = 'section';
+
+    const head = document.createElement('div');
+    head.className = 'node section-node open';
+    head.innerHTML =
+      '<span class="ico">' + bloc.icon + '</span>' +
+      '<span class="name">' + esc(bloc.label) + '</span>' +
+      '<span class="badge">' + bloc.epreuves.length + '</span>';
+
+    const body = document.createElement('div');
+    body.className = 'children';
+
+    bloc.epreuves.forEach(ep => {
+      const tagText = [ep.annee, ep.duree].filter(Boolean).join(' · ');
+      const leaf = document.createElement('button');
+      leaf.type = 'button';
+      leaf.className = 'leaf no-check';
+      leaf.dataset.bloc = bloc.id;
+      leaf.dataset.ep = ep.id;
+      leaf.innerHTML =
+        '<span class="label">' + esc(ep.label) + '</span>' +
+        (tagText ? '<span class="epreuve-tag">' + esc(tagText) + '</span>' : '');
+      leaf.addEventListener('click', () => openEpreuve(bloc.id, ep.id));
+      body.appendChild(leaf);
+    });
+
+    wrap.appendChild(head);
+    wrap.appendChild(body);
+    treeEp.appendChild(wrap);
+  });
+}
+
+async function openEpreuve(blocId, epId) {
+  const bloc = EPREUVES.find(b => b.id === blocId);
+  const ep = bloc && bloc.epreuves.find(e => e.id === epId);
+  if (!ep) return;
+
+  currentEpreuve = ep;
+  document.querySelectorAll('#treeEpreuves .leaf').forEach(l =>
+    l.classList.toggle('active', l.dataset.bloc === blocId && l.dataset.ep === epId));
+
+  el('crumbEp').textContent = bloc.label + ' / ' + ep.label;
+  document.body.classList.add('reading-ep');
+  el('docEp').innerHTML = '<p class="empty-state">Chargement…</p>';
+
+  try {
+    const res = await fetch(ep.enonce, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const text = await res.text();
+    el('docEp').innerHTML = text.trim() ? mdToHtml(text) : emptyFile({ path: ep.enonce });
+  } catch (err) {
+    el('docEp').innerHTML = (location.protocol === 'file:')
+      ? serverHint()
+      : missingFile({ path: ep.enonce });
+  }
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn-reveal';
+  btn.textContent = 'Afficher le corrigé';
+  btn.addEventListener('click', () => revealCorrige(ep), { once: true });
+  el('docEp').appendChild(btn);
+
+  el('readerEp').scrollTop = 0;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function revealCorrige(ep) {
+  const block = document.createElement('div');
+  block.className = 'corrige-block';
+  block.innerHTML = '<p class="empty-state">Chargement…</p>';
+  el('docEp').appendChild(block);
+
+  try {
+    const res = await fetch(ep.corrige, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const text = await res.text();
+    block.innerHTML = text.trim() ? mdToHtml(text) : emptyFile({ path: ep.corrige });
+  } catch (err) {
+    block.innerHTML = (location.protocol === 'file:')
+      ? serverHint()
+      : missingFile({ path: ep.corrige });
+  }
+}
+
+function switchTab(target) {
+  const isCours = target === 'cours';
+  el('viewCours').hidden = !isCours;
+  el('viewEpreuves').hidden = isCours;
+  el('tabCours').classList.toggle('active', isCours);
+  el('tabEpreuves').classList.toggle('active', !isCours);
+  el('tabCours').setAttribute('aria-pressed', String(isCours));
+  el('tabEpreuves').setAttribute('aria-pressed', String(!isCours));
+}
+
+/* ==================== 8. INIT ==================== */
 
 document.addEventListener('DOMContentLoaded', () => {
   buildTree();
   refresh();
+  buildEpreuvesTree();
+
+  el('tabCours').addEventListener('click', () => switchTab('cours'));
+  el('tabEpreuves').addEventListener('click', () => switchTab('epreuves'));
+  el('backBtnEp').addEventListener('click', () => {
+    document.body.classList.remove('reading-ep');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 
   el('search').addEventListener('input', (e) => filterTree(e.target.value));
   el('expandAll').addEventListener('click', () => { el('search').value = ''; filterTree(''); setAll(true); });

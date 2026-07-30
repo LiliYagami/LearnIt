@@ -1,14 +1,60 @@
 # Exercice — Formulaire d'inscription et recherche (CRUD)
 
-*Sujet type EPP : inscription d'un candidat, puis recherche par filière.*
+*Énoncé officiel (Spécimen EPP 2017, `Epreuve/G9`) — c'est le sujet exact dont
+`Epreuve/PDFs/Rapports/document_31.pdf` fournit le corrigé type.*
 
 ## Énoncé
 
-1. Créez un formulaire HTML (nom, prénom, date de naissance, ville, sexe, filière — liste
-   déroulante SIL/RIT/AGE/AGRO) qui s'auto-poste et enregistre le candidat dans la table
-   `candidat(id, nom, prenom, datnais, ville, sexe, codfil)`.
-2. Créez un second formulaire qui recherche et affiche, dans un tableau HTML, tous les candidats
-   d'une filière choisie dans une liste déroulante.
+Pour permettre les inscriptions en ligne à l'examen, on désire créer une interface simplifiée
+d'un site web dynamique permettant :
+- l'enregistrement des candidats,
+- la recherche des candidats inscrits dans une filière.
+
+**I. Base de données** — sous MySQL, créez la base `examen` avec les tables (identifiant candidat
+auto-incrémenté) :
+```
+CANDIDAT (id_cand, Nom, Prenom, Datnais, ville, sexe, #codfil)
+FILIERE  (codfil, nomfil)
+```
+
+Jeu d'essai — table `FILIERE` :
+
+| codfil | nomfil |
+|---|---|
+| SIL | Systèmes Informatiques et Logiciels |
+| RIT | Réseaux Informatiques et Télécommunications |
+| AGE | Administration et gestion des entreprises |
+| AGRO | Agronomie |
+
+Jeu d'essai — table `CANDIDAT` :
+
+| id_cand | Nom | Prenom | Datnais | ville | sexe | codfil |
+|---|---|---|---|---|---|---|
+| 1 | ADIMI | Jean | 10/08/97 | Cotonou | M | SIL |
+| 2 | SOGLO | Bernard | 12/09/94 | Porto-Novo | M | RIT |
+| 3 | DOSSOU | Brice | 04/12/95 | Cotonou | M | AGRO |
+| 4 | CHABI SIKA | Éric | 25/11/93 | Parakou | M | SIL |
+| 5 | DOSSOU | Chantal | 18/02/94 | Abomey | F | SIL |
+| 6 | ZINSOU | Jules | 21/08/96 | Ouidah | M | SIL |
+| 7 | ALAO | Mariam | 30/04/96 | Porto-Novo | F | AGE |
+| 8 | CHABI SIKA | Juliette | 10/05/96 | Bohicon | F | SIL |
+
+**II. Pages web** — dans un dossier `SITE` :
+1. `connexion.inc.php` (voir `exercices/01_bases`).
+2. `saisie.html`/`inscription.php` : formulaire nom/prénom/date de naissance/ville/sexe/filière ;
+   au clic sur *Enregistrer*, affiche « nom, prénom et filière sont obligatoires » ou
+   « enregistrement effectué avec succès ».
+3. `recherche.html`/`recherche.php` : liste déroulante de filière + bouton *OK* ; affiche un
+   tableau des candidats de la filière choisie, ou « Indiquez la filière svp » si le champ est
+   vide.
+4. `menu.html` : liens *Inscription* → `inscription.html`, *Liste des candidats* → `recherche.html`.
+5. `info.html` : bandeau d'en-tête (République du Bénin, MESRS, Direction Générale de
+   l'Enseignement Supérieur) — voir `02_Programmation/HTML_CSS_Bootstrap`.
+6. `index.html` : jeu de cadres à 3 cadres (info.html / menu.html / inscription.html par défaut,
+   puis recherche.html au clic) — voir `02_Programmation/HTML_CSS_Bootstrap/exercices/01_html`.
+
+*(Cette fiche traite les points 2 et 3 — CRUD candidats. Les points 4-6, navigation par cadres,
+sont traités dans `HTML_CSS_Bootstrap`.)*
 
 ## Corrigé
 

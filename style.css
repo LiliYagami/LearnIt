@@ -88,6 +88,19 @@ body{
 .stat-number{display:block;font-size:26px;font-weight:700;color:var(--accent);line-height:1.2}
 .stat-label{font-size:12px;color:var(--muted)}
 
+/* ============================ TABS ============================ */
+.tabs{
+  max-width:1500px;margin:14px auto 0;padding:0 28px;
+  display:flex;gap:8px;flex-wrap:wrap;
+}
+.tab-btn{
+  font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
+  background:var(--bg-soft);border:1px solid var(--line);color:var(--muted);
+  padding:8px 16px;border-radius:8px 8px 0 0;transition:.2s;
+}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--accent);border-color:var(--accent);background:var(--bg-raise)}
+
 /* ============================ APP LAYOUT ============================ */
 .app{
   max-width:1500px;width:100%;margin:18px auto 0;padding:0 28px 24px;
@@ -121,7 +134,7 @@ body{
 
 .section{margin-bottom:2px}
 .node{
-  display:flex;align-items:center;gap:8px;width:100%;
+  display:flex;align-items:center;gap:8px;width:100%;min-width:0;
   font:inherit;text-align:left;cursor:pointer;
   background:transparent;border:0;color:inherit;
   padding:6px 8px;border-radius:7px;transition:background .15s;
@@ -152,7 +165,7 @@ body{
 
 /* ---------- Feuilles (fiches) ---------- */
 .leaf{
-  display:flex;align-items:center;gap:8px;width:100%;
+  display:flex;align-items:center;gap:8px;width:100%;min-width:0;
   font:inherit;text-align:left;cursor:pointer;
   background:transparent;border:0;color:var(--muted);
   padding:5px 8px 5px 34px;border-radius:7px;font-size:13px;
@@ -168,7 +181,7 @@ body{
 .leaf .check:hover{border-color:var(--accent)}
 .leaf.done .check{background:var(--green);border-color:var(--green);color:#0d1117}
 .leaf.done .label{color:var(--dim);text-decoration:line-through;text-decoration-color:var(--line)}
-.leaf .label{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leaf .label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .leaf .tag{
   font-size:9.5px;letter-spacing:.4px;text-transform:uppercase;
   color:var(--dim);border:1px solid var(--line);
@@ -177,6 +190,7 @@ body{
 .leaf .tag[data-type="exo"]{color:var(--amber);border-color:rgba(210,153,34,.35)}
 .leaf .tag[data-type="correction"]{color:var(--green);border-color:rgba(63,185,80,.3)}
 .leaf .tag[data-type="fiche"]{color:var(--accent);border-color:rgba(79,195,247,.3)}
+.leaf.no-check{padding-left:14px}
 
 .no-result{padding:14px;color:var(--dim);font-size:13px;text-align:center}
 
@@ -272,6 +286,36 @@ body{
 .doc th{background:var(--bg-raise);font-weight:650;color:var(--text)}
 .doc tbody tr:nth-child(even){background:rgba(255,255,255,.017)}
 
+/* ============================ BANQUE D'ÉPREUVES ============================ */
+/* Structure dédiée (pas .sidebar/.reader) pour ne pas interférer avec le
+   toggle mobile de la vue Cours, qui se base sur ces classes précises. */
+.sidebar-ep{
+  background:var(--bg-soft);border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;
+  position:sticky;top:96px;
+  max-height:calc(100vh - 120px);display:flex;flex-direction:column;
+}
+.epreuve-intro{padding:12px;color:var(--muted);font-size:12.5px;border-bottom:1px solid var(--line)}
+.reader-ep{
+  background:var(--bg-soft);border:1px solid var(--line);
+  border-radius:var(--radius);min-height:60vh;overflow:hidden;
+}
+.epreuve-tag{
+  font-size:10.5px;color:var(--dim);border:1px solid var(--line);
+  padding:1px 6px;border-radius:4px;flex:none;margin-left:6px;
+}
+.btn-reveal{
+  display:block;margin:26px 0 0;font:inherit;font-size:13px;font-weight:600;cursor:pointer;
+  background:transparent;border:1px solid var(--accent);color:var(--accent);
+  padding:8px 16px;border-radius:7px;transition:.2s;
+}
+.btn-reveal:hover{background:rgba(79,195,247,.12)}
+.corrige-block{margin-top:22px;padding-top:22px;border-top:2px dashed var(--line)}
+.corrige-block::before{
+  content:"Corrigé";display:inline-block;margin-bottom:12px;
+  font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--green);
+}
+
 /* ============================ FOOTER ============================ */
 .footer{
   border-top:1px solid var(--line);
@@ -284,14 +328,17 @@ body{
 /* ============================ RESPONSIVE ============================ */
 @media (max-width:1000px){
   .app{grid-template-columns:1fr;padding:0 16px 20px}
-  .sidebar{position:static;max-height:none}
+  .sidebar,.sidebar-ep{position:static;max-height:none}
   .stats{padding:0 16px;grid-template-columns:repeat(4,1fr);gap:8px}
   .header{padding:14px 16px}
+  .tabs{padding:0 16px}
   .footer{padding:14px 16px}
 
-  /* Mode lecture : on masque l'arbre quand une fiche est ouverte */
+  /* Mode lecture : on masque la liste quand une fiche/épreuve est ouverte */
   body.reading .sidebar{display:none}
   body:not(.reading) .reader{display:none}
+  body.reading-ep .sidebar-ep{display:none}
+  body:not(.reading-ep) .reader-ep{display:none}
   .btn-back{
     display:inline-block;font:inherit;font-size:12.5px;cursor:pointer;flex:none;
     background:transparent;border:1px solid var(--line);color:var(--muted);

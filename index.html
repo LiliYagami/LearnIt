@@ -29,6 +29,15 @@
   </div>
 </header>
 
+<!-- ========== ONGLETS ========== -->
+<nav class="tabs" aria-label="Navigation principale">
+  <button type="button" class="tab-btn active" id="tabCours" aria-pressed="true">📚 Cours</button>
+  <button type="button" class="tab-btn" id="tabEpreuves" aria-pressed="false">📝 Banque d'épreuves</button>
+</nav>
+
+<!-- ========== VUE COURS ========== -->
+<div id="viewCours">
+
 <!-- ========== STATS ========== -->
 <section class="stats" aria-label="Statistiques">
   <div class="stat-card">
@@ -84,6 +93,36 @@
   </main>
 
 </div>
+</div>
+
+<!-- ========== VUE ÉPREUVES ========== -->
+<div class="app" id="viewEpreuves" hidden>
+
+  <!-- Colonne gauche : liste des épreuves par bloc -->
+  <aside class="sidebar-ep" id="sidebarEp">
+    <p class="epreuve-intro">Sujets d'examens SIL, classés par bloc officiel (MESRS/DGES/DEPES).</p>
+    <nav class="tree" id="treeEpreuves" aria-label="Banque d'épreuves"></nav>
+  </aside>
+
+  <!-- Colonne droite : énoncé puis corrigé -->
+  <main class="reader-ep" id="readerEp">
+    <div class="reader-bar">
+      <button type="button" class="btn-back" id="backBtnEp" aria-label="Retour à la liste">← Liste</button>
+      <div class="reader-meta">
+        <span class="reader-crumb" id="crumbEp">Aucune épreuve ouverte</span>
+      </div>
+    </div>
+
+    <article class="doc" id="docEp">
+      <div class="empty-state">
+        <h2>Choisis une épreuve</h2>
+        <p>Sélectionne un sujet dans la liste à gauche. L'énoncé s'affiche d'abord ; le corrigé
+        reste masqué jusqu'à ce que tu cliques pour le révéler.</p>
+      </div>
+    </article>
+  </main>
+
+</div>
 
 <!-- ========== FOOTER ========== -->
 <footer class="footer">
@@ -92,6 +131,7 @@
 </footer>
 
 <script src="data.js"></script>
+<script src="epreuves.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
