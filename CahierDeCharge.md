@@ -187,22 +187,25 @@ pas du contenu pédagogique SQL/BDD, qui relève de la Phase 2.)*
 - [ ] 3.4 Étendre le `Store` (`localStorage`) si nécessaire pour stocker, en plus de la
       progression de lecture actuelle, les résultats des tests passés (Phase 4).
 
-### Phase 4 — Module « Épreuves » et amélioration de l'interface
+### Phase 4 — Module « Épreuves » et amélioration de l'interface ✅ pour l'essentiel, le 2026-07-30
 
-- [ ] 4.1 Définir le contenu d'une « épreuve » : pas un simple lien vers un PDF scanné, mais une
-      fiche structurée (énoncé reformaté en Markdown par dossier, barème/attentes, corrigé),
-      produite à partir du travail de la Phase 2.
-- [ ] 4.2 Ajouter le type `epreuve` au rendu de l'arbre (`script.js`/`data.js`, Phase 3.2) avec un
-      regroupement propre (par bloc Tronc commun / Spécialité / EPP, cf table ECUE) plutôt que
-      noyé dans l'arborescence thématique actuelle.
-- [ ] 4.3 Ajouter un mode « passer un test » dans le lecteur : afficher l'énoncé, masquer le
-      corrigé jusqu'à une action explicite de l'utilisateur (point ouvert : minuterie ou non —
-      cf § 3 Points ouverts).
-- [ ] 4.4 Permettre au lecteur d'afficher aussi des PDF/images (actuellement `openFile()` ne sait
-      `fetch()` que du texte Markdown ; les scans de `Epreuve/` ne sont pas consultables depuis
-      l'app), au moins pour les pièces jointes d'une épreuve (annexes, schémas).
-- [ ] 4.5 Ajouter un filtre par type de fiche (cours / exo / correction / épreuve) en complément
-      de la recherche texte déjà existante.
+- [x] 4.1 Contenu d'une épreuve défini : `enonce.md` + `corrige.md` par dossier sous
+      `08_Banque_Epreuves/`, retranscrits en Markdown à partir des scans (pas de lien PDF brut).
+- [x] 4.2 *(révisé pendant la Phase 4, décision utilisateur)* — au lieu d'un type `epreuve` dans
+      l'arbre existant, un **second onglet séparé** (« 📝 Banque d'épreuves ») a été créé, avec
+      son propre fichier de données (`epreuves.js`, structure `EPREUVES` indépendante de
+      `CURRICULUM`) et son propre arbre, regroupé par bloc officiel (Tronc Commun / Spécialité /
+      EPP). Voir § 5 pour le détail du choix et les bugs latents corrigés au passage.
+- [x] 4.3 Mode « passer un test » implémenté : l'énoncé s'affiche d'abord, un bouton « Afficher
+      le corrigé » réverle le corrigé à la demande (pas de minuterie — cf points ouverts, tranché
+      en faveur de la simplicité pour ce premier jet).
+- [ ] 4.4 Toujours **pas fait** : le lecteur (cours et épreuves) ne sait afficher que du Markdown
+      via `fetch()` — les PDF/images bruts de `Epreuve/G*` restent non consultables depuis l'app.
+      Sans objet pour les 20 épreuves déjà retranscrites (elles sont en Markdown), mais reste une
+      limite si on veut un jour montrer un scan/schéma d'origine directement dans l'app.
+- [ ] 4.5 Pas de filtre par type ni de recherche sur l'onglet Épreuves (contrairement à l'onglet
+      Cours) — non implémenté dans ce premier jet, faute de besoin immédiat vu le nombre encore
+      restreint d'épreuves (20).
 
 ---
 
@@ -225,5 +228,25 @@ Phase 0 (sécurité git)
 - Pour l'OCR du reliquat réel (19 PDF de `PDFs/` racine, Phase 2.3) : la méthode manuelle
   page-par-page déjà utilisée pour `document_31.pdf` reste réaliste à ce volume — à confirmer
   plutôt que d'installer Tesseract, sauf si le corpus s'agrandit encore.
-- Le mode « passer un test » (Phase 4.3) doit-il être chronométré/noté (fidèle aux durées
-  officielles 3h/4h), ou rester un simple mode lecture d'énoncé + révélation du corrigé ?
+- ~~Le mode « passer un test » doit-il être chronométré/noté ?~~ Tranché pour ce premier jet :
+  non, simple révélation du corrigé à la demande (voir Phase 4.3).
+
+## 5. Bilan de la Banque d'épreuves (26 fichiers G1…G25 → 20 retranscrits, 2026-07-30)
+
+- **5 fichiers exclus** de la retranscription car doublons de contenu déjà traité ailleurs :
+  `G2`/`G5`/`G14` (doublons de `document_31.pdf`/`retranscription_epreuves_SIL_p13_20.pdf`,
+  déjà utilisés en Phase 2), `G9` (énoncé officiel exact du corrigé EPP déjà en place — a servi à
+  enrichir `PHP_MySQL/exercices/02_CRUD`), `G12` (doublon de `G6`).
+- **20 épreuves retranscrites** (`enonce.md` + `corrige.md` sous `08_Banque_Epreuves/`) : 9 en
+  Tronc Commun, 6 en Spécialité, 5 en EPP (dont 2 Laravel, inclus par décision utilisateur malgré
+  l'absence de module Laravel dans le cursus actuel).
+- **Deux bugs latents du CSS/JS existant corrigés** au passage, révélés par l'ajout du second
+  arbre (voir commit dédié) : `.leaf`/`.node` utilisés comme *grid items* sans `min-width:0`
+  (empêchait l'ellipsis de fonctionner sur les libellés longs), et plusieurs fonctions de
+  `script.js` (`refresh`, `setAll`, `filterTree`, `openFile`) qui utilisaient des sélecteurs
+  DOM globaux (`.leaf`, `.node`, `.section`, `.children`) au lieu d'être scopées à `#tree` —
+  invisible tant qu'il n'existait qu'un seul arbre sur la page.
+- **Incohérences des documents sources signalées dans les corrigés plutôt que masquées** :
+  option QCM contradictoire sur le XNOR (`G22`), énoncé incomplet sur la capacité disque
+  (`G1`), octet IP invalide (`>255`, `G25`), adresse MAC tronquée et adresses réseau
+  incohérentes dans un même exercice (`G25`), schémas absents du texte scanné (`G25`, `G10`).
