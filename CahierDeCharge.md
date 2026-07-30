@@ -1,0 +1,204 @@
+# Cahier des charges — Rééquilibrage du projet LearnIt
+
+Document de cadrage produit à partir d'une analyse complète du dépôt (arborescence de cours,
+application web, archive `Epreuve/`) et de la lecture du document officiel
+`Epreuve/PDFs/Rapports/document_31.pdf`. Il découpe en étapes et sous-étapes le travail à mener
+pour atteindre l'objectif : **un projet équilibré, sans fichiers redondants ni mal placés, dont
+le contenu pédagogique s'appuie sur le référentiel officiel du ministère, et dont l'application
+permet de présenter des épreuves / faire passer des tests à partir de ce corpus.**
+
+---
+
+## 0. Constat de départ (chiffré, vérifié le 2026-07-30)
+
+### 0.1 Contenu pédagogique (`00_Accueil` … `07_Cheatsheets`)
+- 65 fichiers `.md` référencés au total, **quasiment tous vides (0 octet)**.
+- Désynchronisation connue entre `data.js` et le disque (5 fichiers déclarés mais inexistants,
+  2 fichiers existants mais non déclarés) — déjà documentée dans `CLAUDE.md`.
+
+### 0.2 Archive `Epreuve/`
+| Emplacement | Contenu | Volume |
+|---|---|---|
+| `G1` … `G25` | Scans/photos de copies et sujets d'examens, non triés | 163 fichiers (135 photos `.jpg`, 26 PDF) |
+| `PDFs/` (racine) | PDF nommés par établissement/type d'épreuve (ATO, ESSF, ESEP, examens nationaux…) | 20 PDF |
+| `PDFs/Rapports/` | Synthèses déjà produites à partir du corpus brut | 4 fichiers |
+
+- **1 doublon exact confirmé** (même empreinte MD5) : `G24/IMG-20260710-WA0051.jpg` ==
+  `G5/IMG-20260710-WA0051.jpg`. D'autres quasi-doublons (rescans du même sujet sous un autre nom)
+  sont probables entre `G1…G25` et `PDFs/` racine mais n'ont pas pu être vérifiés (PDF scannés,
+  pas de contenu textuel comparable automatiquement).
+- Sur les 4 fichiers de `PDFs/Rapports/` :
+  - `Cours_Complet_SIL_Officiel.pdf`, `Rapport_Revision_SIL.pdf`, `Rapport_Revision_notions_SIL.pdf`
+    contiennent déjà du texte exploitable (couche texte présente) — ce sont des synthèses déjà
+    rédigées à partir du corpus brut, alignées sur le référentiel officiel.
+  - `document_31.pdf` (24 pages) est un **scan image sans couche texte** ; il a fallu le
+    rasteriser page par page (PowerShell + API WinRT `Windows.Data.Pdf`, `pdftotext` seul ne
+    donnant rien) pour le lire. C'est le document officiel du ministère (voir § 1).
+- Pas de dépôt Git : aucune sécurité contre une suppression accidentelle pendant le nettoyage.
+
+---
+
+## 1. Ce que dit le document officiel (`document_31.pdf`)
+
+Émetteur : **MESRS/DGES/DEPES** (Ministère de l'Enseignement Supérieur — Direction Générale de
+l'Enseignement Supérieur — Direction des Examens et Concours), **Sous-commission Système
+Informatique et Logiciels (SIL)**. Contenu : rapport de sous-commission, spécimens d'épreuves et
+corrigés types, matières à retenir et format.
+
+### 1.1 Table officielle des matières (ECUE) — filière SIL
+
+| Bloc | Code | Intitulé |
+|---|---|---|
+| Tronc commun (3h) | CE 2101 | Architecture du micro-ordinateur |
+| Tronc commun | NEB 2103 | Bureautique (Tableur) |
+| Tronc commun | RIM 2144 | Réseaux informatiques et maintenance (TIR1) |
+| Spécialité (4h) | ANA 2134 | Analyse informatique (MERISE 2) |
+| Spécialité | GLO 2135 | Génie logiciel (UML) |
+| Spécialité | SSI 2102 | Systèmes d'information (Bases de données) |
+| Spécialité | POO 2135 | Programmation Orientée Objet |
+| Spécialité | RSE 2135 | Réseaux et systèmes d'exploitation (Téléinformatique et réseaux) |
+| Épreuve Pratique (EPP) | PRF 2142 | Professionnalisation (intro. programmation Web et génie logiciel) |
+| EPP | IRX 2134 | Internet et réseaux (Programmation Web 2) |
+| EPP | SSI 2134 | Bases de données 2, SQL Serveur |
+
+### 1.2 Format des épreuves
+- **Tronc commun** : 3 dossiers indépendants (Architecture / Bureautique / Réseaux).
+- **Spécialité** : étude de cas métier globale en 4 dossiers (Modélisation UML → Bases de
+  données/SQL → Programmation Orientée Objet → Téléinformatique et Réseaux).
+- **EPP** : développement web complet (base MySQL, script `connexion.inc.php`, formulaires
+  HTML/PHP en POST, restitution en tableau HTML, navigation par `<frameset>`) — un corrigé type
+  complet est fourni dans le document (candidat/inscription/recherche/menu).
+- Attentes des correcteurs (reprises dans les rapports de synthèse déjà produits) : rigueur
+  syntaxique stricte, double compétence conception/mise en œuvre, précision des calculs réseau.
+
+### 1.3 Correspondance avec l'arborescence LearnIt existante
+
+| Code ministère | Dossier LearnIt actuel |
+|---|---|
+| CE 2101 | `01_Fondamentaux/Architecture` |
+| NEB 2103 | `05_Outils_Methodes/Excel` |
+| RIM 2144 | `04_Reseaux_Systemes/Reseaux` |
+| ANA 2134 | `01_Fondamentaux/MERISE` |
+| GLO 2135 | `01_Fondamentaux/UML` |
+| SSI 2102 / SSI 2134 | `03_Donnees/BDD_SSI` + `03_Donnees/SQL` |
+| POO 2135 | `02_Programmation/POO` |
+| RSE 2135 | `04_Reseaux_Systemes/Systemes` (+ `Linux`) |
+| PRF 2142 / IRX 2134 | `02_Programmation/HTML_CSS_Bootstrap` + `02_Programmation/PHP_MySQL` |
+
+→ L'arborescence actuelle est déjà globalement bien alignée sur le référentiel officiel : le
+travail est surtout un travail de **remplissage** et de **structuration fine** (dossiers
+d'épreuve), pas de refonte de la taxonomie.
+
+---
+
+## 2. Découpage du travail en phases
+
+### Phase 0 — Filet de sécurité (préalable, bloquant)
+- [ ] 0.1 Initialiser un dépôt Git local (`git init`) et committer l'état actuel tel quel, avant
+      toute suppression ou réorganisation.
+- [ ] 0.2 Convenir d'une règle simple : un commit par sous-étape ci-dessous, pour pouvoir revenir
+      en arrière facilement.
+
+### Phase 1 — Nettoyage et rééquilibrage du dépôt
+- [ ] 1.1 Corriger les 5 fichiers déclarés dans `data.js` mais absents du disque, et intégrer les
+      2 fichiers orphelins (`BDD_SSI/exercices/04_sous_requetes/exo.md`, `06_Projets/README.md`)
+      — liste exacte dans `CLAUDE.md`.
+- [ ] 1.2 Supprimer le doublon confirmé (`G24/IMG-20260710-WA0051.jpg` ou `G5/...`, garder une
+      seule copie).
+- [ ] 1.3 Revue manuelle ciblée des 20 PDF de `PDFs/` racine face aux 26 PDF de `G1…G25` pour
+      repérer d'éventuels rescans du même sujet sous des noms différents (pas automatisable sans
+      OCR complet, cf Phase 2.1) ; fusionner ou supprimer les doublons trouvés.
+- [ ] 1.4 Clarifier et documenter le rôle de chaque sous-dossier de `Epreuve/` (`G1…G25` = vrac
+      brut non trié, `PDFs/` = corpus curé par établissement, `PDFs/Rapports/` = synthèses déjà
+      exploitées) pour éviter que de nouveaux fichiers soient déposés au mauvais endroit.
+- [ ] 1.5 Décider du sort des fichiers `.md` à 0 octet qui ne sont pas des cours à écrire mais des
+      restes de scaffold sans contenu prévu (ex. README vides de `06_Projets`) : les remplir
+      (Phase 2/3) ou les retirer s'ils ne correspondent à aucun contenu prévu.
+- [ ] 1.6 Mettre à jour `CLAUDE.md` avec les décisions prises (nomenclature `Epreuve/`, état post-nettoyage).
+
+### Phase 2 — Exploitation du corpus ministériel pour remplir les fiches de cours
+- [ ] 2.1 Traiter en priorité les 4 fichiers déjà exploitables texte/synthèse
+      (`Cours_Complet_SIL_Officiel.pdf`, `Rapport_Revision_SIL.pdf`,
+      `Rapport_Revision_notions_SIL.pdf`, `retranscription_epreuves_SIL_p13_20.pdf`) : répartir
+      leur contenu déjà rédigé dans les `cours.md` / `exercices/exoN.md` /
+      `corrections/exoN_correction.md` correspondants, selon la table de correspondance du § 1.3.
+- [ ] 2.2 Intégrer `document_31.pdf` comme référence normative : la table ECUE (§1.1) et le
+      format des épreuves (§1.2) servent de plan-type pour chaque module ; le corrigé EPP fourni
+      (inscription/recherche/menu en PHP) peut devenir l'exercice de référence du module
+      PHP/MySQL.
+- [ ] 2.3 Pour le reste du corpus brut (163 fichiers `G1…G25` + 20 PDF racine, en grande partie
+      des scans image sans couche texte) : mettre en place un pipeline d'extraction.
+      - Outils manquants dans l'environnement actuel : `pdftoppm`/`tesseract`/ImageMagick absents ;
+        seul `pdftotext` (mingw64) est disponible et ne fonctionne que sur les PDF qui ont déjà
+        une couche texte.
+      - Solution de contournement déjà validée dans cette session : rasterisation via PowerShell
+        + API WinRT `Windows.Data.Pdf` (fonctionne sans dépendance externe sur Windows), puis
+        lecture visuelle page par page. Fonctionnel mais manuel/lent à grande échelle.
+      - Alternative à évaluer : installer Tesseract OCR pour automatiser la transcription des 135
+        photos et PDF scannés restants.
+- [ ] 2.4 Structurer chaque extraction selon le squelette de dossier déjà en place (`cours.md`,
+      `exercices/exoN.md`, `exercices/corrections/exoN_correction.md`, `ressources/liens.md`) —
+      pas de nouveau format à inventer.
+
+### Phase 3 — Refonte de la couche de données de l'application (le « BDD » applicatif)
+
+*(Portée clarifiée avec l'utilisateur : il s'agit de la structure de données technique de l'app,
+pas du contenu pédagogique SQL/BDD, qui relève de la Phase 2.)*
+
+- [ ] 3.1 Limites actuelles de `data.js` à corriger :
+      - tableau JS statique édité à la main, sans validation automatique de cohérence avec le
+        disque (cf script de vérification déjà donné dans `CLAUDE.md`, à intégrer dans le
+        processus plutôt qu'à lancer manuellement) ;
+      - aucun champ pour rattacher une fiche au référentiel ministère (code ECUE, durée
+        d'épreuve, numéro de dossier) ;
+      - aucun schéma pour un futur type de contenu « épreuve » (nécessaire pour la Phase 4).
+- [ ] 3.2 Étendre le schéma d'entrée de `CURRICULUM` (rester sur du JS statique, pas de build ni
+      de backend — cohérent avec l'existant) pour accueillir : `id`, `label`, `type` (`cours` /
+      `exo` / `correction` / `ressource` / `fiche` / **`epreuve`**), `path`, et en option
+      `ecue` (code ministère), `duree`, `dossier` (n° de dossier dans l'épreuve).
+- [ ] 3.3 Faire du script de vérification data ↔ disque (Phase 1.1) une étape systématique avant
+      tout ajout de contenu, pour que la désynchronisation actuelle ne se reproduise pas une fois
+      le volume de fiches multiplié par l'exploitation du corpus (Phase 2).
+- [ ] 3.4 Étendre le `Store` (`localStorage`) si nécessaire pour stocker, en plus de la
+      progression de lecture actuelle, les résultats des tests passés (Phase 4).
+
+### Phase 4 — Module « Épreuves » et amélioration de l'interface
+
+- [ ] 4.1 Définir le contenu d'une « épreuve » : pas un simple lien vers un PDF scanné, mais une
+      fiche structurée (énoncé reformaté en Markdown par dossier, barème/attentes, corrigé),
+      produite à partir du travail de la Phase 2.
+- [ ] 4.2 Ajouter le type `epreuve` au rendu de l'arbre (`script.js`/`data.js`, Phase 3.2) avec un
+      regroupement propre (par bloc Tronc commun / Spécialité / EPP, cf table ECUE) plutôt que
+      noyé dans l'arborescence thématique actuelle.
+- [ ] 4.3 Ajouter un mode « passer un test » dans le lecteur : afficher l'énoncé, masquer le
+      corrigé jusqu'à une action explicite de l'utilisateur (point ouvert : minuterie ou non —
+      cf § 3 Points ouverts).
+- [ ] 4.4 Permettre au lecteur d'afficher aussi des PDF/images (actuellement `openFile()` ne sait
+      `fetch()` que du texte Markdown ; les scans de `Epreuve/` ne sont pas consultables depuis
+      l'app), au moins pour les pièces jointes d'une épreuve (annexes, schémas).
+- [ ] 4.5 Ajouter un filtre par type de fiche (cours / exo / correction / épreuve) en complément
+      de la recherche texte déjà existante.
+
+---
+
+## 3. Ordre d'exécution recommandé
+
+```
+Phase 0 (sécurité git)
+   └─▶ Phase 1 (nettoyage dépôt)
+          └─▶ Phase 2.1 + 2.2 (exploiter ce qui est déjà lisible/déjà lu)
+                 └─▶ Phase 3 (schéma de données étendu)
+                        └─▶ Phase 4 (module épreuves + UI, consomme le nouveau schéma)
+                               └─▶ Phase 2.3 (OCR du reste du corpus brut, gros volume,
+                                    peut avancer en tâche de fond / par lots successifs)
+```
+
+## 4. Points ouverts (à trancher avant ou pendant la Phase 4)
+
+- Faut-il conserver les scans bruts de `G1…G25` une fois leur contenu retranscrit en Markdown, ou
+  les archiver/supprimer pour alléger le dépôt ?
+- Pour l'OCR du corpus restant (Phase 2.3) : accepter la méthode manuelle image par image déjà
+  utilisée pour `document_31.pdf` (fonctionnelle, mais lente sur 163 fichiers), ou installer un
+  outil OCR (Tesseract) pour l'automatiser ?
+- Le mode « passer un test » (Phase 4.3) doit-il être chronométré/noté (fidèle aux durées
+  officielles 3h/4h), ou rester un simple mode lecture d'énoncé + révélation du corrigé ?

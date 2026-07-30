@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnIt — Cahier de révision</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark">📚</span>
+      <div>
+        <h1>LearnIt</h1>
+        <p class="brand-sub">Cahier de révision</p>
+      </div>
+    </div>
+
+    <div class="progress-global">
+      <div class="progress-bar" role="progressbar" aria-label="Progression globale"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="globalBar">
+        <div class="progress-fill" id="globalFill"></div>
+      </div>
+      <span class="progress-label"><strong id="progressPercent">0%</strong> parcouru</span>
+    </div>
+  </div>
+</header>
+
+<!-- ========== STATS ========== -->
+<section class="stats" aria-label="Statistiques">
+  <div class="stat-card">
+    <span class="stat-number" id="statModules">0</span>
+    <span class="stat-label">Modules</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-number" id="statFiles">0</span>
+    <span class="stat-label">Fiches</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-number" id="statDone">0</span>
+    <span class="stat-label">Terminées</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-number" id="statRemaining">0</span>
+    <span class="stat-label">Restantes</span>
+  </div>
+</section>
+
+<!-- ========== APPLICATION ========== -->
+<div class="app" id="app">
+
+  <!-- Colonne gauche : arbre -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-tools">
+      <input type="search" id="search" class="search" placeholder="Filtrer (ex : sql, jointure…)" autocomplete="off">
+      <div class="sidebar-actions">
+        <button type="button" class="btn-ghost" id="expandAll">Tout ouvrir</button>
+        <button type="button" class="btn-ghost" id="collapseAll">Tout fermer</button>
+      </div>
+    </div>
+    <nav class="tree" id="tree" aria-label="Arbre d'apprentissage"></nav>
+  </aside>
+
+  <!-- Colonne droite : lecteur -->
+  <main class="reader" id="reader">
+    <div class="reader-bar">
+      <button type="button" class="btn-back" id="backBtn" aria-label="Retour à l'arbre">← Arbre</button>
+      <div class="reader-meta">
+        <span class="reader-crumb" id="crumb">Aucune fiche ouverte</span>
+      </div>
+      <button type="button" class="btn-done" id="doneBtn" hidden>Marquer comme terminée</button>
+    </div>
+
+    <article class="doc" id="doc">
+      <div class="empty-state">
+        <h2>Ouvre une fiche pour commencer</h2>
+        <p>Choisis un cours ou un exercice dans l'arbre à gauche. Il s'affichera ici, mis en forme.</p>
+        <p class="hint">Ce que tu coches est enregistré dans ce navigateur. La progression se recalcule seule.</p>
+      </div>
+    </article>
+  </main>
+
+</div>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <span>Dernière ouverture : <span id="updateDate"></span></span>
+  <button type="button" class="btn-ghost danger" id="resetBtn">Réinitialiser la progression</button>
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
