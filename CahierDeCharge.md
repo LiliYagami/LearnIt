@@ -131,15 +131,23 @@ d'épreuve), pas de refonte de la taxonomie.
       post-nettoyage, désync résolue, Git en place).
 
 ### Phase 2 — Exploitation du corpus ministériel pour remplir les fiches de cours
-- [ ] 2.1 Traiter en priorité les 4 fichiers déjà exploitables texte/synthèse
+- [x] 2.1 Traiter en priorité les 4 fichiers déjà exploitables texte/synthèse
       (`Cours_Complet_SIL_Officiel.pdf`, `Rapport_Revision_SIL.pdf`,
       `Rapport_Revision_notions_SIL.pdf`, `retranscription_epreuves_SIL_p13_20.pdf`) : répartir
       leur contenu déjà rédigé dans les `cours.md` / `exercices/exoN.md` /
       `corrections/exoN_correction.md` correspondants, selon la table de correspondance du § 1.3.
-- [ ] 2.2 Intégrer `document_31.pdf` comme référence normative : la table ECUE (§1.1) et le
+      → **Fait le 2026-07-30** : 8 modules remplis (Architecture, MERISE, UML, BDD_SSI, SQL,
+      POO, Réseaux, Excel), tous construits sur le cas d'étude officiel « SNE » du corpus.
+- [x] 2.2 Intégrer `document_31.pdf` comme référence normative : la table ECUE (§1.1) et le
       format des épreuves (§1.2) servent de plan-type pour chaque module ; le corrigé EPP fourni
       (inscription/recherche/menu en PHP) peut devenir l'exercice de référence du module
       PHP/MySQL.
+      → **Fait le 2026-07-30** : modules `PHP_MySQL` (connexion, inscription, recherche,
+      authentification — API modernisée en `mysqli_*`, l'original utilisant `mysql_*` supprimé
+      de PHP 7) et `HTML_CSS_Bootstrap` (navigation par cadres) remplis à partir de ce corrigé.
+      **Limite assumée** : `HTML_CSS_Bootstrap/exercices/{02_css_flexbox,03_css_grid,04_bootstrap}`
+      restent vides — aucun sujet du corpus ne couvre ces techniques (corpus 2017-2022, orienté
+      frameset) ; à traiter dans une passe de contenu séparée, hors exploitation du corpus.
 - [ ] 2.3 Portée revue à la baisse (précision utilisateur, Phase 1) : **les 163 fichiers de
       `G1…G25` sont déjà transcrits** (chaque PDF de groupe = retranscription texte de ses
       propres photos, vérifié). Le vrai reliquat d'OCR ne concerne que les **19 PDF scannés de
@@ -152,9 +160,10 @@ d'épreuve), pas de refonte de la taxonomie.
         lecture visuelle page par page — utilisée avec succès pour `document_31.pdf` (24 pages).
         Fonctionnel mais manuel/lent : réaliste pour 19 fichiers, ne le serait pas resté pour 163.
       - Alternative à évaluer si le volume growth : installer Tesseract OCR pour automatiser.
-- [ ] 2.4 Structurer chaque extraction selon le squelette de dossier déjà en place (`cours.md`,
+- [x] 2.4 Structurer chaque extraction selon le squelette de dossier déjà en place (`cours.md`,
       `exercices/exoN.md`, `exercices/corrections/exoN_correction.md`, `ressources/liens.md`) —
-      pas de nouveau format à inventer.
+      pas de nouveau format inventé ; `ressources/liens.md` pointe vers les fichiers du dépôt
+      (pas de lien externe inventé).
 
 ### Phase 3 — Refonte de la couche de données de l'application (le « BDD » applicatif)
 
