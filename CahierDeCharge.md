@@ -148,18 +148,28 @@ d'épreuve), pas de refonte de la taxonomie.
       **Limite assumée** : `HTML_CSS_Bootstrap/exercices/{02_css_flexbox,03_css_grid,04_bootstrap}`
       restent vides — aucun sujet du corpus ne couvre ces techniques (corpus 2017-2022, orienté
       frameset) ; à traiter dans une passe de contenu séparée, hors exploitation du corpus.
-- [ ] 2.3 Portée revue à la baisse (précision utilisateur, Phase 1) : **les 163 fichiers de
+- [x] 2.3 Portée revue à la baisse (précision utilisateur, Phase 1) : **les 163 fichiers de
       `G1…G25` sont déjà transcrits** (chaque PDF de groupe = retranscription texte de ses
-      propres photos, vérifié). Le vrai reliquat d'OCR ne concerne que les **19 PDF scannés de
+      propres photos, vérifié). Le vrai reliquat d'OCR ne concernait que les **19 PDF scannés de
       `Epreuve/PDFs/` racine** (confirmé sans couche texte).
       - Outils manquants dans l'environnement actuel : `pdftoppm`/`tesseract`/ImageMagick absents ;
         seul `pdftotext` (mingw64) est disponible et ne fonctionne que sur les PDF qui ont déjà
         une couche texte.
-      - Solution de contournement déjà validée dans cette session : rasterisation via PowerShell
+      - Solution de contournement validée dans cette session : rasterisation via PowerShell
         + API WinRT `Windows.Data.Pdf` (fonctionne sans dépendance externe sur Windows), puis
-        lecture visuelle page par page — utilisée avec succès pour `document_31.pdf` (24 pages).
-        Fonctionnel mais manuel/lent : réaliste pour 19 fichiers, ne le serait pas resté pour 163.
-      - Alternative à évaluer si le volume growth : installer Tesseract OCR pour automatiser.
+        lecture visuelle page par page — utilisée avec succès pour `document_31.pdf` (24 pages)
+        puis pour les 19 PDF restants.
+      → **Fait le 2026-07-30** : les 19 PDF (dont 3 bundlant chacun 2 dossiers d'épreuve distincts
+      scannés ensemble) ont produit **20 nouveaux dossiers** dans `08_Banque_Epreuves/`,
+      enregistrés dans `epreuves.js`. Deux PDF se sont révélés être des doublons d'un contenu déjà
+      transcrit (`ESSFtechweb.pdf` ≈ premières pages de `ESSF3.pdf` ; `EXAMEN NATIONAL DE LICENCE
+      (SIL) - 4.pdf` = même sujet que `G22`) — ignorés sans nouvelle transcription. Un document
+      (`ÉCOLE SUPÉRIEURE SAINTE FÉLICITÉ (ESSF)2.pdf`, questions de conversion de bases 4/5) avait
+      un corrigé manuscrit déjà annoté sur le scan ; la méthode a été vérifiée indépendamment et
+      6 des 18 questions ne se recoupaient pas avec les options imprimées (numérisation dégradée
+      sur les chiffres en indice) — flagué explicitement dans le corrigé plutôt que forcé.
+      **Bilan Banque d'épreuves : 20 → 40 sujets** (Tronc Commun 14, Spécialité 14, EPP 12),
+      vérifié sans erreur console dans l'app.
 - [x] 2.4 Structurer chaque extraction selon le squelette de dossier déjà en place (`cours.md`,
       `exercices/exoN.md`, `exercices/corrections/exoN_correction.md`, `ressources/liens.md`) —
       pas de nouveau format inventé ; `ressources/liens.md` pointe vers les fichiers du dépôt
@@ -203,9 +213,16 @@ pas du contenu pédagogique SQL/BDD, qui relève de la Phase 2.)*
       via `fetch()` — les PDF/images bruts de `Epreuve/G*` restent non consultables depuis l'app.
       Sans objet pour les 20 épreuves déjà retranscrites (elles sont en Markdown), mais reste une
       limite si on veut un jour montrer un scan/schéma d'origine directement dans l'app.
-- [ ] 4.5 Pas de filtre par type ni de recherche sur l'onglet Épreuves (contrairement à l'onglet
-      Cours) — non implémenté dans ce premier jet, faute de besoin immédiat vu le nombre encore
-      restreint d'épreuves (20).
+- [x] 4.5 Recherche sur l'onglet Épreuves implémentée le 2026-07-30 (devenue utile une fois la
+      Banque passée à 40 sujets) : champ `#searchEp` + `filterEpreuves()` dans `script.js`,
+      calquée sur `filterTree()` mais simplifiée (un seul niveau bloc → épreuve, pas de
+      sous-modules). A révélé un bug CSS latent plus large en le corrigeant : `.leaf{display:flex}`
+      écrasait le comportement natif de `[hidden]` (spécificité égale, mais règle d'auteur qui
+      l'emporte sur la feuille de style du navigateur), donc masquer une fiche individuelle sans
+      masquer tout son module parent ne produisait aucun effet visuel — touchait potentiellement
+      aussi la recherche Cours pour un module à correspondance partielle. Corrigé par l'ajout de
+      `.leaf[hidden]{display:none}` dans `style.css`. Vérifié en navigateur sur les deux onglets,
+      sans erreur console.
 
 ---
 
@@ -231,7 +248,9 @@ Phase 0 (sécurité git)
 - ~~Le mode « passer un test » doit-il être chronométré/noté ?~~ Tranché pour ce premier jet :
   non, simple révélation du corrigé à la demande (voir Phase 4.3).
 
-## 5. Bilan de la Banque d'épreuves (26 fichiers G1…G25 → 20 retranscrits, 2026-07-30)
+## 5. Bilan de la Banque d'épreuves (2026-07-30, mise à jour après Phase 2.3)
+
+### 5.1 Premier passage — dossiers `G1…G25` (26 fichiers → 20 retranscrits)
 
 - **5 fichiers exclus** de la retranscription car doublons de contenu déjà traité ailleurs :
   `G2`/`G5`/`G14` (doublons de `document_31.pdf`/`retranscription_epreuves_SIL_p13_20.pdf`,
@@ -250,3 +269,22 @@ Phase 0 (sécurité git)
   option QCM contradictoire sur le XNOR (`G22`), énoncé incomplet sur la capacité disque
   (`G1`), octet IP invalide (`>255`, `G25`), adresse MAC tronquée et adresses réseau
   incohérentes dans un même exercice (`G25`), schémas absents du texte scanné (`G25`, `G10`).
+
+### 5.2 Deuxième passage — Phase 2.3, PDF bruts de `Epreuve/PDFs/` racine (19 fichiers → 20 nouveaux dossiers)
+
+- **2 fichiers exclus** car doublons confirmés d'un contenu déjà transcrit : `ESSFtechweb.pdf`
+  (≈ premières pages de `ESSF3.pdf`) et `EXAMEN NATIONAL DE LICENCE (SIL) - 4.pdf` (même sujet
+  que `G22`, vérifié par recoupement textuel sur les 3 premières pages).
+- **20 nouveaux dossiers** créés (certains PDF bundlant 2 dossiers d'épreuve distincts scannés
+  ensemble, ex. `ESSF3.pdf` → EPP Tech Web + Spécialité Réseaux) : au total **5 en Tronc
+  Commun, 8 en Spécialité, 7 en EPP** (des sous-questions d'un même fichier ESSF pouvant être
+  réparties sur plusieurs blocs officiels — voir `epreuves.js`, id `essf5_*`, qui référence un
+  seul couple de fichiers `enonce.md`/`corrige.md` depuis 5 entrées différentes).
+- **Ambiguïté explicitement documentée plutôt que masquée** : `ESSF_numeration_bases_binaire_hexa`
+  contenait un corrigé manuscrit déjà annoté sur le scan source ; la méthode a été revérifiée de
+  façon indépendante (conversion décimale + opération posée directement en base) et 6 des 18
+  questions (calculs en base 4/5 avec opérandes à 3-4 chiffres) ne se recoupaient pas avec les
+  options imprimées, très probablement à cause d'une dégradation de la numérisation sur les
+  chiffres en indice — signalé question par question dans le corrigé plutôt que forcé.
+- **Bilan cumulé Banque d'épreuves : 40 sujets** (Tronc Commun 14, Spécialité 14, EPP 12),
+  vérifié dans l'app sans erreur console après ajout des 20 nouvelles entrées à `epreuves.js`.

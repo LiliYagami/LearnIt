@@ -65,6 +65,36 @@ const EPREUVES = [
         enonce: "08_Banque_Epreuves/G24_architecture_logique_combinatoire/enonce.md",
         corrige: "08_Banque_Epreuves/G24_architecture_logique_combinatoire/corrige.md",
         source: "Epreuve/G24/Epreuve_G24_Systeme_Informatique_Retranscription.pdf"
+      },
+      {
+        id: "tc_architecture_excel_reseaux", label: "QCM — Architecture, Excel, Réseaux", duree: "2h",
+        enonce: "08_Banque_Epreuves/TC_architecture_excel_reseaux/enonce.md",
+        corrige: "08_Banque_Epreuves/TC_architecture_excel_reseaux/corrige.md",
+        source: "Epreuve/PDFs/SYSTÈME INFORMATIQUE ET LOGICIEL - TRONC COMMUN.pdf"
+      },
+      {
+        id: "tc_specimen_paie_btp", label: "Spécimen MESRS — Architecture, Paie BTP, Réseaux", duree: "3h",
+        enonce: "08_Banque_Epreuves/TC_specimen_paie_btp_reseaux/enonce.md",
+        corrige: "08_Banque_Epreuves/TC_specimen_paie_btp_reseaux/corrige.md",
+        source: "Epreuve/PDFs/SYSTÈMES INFORMATIQUES ET LOGICIELS- TC.pdf"
+      },
+      {
+        id: "tc_qcm_web_tableur_reseaux", label: "QCM — Architecture, Web, Tableur, Réseaux", duree: "2h",
+        enonce: "08_Banque_Epreuves/TC_qcm_architecture_web_tableur_reseaux/enonce.md",
+        corrige: "08_Banque_Epreuves/TC_qcm_architecture_web_tableur_reseaux/corrige.md",
+        source: "Epreuve/PDFs/TRONC COMMUN - SIL.pdf"
+      },
+      {
+        id: "essf_numeration_bases", label: "ESSF — Systèmes de numération (binaire/hexa/bases)", duree: "20 min",
+        enonce: "08_Banque_Epreuves/ESSF_numeration_bases_binaire_hexa/enonce.md",
+        corrige: "08_Banque_Epreuves/ESSF_numeration_bases_binaire_hexa/corrige.md",
+        source: "Epreuve/PDFs/ÉCOLE SUPÉRIEURE SAINTE FÉLICITÉ (ESSF)2.pdf"
+      },
+      {
+        id: "essf5_ato", label: "ESSF — Dossier 5 : ATO / Architecture (QCM)", duree: "15 min",
+        enonce: "08_Banque_Epreuves/ESSF_5_qcm_uml_sql_web_reseaux_ato/enonce.md",
+        corrige: "08_Banque_Epreuves/ESSF_5_qcm_uml_sql_web_reseaux_ato/corrige.md",
+        source: "Epreuve/PDFs/ÉCOLE SUPÉRIEURE SAINTE FÉLICITÉ (ESSF)1.pdf (dossier 5)"
       }
     ]
   },
@@ -108,6 +138,54 @@ const EPREUVES = [
         enonce: "08_Banque_Epreuves/G25_teleinformatique/enonce.md",
         corrige: "08_Banque_Epreuves/G25_teleinformatique/corrige.md",
         source: "Epreuve/G25/Epreuve_Teleinformatique_SIL.pdf"
+      },
+      {
+        id: "enl_specialite_formation", label: "Examen National — Cas Centre de Formation + Compagnie Aérienne", duree: "2h",
+        enonce: "08_Banque_Epreuves/ENL_specialite_formation/enonce.md",
+        corrige: "08_Banque_Epreuves/ENL_specialite_formation/corrige.md",
+        source: "Epreuve/PDFs/EXAMEN NATIONAL DE LICENCE.pdf"
+      },
+      {
+        id: "enl2025_sql_articles", label: "Examen National 2025 — Requêtes SQL (Articles/Fournisseurs)",
+        enonce: "08_Banque_Epreuves/ENL2025_sql_articles/enonce.md",
+        corrige: "08_Banque_Epreuves/ENL2025_sql_articles/corrige.md",
+        source: "Epreuve/PDFs/EXAMEN NATIONAL SESSION 2025 SIL.pdf"
+      },
+      {
+        id: "specialite_billetterie", label: "Cas « Billetterie de spectacles » (UML/SQL/Réseaux)", duree: "2h",
+        enonce: "08_Banque_Epreuves/Specialite_billetterie_spectacles/enonce.md",
+        corrige: "08_Banque_Epreuves/Specialite_billetterie_spectacles/corrige.md",
+        source: "Epreuve/PDFs/SIL ÉPREUVE PAS CLAIRE.pdf"
+      },
+      {
+        id: "specialite_qcm_uml_bdd_poo_reseaux", label: "QCM — UML, BDD, POO, Réseaux", duree: "2h",
+        enonce: "08_Banque_Epreuves/Specialite_qcm_uml_bdd_poo_reseaux/enonce.md",
+        corrige: "08_Banque_Epreuves/Specialite_qcm_uml_bdd_poo_reseaux/corrige.md",
+        source: "Epreuve/PDFs/SYSTÈME INFORMATIQUE ET LOGICIEL - SPÉCIALITÉ.pdf"
+      },
+      {
+        id: "specialite_gdiz", label: "UML, BDD et étude de cas — GDIZ", duree: "2h",
+        enonce: "08_Banque_Epreuves/Specialite_uml_bdd_etudecas_gdiz/enonce.md",
+        corrige: "08_Banque_Epreuves/Specialite_uml_bdd_etudecas_gdiz/corrige.md",
+        source: "Epreuve/PDFs/ÉPREUVE DE SPÉCIALITÉ - SIL.pdf"
+      },
+      {
+        id: "essf_specialite_reseaux", label: "ESSF — Spécialité : Réseaux informatiques", duree: "25 min",
+        enonce: "08_Banque_Epreuves/ESSF_specialite_reseaux/enonce.md",
+        corrige: "08_Banque_Epreuves/ESSF_specialite_reseaux/corrige.md",
+        source: "Epreuve/PDFs/ECOLE SUPÉRIEURE SAINTE FÉLICITÉ (ESSF) - 3.pdf"
+      },
+      {
+        id: "essf5_uml", label: "ESSF — Dossier 1 : UML (QCM)", duree: "15 min",
+        enonce: "08_Banque_Epreuves/ESSF_5_qcm_uml_sql_web_reseaux_ato/enonce.md",
+        corrige: "08_Banque_Epreuves/ESSF_5_qcm_uml_sql_web_reseaux_ato/corrige.md",
+        source: "Epreuve/PDFs/ÉCOLE SUPÉRIEURE SAINTE FÉLICITÉ (ESSF)1.pdf (dossier 1)"
+      },
+      {
+        id: "essf5_sql", label: "ESSF — Dossier 2 : Requêtes SQL (QCM)", duree: "15 min",
+        enonce: "08_Banque_Epreuves/ESSF_5_qcm_uml_sql_web_reseaux_ato/enonce.md",
+        corrige: "08_Banque_Epreuves/ESSF_5_qcm_uml_sql_web_reseaux_ato/corrige.md",
+        source: "Epreuve/PDFs/ÉCOLE SUPÉRIEURE SAINTE FÉLICITÉ (ESSF)1.pdf (dossier 2)"
       }
     ]
   },
@@ -145,6 +223,48 @@ const EPREUVES = [
         enonce: "08_Banque_Epreuves/G18_laravel_crud/enonce.md",
         corrige: "08_Banque_Epreuves/G18_laravel_crud/corrige.md",
         source: "Epreuve/G18/Epreuve_Laravel_TD2_Projet_CRUD.pdf"
+      },
+      {
+        id: "essf_epp_qcm_2025", label: "ESSF — QCM HTML5/PHP/CSS/MySQL/JS (Session 2025)", duree: "15 min",
+        enonce: "08_Banque_Epreuves/ESSF_epp_qcm_2025/enonce.md",
+        corrige: "08_Banque_Epreuves/ESSF_epp_qcm_2025/corrige.md",
+        source: "Epreuve/PDFs/EXAMEN NATIONAL SESSION 2025 SIL.pdf"
+      },
+      {
+        id: "essf_technologies_web_2025", label: "Révision — CSS/Frameworks, Serveur local, JS, PHP OOP (2025)",
+        enonce: "08_Banque_Epreuves/ESSF_technologies_web_2025/enonce.md",
+        corrige: "08_Banque_Epreuves/ESSF_technologies_web_2025/corrige.md",
+        source: "Epreuve/PDFs/RÉVISION EXAMEN NATIONAL SESSION 2025.pdf"
+      },
+      {
+        id: "essf_epp_techweb", label: "ESSF — EPP Tech Web (HTML/CSS/MySQL/PHP/JS)", duree: "15 min",
+        enonce: "08_Banque_Epreuves/ESSF_epp_techweb/enonce.md",
+        corrige: "08_Banque_Epreuves/ESSF_epp_techweb/corrige.md",
+        source: "Epreuve/PDFs/ECOLE SUPÉRIEURE SAINTE FÉLICITÉ (ESSF) - 3.pdf"
+      },
+      {
+        id: "epp_marches_kouande", label: "QCM Web/PHP/MySQL + Étude de cas « Marchés de Kouandé »", duree: "2h",
+        enonce: "08_Banque_Epreuves/EPP_qcm_web_php_etudecas_marches_kouande/enonce.md",
+        corrige: "08_Banque_Epreuves/EPP_qcm_web_php_etudecas_marches_kouande/corrige.md",
+        source: "Epreuve/PDFs/ÉPREUVE PRATIQUE PROFESSIONNELLE - SIL.pdf"
+      },
+      {
+        id: "epp_php_mysql_sport", label: "PHP/MySQL — Gestion des inscriptions sportives inter-lycées", duree: "2h",
+        enonce: "08_Banque_Epreuves/EPP_php_mysql_inscriptions_sportives/enonce.md",
+        corrige: "08_Banque_Epreuves/EPP_php_mysql_inscriptions_sportives/corrige.md",
+        source: "Epreuve/PDFs/ÉPREUVES DE PRATIQUE PROFESSIONNELLE - PHP_MySQL.pdf"
+      },
+      {
+        id: "essf5_techweb", label: "ESSF — Dossier 3 : Technologies web (QCM)", duree: "15 min",
+        enonce: "08_Banque_Epreuves/ESSF_5_qcm_uml_sql_web_reseaux_ato/enonce.md",
+        corrige: "08_Banque_Epreuves/ESSF_5_qcm_uml_sql_web_reseaux_ato/corrige.md",
+        source: "Epreuve/PDFs/ÉCOLE SUPÉRIEURE SAINTE FÉLICITÉ (ESSF)1.pdf (dossier 3)"
+      },
+      {
+        id: "essf5_reseaux", label: "ESSF — Dossier 4 : Réseaux informatiques (QCM)", duree: "15 min",
+        enonce: "08_Banque_Epreuves/ESSF_5_qcm_uml_sql_web_reseaux_ato/enonce.md",
+        corrige: "08_Banque_Epreuves/ESSF_5_qcm_uml_sql_web_reseaux_ato/corrige.md",
+        source: "Epreuve/PDFs/ÉCOLE SUPÉRIEURE SAINTE FÉLICITÉ (ESSF)1.pdf (dossier 4)"
       }
     ]
   }
