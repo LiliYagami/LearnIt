@@ -124,6 +124,7 @@ const CURRICULUM = [
           { id: "bdd.rel", label: "Exos — Modèle relationnel", type: "exo", path: "03_Donnees/BDD_SSI/exercices/01_modele_relationnel/exo.md" },
           { id: "bdd.cles", label: "Exos — Clés & contraintes", type: "exo", path: "03_Donnees/BDD_SSI/exercices/02_cles_contraintes/exo.md" },
           { id: "bdd.trans", label: "Exos — Transactions", type: "exo", path: "03_Donnees/BDD_SSI/exercices/03_transactions/exo.md" },
+          { id: "bdd.sub", label: "Exos — Sous-requêtes", type: "exo", path: "03_Donnees/BDD_SSI/exercices/04_sous_requetes/exo.md" },
           { id: "bdd.res", label: "Ressources", type: "ressource", path: "03_Donnees/BDD_SSI/ressources/liens.md" }
         ]
       },
@@ -235,6 +236,7 @@ const CURRICULUM = [
         label: "Projets d'application",
         icon: "🧱",
         files: [
+          { id: "proj.readme", label: "Présentation", type: "cours", path: "06_Projets/README.md" },
           { id: "proj.blog", label: "Projet 1 — Blog PHP", type: "cours", path: "06_Projets/Projet_1_Blog_PHP/README.md" },
           { id: "proj.stock", label: "Projet 2 — Gestion de stock", type: "cours", path: "06_Projets/Projet_2_Gestion_Stock/README.md" },
           { id: "proj.api", label: "Projet 3 — API", type: "cours", path: "06_Projets/Projet_3_API/README.md" }

@@ -93,28 +93,42 @@ d'épreuve), pas de refonte de la taxonomie.
 
 ## 2. Découpage du travail en phases
 
-### Phase 0 — Filet de sécurité (préalable, bloquant)
-- [ ] 0.1 Initialiser un dépôt Git local (`git init`) et committer l'état actuel tel quel, avant
-      toute suppression ou réorganisation.
-- [ ] 0.2 Convenir d'une règle simple : un commit par sous-étape ci-dessous, pour pouvoir revenir
+### Phase 0 — Filet de sécurité (préalable, bloquant) ✅ terminée le 2026-07-30
+- [x] 0.1 Initialiser un dépôt Git local (`git init`) et committer l'état actuel tel quel, avant
+      toute suppression ou réorganisation. → commit initial `bdb4994`.
+- [x] 0.2 Convenir d'une règle simple : un commit par sous-étape ci-dessous, pour pouvoir revenir
       en arrière facilement.
 
 ### Phase 1 — Nettoyage et rééquilibrage du dépôt
-- [ ] 1.1 Corriger les 5 fichiers déclarés dans `data.js` mais absents du disque, et intégrer les
-      2 fichiers orphelins (`BDD_SSI/exercices/04_sous_requetes/exo.md`, `06_Projets/README.md`)
-      — liste exacte dans `CLAUDE.md`.
-- [ ] 1.2 Supprimer le doublon confirmé (`G24/IMG-20260710-WA0051.jpg` ou `G5/...`, garder une
-      seule copie).
-- [ ] 1.3 Revue manuelle ciblée des 20 PDF de `PDFs/` racine face aux 26 PDF de `G1…G25` pour
-      repérer d'éventuels rescans du même sujet sous des noms différents (pas automatisable sans
-      OCR complet, cf Phase 2.1) ; fusionner ou supprimer les doublons trouvés.
-- [ ] 1.4 Clarifier et documenter le rôle de chaque sous-dossier de `Epreuve/` (`G1…G25` = vrac
-      brut non trié, `PDFs/` = corpus curé par établissement, `PDFs/Rapports/` = synthèses déjà
-      exploitées) pour éviter que de nouveaux fichiers soient déposés au mauvais endroit.
+- [x] 1.1 Corriger les 5 fichiers déclarés dans `data.js` mais absents du disque (créés vides) et
+      intégrer les 2 fichiers orphelins (`BDD_SSI/exercices/04_sous_requetes/exo.md` ajouté comme
+      `bdd.sub`, `06_Projets/README.md` ajouté comme `proj.readme`) — `data.js` et le disque sont
+      de nouveau alignés (vérifié).
+- [x] 1.2 Supprimer le doublon confirmé : `G24/IMG-20260710-WA0051.jpg` retiré (numérotation
+      cohérente avec la séquence WA0048-52 de `G5`, où le fichier est conservé).
+- [x] **Précision utilisateur intégrée** : chaque PDF d'un dossier `G*` est la retranscription
+      tapée des photos **de ce même dossier**, pas une source externe — ce n'est donc pas une
+      redondance mais une paire source/traité à conserver telle quelle. Revue ligne 1.3
+      (ci-dessous) simplifiée en conséquence.
+- [x] 1.3 ~~Revue manuelle 20 PDF racine vs 26 PDF de `G1…G25`~~ — sans objet : les PDF de
+      `G1…G25` ne sont pas des candidats doublons des PDF racine (ce sont les transcriptions de
+      leurs propres photos, confirmé par `pdftotext` : chaque PDF de `G*` contient plusieurs
+      milliers d'octets de texte). Seul reste à vérifier : nettoyage des formats intermédiaires
+      redondants au sein d'un même dossier — fait pour `G14` (`.html` supprimé, doublon du `.pdf`
+      du même dossier). `G21/MANQUE UNE IMAGE.txt` supprimé sur confirmation utilisateur (simple
+      note, pas du contenu d'épreuve).
+- [x] 1.4 Rôle de chaque sous-dossier de `Epreuve/` clarifié et documenté dans `CLAUDE.md` :
+      - `G1…G25` = paires photo(s) + retranscription PDF **de ces mêmes photos** (déjà « traité »).
+      - `PDFs/` racine = 19 documents scannés **encore bruts**, sans couche texte (vérifié via
+        `pdftotext` : ~0 octet extrait sur chacun) — c'est le vrai reliquat à transcrire.
+      - `PDFs/Rapports/` = synthèses déjà rédigées + `document_31.pdf` (rapport officiel
+        MESRS/DGES/DEPES, cf §1).
 - [ ] 1.5 Décider du sort des fichiers `.md` à 0 octet qui ne sont pas des cours à écrire mais des
       restes de scaffold sans contenu prévu (ex. README vides de `06_Projets`) : les remplir
-      (Phase 2/3) ou les retirer s'ils ne correspondent à aucun contenu prévu.
-- [ ] 1.6 Mettre à jour `CLAUDE.md` avec les décisions prises (nomenclature `Epreuve/`, état post-nettoyage).
+      (Phase 2/3) ou les retirer s'ils ne correspondent à aucun contenu prévu. *(reporté à la
+      Phase 2 — ce sont des contenus à écrire, pas des fichiers mal placés)*
+- [x] 1.6 Mettre à jour `CLAUDE.md` avec les décisions prises (nomenclature `Epreuve/`, état
+      post-nettoyage, désync résolue, Git en place).
 
 ### Phase 2 — Exploitation du corpus ministériel pour remplir les fiches de cours
 - [ ] 2.1 Traiter en priorité les 4 fichiers déjà exploitables texte/synthèse
@@ -126,16 +140,18 @@ d'épreuve), pas de refonte de la taxonomie.
       format des épreuves (§1.2) servent de plan-type pour chaque module ; le corrigé EPP fourni
       (inscription/recherche/menu en PHP) peut devenir l'exercice de référence du module
       PHP/MySQL.
-- [ ] 2.3 Pour le reste du corpus brut (163 fichiers `G1…G25` + 20 PDF racine, en grande partie
-      des scans image sans couche texte) : mettre en place un pipeline d'extraction.
+- [ ] 2.3 Portée revue à la baisse (précision utilisateur, Phase 1) : **les 163 fichiers de
+      `G1…G25` sont déjà transcrits** (chaque PDF de groupe = retranscription texte de ses
+      propres photos, vérifié). Le vrai reliquat d'OCR ne concerne que les **19 PDF scannés de
+      `Epreuve/PDFs/` racine** (confirmé sans couche texte).
       - Outils manquants dans l'environnement actuel : `pdftoppm`/`tesseract`/ImageMagick absents ;
         seul `pdftotext` (mingw64) est disponible et ne fonctionne que sur les PDF qui ont déjà
         une couche texte.
       - Solution de contournement déjà validée dans cette session : rasterisation via PowerShell
         + API WinRT `Windows.Data.Pdf` (fonctionne sans dépendance externe sur Windows), puis
-        lecture visuelle page par page. Fonctionnel mais manuel/lent à grande échelle.
-      - Alternative à évaluer : installer Tesseract OCR pour automatiser la transcription des 135
-        photos et PDF scannés restants.
+        lecture visuelle page par page — utilisée avec succès pour `document_31.pdf` (24 pages).
+        Fonctionnel mais manuel/lent : réaliste pour 19 fichiers, ne le serait pas resté pour 163.
+      - Alternative à évaluer si le volume growth : installer Tesseract OCR pour automatiser.
 - [ ] 2.4 Structurer chaque extraction selon le squelette de dossier déjà en place (`cours.md`,
       `exercices/exoN.md`, `exercices/corrections/exoN_correction.md`, `ressources/liens.md`) —
       pas de nouveau format à inventer.
@@ -195,10 +211,10 @@ Phase 0 (sécurité git)
 
 ## 4. Points ouverts (à trancher avant ou pendant la Phase 4)
 
-- Faut-il conserver les scans bruts de `G1…G25` une fois leur contenu retranscrit en Markdown, ou
-  les archiver/supprimer pour alléger le dépôt ?
-- Pour l'OCR du corpus restant (Phase 2.3) : accepter la méthode manuelle image par image déjà
-  utilisée pour `document_31.pdf` (fonctionnelle, mais lente sur 163 fichiers), ou installer un
-  outil OCR (Tesseract) pour l'automatiser ?
+- ~~Faut-il conserver les scans bruts de `G1…G25` ?~~ Tranché : oui, ce sont des paires
+  source/traité (photo + sa retranscription), pas des brouillons à jeter.
+- Pour l'OCR du reliquat réel (19 PDF de `PDFs/` racine, Phase 2.3) : la méthode manuelle
+  page-par-page déjà utilisée pour `document_31.pdf` reste réaliste à ce volume — à confirmer
+  plutôt que d'installer Tesseract, sauf si le corpus s'agrandit encore.
 - Le mode « passer un test » (Phase 4.3) doit-il être chronométré/noté (fidèle aux durées
   officielles 3h/4h), ou rester un simple mode lecture d'énoncé + révélation du corrigé ?

@@ -107,52 +107,41 @@ LearnIt/
 ├── index.html, script.js, style.css, data.js    → L'app
 ├── lancer.bat                                    → Démarrage Windows
 ├── CLAUDE.md                                     → Ce fichier
+├── CahierDeCharge.md                             → Feuille de route du rééquilibrage du projet
 ├── ARBRES.txt                                    → Notes personnelles (archive)
 │
 ├── 00_Accueil/                                   → Page d'accueil
-├── 01_Fondamentaux/
-│   ├── cours.md                                  → Cours
-│   ├── exercices/
-│   │   ├── exo1.md
-│   │   ├── exo2.md
-│   │   └── corrections/
-│   │       ├── exo1_correction.md
-│   │       └── exo2_correction.md
-│   └── ressources/
-│       └── liens.md                              → Liens utiles
+├── 01_Fondamentaux/        → Architecture, MERISE, UML
+├── 02_Programmation/       → HTML_CSS_Bootstrap, PHP_MySQL, POO
+├── 03_Donnees/             → BDD_SSI, SQL
+├── 04_Reseaux_Systemes/    → Reseaux, Systemes, Linux
+├── 05_Outils_Methodes/     → Git, Excel, Genie_Logiciel
+├── 06_Projets/             → 3 projets guidés
+├── 07_Cheatsheets/         → Aide-mémoire
+│   (chaque sujet ci-dessus suit le même squelette :
+│    cours.md + exercices/exoN.md + exercices/corrections/exoN_correction.md + ressources/liens.md)
 │
-├── 02_Architecture/  }
-├── 03_Programmation/ } même structure
-├── 04_Donnees/       } cours.md + exercices/ + ressources/
-├── 05_Systemes/      }
-├── 06_Projets/       }
-├── 07_Cheatsheets/   }
-│
-└── Epreuve/                                      → Archive d'examens
-    ├── G1/, G2/, ... G25/                        → Groupes d'épreuves
-    └── PDFs/                                     → Docs de référence
+└── Epreuve/                                      → Archive d'examens (PAS wiré dans data.js)
+    ├── G1/ … G25/    → 1 dossier par copie/sujet collecté : photos `IMG-*.jpg` + un PDF qui est
+    │                   la RETRANSCRIPTION tapée de CES MÊMES photos (paire source/traité, pas
+    │                   des doublons — ne pas en supprimer un en pensant que l'autre suffit)
+    ├── PDFs/         → Documents scannés originaux, PAS ENCORE retranscrits (vérifié : aucune
+    │                   couche texte via `pdftotext`, sauf `retranscription_epreuves_SIL_p13_20.pdf`)
+    └── PDFs/Rapports/→ Synthèses déjà rédigées à partir du corpus (Cours_Complet_SIL_Officiel.pdf,
+                        Rapport_Revision_SIL.pdf, Rapport_Revision_notions_SIL.pdf) + document_31.pdf
+                        (le rapport officiel MESRS/DGES/DEPES, scan 24p sans texte — voir CahierDeCharge.md)
 ```
 
 ---
 
-## 🔗 Désynchronisations connues entre `data.js` et le disque
+## 🔗 Synchronisation entre `data.js` et le disque
 
-`data.js` et l'arborescence réelle **divergent déjà** à quelques endroits (vérifié 2026-07-30).
-
-### ⚠️ Référencés dans `data.js` mais absents du disque
-(Le dossier existe, le fichier `.md` non — la fiche s'affichera comme « à créer » dans l'app)
-
-- `02_Programmation/HTML_CSS_Bootstrap/exercices/04_bootstrap/exo.md`
-- `02_Programmation/PHP_MySQL/exercices/03_auth/exo.md`
-- `03_Donnees/BDD_SSI/exercices/03_transactions/exo.md`
-- `03_Donnees/SQL/ressources/liens.md`
-- `04_Reseaux_Systemes/Reseaux/exercices/02_ip_routage/exo.md`
-
-### ⚠️ Présents sur le disque mais absents de `CURRICULUM`
-(Invisibles dans l'app tant qu'ils n'y sont pas ajoutés)
-
-- `03_Donnees/BDD_SSI/exercices/04_sous_requetes/exo.md`
-- `06_Projets/README.md` (README racine du dossier projets, distinct des 3 README par projet)
+✅ **Remise à plat effectuée le 2026-07-30** (Phase 1 du `CahierDeCharge.md`) : les 5 fichiers
+déclarés dans `data.js` mais absents du disque ont été créés (vides), et les 2 fichiers présents
+sur le disque mais absents de `CURRICULUM` (`BDD_SSI/exercices/04_sous_requetes/exo.md` et
+`06_Projets/README.md`) ont été ajoutés à `data.js`. Les deux ensembles sont alignés — mais cette
+synchronisation est **manuelle et donc fragile** : revérifie-la à chaque ajout/renommage de fiche
+avec le script ci-dessous, pour ne pas laisser la dérive revenir.
 
 ### 🔍 Vérifier avant tout changement
 
@@ -316,22 +305,17 @@ Quand vous posez une question à Claude Code sur LearnIt :
 
 ---
 
-## ❌ Pas de contrôle de version
+## ✅ Contrôle de version
 
-⚠️ **Ce dossier n'est PAS un dépôt Git** (pas de `.git`)
+Dépôt Git **initialisé le 2026-07-30** (identité locale au dépôt : `KA3x3
+<lightstudy15@gmail.com>`, pas de config globale touchée). Commit initial `bdb4994` = état complet
+du projet avant le début du nettoyage (filet de sécurité, Phase 0 de `CahierDeCharge.md`).
 
-**Conséquences** :
-- Aucun filet de sécurité — un fichier supprimé ou écrasé par erreur = perte définitive
-- Pas d'historique, pas de `git restore`, pas de branches
-- `localStorage` sauvegarde la progression de lecture, mais **PAS le contenu**
-
-### Actions destructives à éviter
-- ❌ Supprimer un fichier `.md` sans backup
-- ❌ Écraser `data.js` en masse (pas de rollback)
-- ❌ Modifier `lancer.bat` sans comprendre ce qu'il fait
-
-### Si historique souhaité
-Proposer `git init` et créer un `.gitignore` (pour ignorer `.local` ou les fichiers générés).
+- Pratique adoptée pour la suite : un commit par sous-étape du `CahierDeCharge.md`, pour pouvoir
+  revenir en arrière facilement pendant la réorganisation.
+- Pas de remote configuré — dépôt local uniquement pour l'instant.
+- `localStorage` reste le seul mécanisme qui sauvegarde la **progression de lecture** ; Git ne
+  couvre que le contenu versionné sur disque.
 
 ---
 
@@ -353,7 +337,7 @@ Avant de modifier `data.js`, l'arborescence ou `script.js`, vérifier :
 
 - [ ] État du contenu vérifié (fichiers vraiment vides ?)
 - [ ] Synchronisation data.js ↔ disque vérifiée (script bash lancé)
-- [ ] Aucun fichier critique supprimé (pas de rollback)
+- [ ] Changement commité (ou committable) — le dépôt Git permet le rollback, encore faut-il committer régulièrement
 - [ ] Noms de fichiers en ASCII (accents uniquement dans labels)
 - [ ] App relancée et testée après modifs
 
@@ -368,9 +352,9 @@ Avant de modifier `data.js`, l'arborescence ou `script.js`, vérifier :
 | **Langue** | Français (100%) |
 | **Tech stack** | Vanilla HTML/CSS/JS, aucune dépendance |
 | **Déploiement** | HTTP local (`python -m http.server`) |
-| **Contrôle de version** | Aucun (pas de `.git`) |
+| **Contrôle de version** | Git local, initialisé le 2026-07-30 (commit initial `bdb4994`) |
 | **État du contenu** | Squelette (~99% vide) |
-| **Dernière vérif sync** | 2026-07-30 |
+| **Dernière vérif sync** | 2026-07-30 (data.js ↔ disque réalignés) |
 
 ---
 
