@@ -15,7 +15,7 @@ Ce fichier guide Claude Code pour travailler efficacement sur ce projet.
 - **Systèmes** : Linux, Réseaux, Git
 - **Outils** : Excel, Génie logiciel, Méthodologies
 - **Projets** : 3 projets guidés (Blog PHP, Gestion Stock, API)
-- **Examens** : Banque de 25 épreuves + PDFs
+- **Examens** : Banque de 40 épreuves (onglet dédié) + Tests QCM auto-corrigés (pilote sur 3 sujets, voir §3.4 du `CahierDeCharge.md`)
 
 ### Nature du projet
 - ✅ **Contenu-d'abord** : 90% Markdown (cours, exercices, corrections)
@@ -69,37 +69,50 @@ python -m http.server 8000
 
 | Fichier | Rôle | À savoir |
 |---------|------|----------|
-| **`data.js`** | **Source de vérité** — Array `CURRICULUM` qui pilote tout | Tout nouveau fichier cours/exo doit y être déclaré ou il sera invisible |
-| **`script.js`** | Logique complète : storage, tree, progression, reader, Markdown, search | Un seul fichier, 6 sections numérotées — **aucune lib externe** |
-| **`index.html`** | Structure HTML (sidebar + zone lecture) | Simple : charge script.js et style.css via `<script>` tags |
+| **`data.js`** | **Source de vérité du cursus** — Array `CURRICULUM` qui pilote l'onglet Cours | Tout nouveau fichier cours/exo doit y être déclaré ou il sera invisible |
+| **`epreuves.js`** | Array `EPREUVES` — Banque d'épreuves, regroupée par bloc officiel | Indépendant de `data.js` (deux onglets séparés, décision Phase 4.2) |
+| **`qcm.js`** | Array `QCM_TESTS` — Tests QCM auto-corrigés localement | Sous-ensemble structuré (question/options/bonne(s) réponse(s)) de certaines épreuves de `epreuves.js` ; pilote sur 3 sujets, voir `CahierDeCharge.md` §3.4 |
+| **`script.js`** | Logique complète : storage, tree, progression, reader, Markdown, search, épreuves, QCM | Un seul fichier, 9 sections numérotées — **aucune lib externe** |
+| **`index.html`** | Structure HTML (3 onglets : Cours / Banque d'épreuves / Tests QCM) | Simple : charge data.js/epreuves.js/qcm.js puis script.js via `<script>` tags |
 | **`style.css`** | Thème et mise en page | CSS pur, aucun framework (pas de Bootstrap, Tailwind, etc.) |
 | **`lancer.bat`** | Script de démarrage Windows | Lance `python -m http.server 8000` |
+| **`scripts/check-sync.sh`** | Vérif automatique data.js/epreuves.js ↔ disque | Voir section synchronisation plus haut |
 | **`ARBRES.txt`** | Notes brutes de travail (mind-map MERISE, etc.) | Non consommé par l'app — archive personnelle uniquement |
 
-### Organisation logique de script.js (6 sections numérotées)
+### Organisation logique de script.js (9 sections numérotées)
 
-1. **Storage** — `Store` wraps `localStorage` (fallback mémoire pour navigation privée)
-   - `learnit.done` — fichiers cochés ✓
-   - `learnit.open` — nœuds ouverts dans l'arbre
-   - `learnit.last` — dernier fichier consulté
-   
-2. **Tree** — Construit la sidebar depuis `CURRICULUM`
+1. **Stockage** — `Store` wraps `localStorage` (fallback mémoire pour navigation privée)
+   - `learnit.done` — fichiers cochés ✓ · `learnit.open` — nœuds ouverts · `learnit.last` — dernier
+     fichier consulté · `learnit.qcm` — meilleur score + nombre d'essais par test QCM
+
+2. **Arbre** — Construit la sidebar Cours depuis `CURRICULUM`
    - Crée `INDEX` pour lookup O(1) par id
    - Rend les nœuds interactifs
-   
-3. **Progression** — Gestion des checkbox et badges
+
+3. **Progression** — Gestion des checkbox et badges (onglet Cours)
    - État par fichier id
    - Rollup par module/section
    - Progress bar globale
-   
-4. **Reader** — Charge et affiche les fichiers Markdown
+
+4. **Lecteur** — Charge et affiche les fichiers Markdown
    - Fonction `openFile(id)` — fetch + rendu
-   
+
 5. **Markdown** — Parseur maison `mdToHtml()`
    - **Syntaxes supportées** : headings, listes, tableaux, code fences, blockquotes, checkboxes, emphasis/links
    - ⚠️ **Pas de lib externe** — étendre veut dire éditer cette fonction directement
-   
-6. **Search** — Filtre l'arbre en temps réel par label + chemin
+
+6. **Recherche** — Filtre l'arbre Cours en temps réel par label + chemin (+ code ECUE du module)
+   - `clearNoResult()`/`showNoResult()` : helpers partagés avec les recherches Épreuves et QCM
+
+7. **Banque d'épreuves** — Arbre séparé (par bloc officiel), lecteur énoncé → corrigé à la demande
+
+8. **Tests QCM** — Arbre par bloc (sous-ensemble de `QCM_TESTS`), formulaire de réponses
+   (radio pour réponse unique, checkbox si `correct.length > 1`), correction locale
+   (`gradeQcm()` compare les ensembles de réponses cochées à `correct`), score + badge par test
+   sauvegardés dans `Store` (`learnit.qcm`)
+
+9. **Init** — `switchTab()` bascule entre les 3 vues via la table `TAB_VIEWS`, câblage des
+   écouteurs d'événements au chargement
 
 ---
 
@@ -107,7 +120,8 @@ python -m http.server 8000
 
 ```
 LearnIt/
-├── index.html, script.js, style.css, data.js    → L'app
+├── index.html, script.js, style.css              → L'app
+├── data.js, epreuves.js, qcm.js                  → Les 3 sources de données (Cours / Banque / QCM)
 ├── lancer.bat                                    → Démarrage Windows
 ├── scripts/check-sync.sh                         → Vérif automatique data.js/epreuves.js ↔ disque
 ├── CLAUDE.md                                     → Ce fichier
@@ -355,10 +369,10 @@ Avant de modifier `data.js`, l'arborescence ou `script.js`, vérifier :
 | **Déploiement** | HTTP local (`python -m http.server`) |
 | **Contrôle de version** | Git local, initialisé le 2026-07-30 (commit initial `bdb4994`) |
 | **État du contenu** | Squelette (~99% vide) |
-| **Dernière vérif sync** | 2026-07-30 (data.js ↔ disque réalignés) |
+| **Dernière vérif sync** | 2026-07-31 (`scripts/check-sync.sh`, data.js + epreuves.js ↔ disque) |
 
 ---
 
-**Dernière mise à jour** : 30 juillet 2026  
+**Dernière mise à jour** : 31 juillet 2026  
 **Version Claude Code** : 2.1.220  
 **Auteur** : Light (lightstudy15@gmail.com)
