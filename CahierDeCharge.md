@@ -123,10 +123,12 @@ d'épreuve), pas de refonte de la taxonomie.
         `pdftotext` : ~0 octet extrait sur chacun) — c'est le vrai reliquat à transcrire.
       - `PDFs/Rapports/` = synthèses déjà rédigées + `document_31.pdf` (rapport officiel
         MESRS/DGES/DEPES, cf §1).
-- [ ] 1.5 Décider du sort des fichiers `.md` à 0 octet qui ne sont pas des cours à écrire mais des
-      restes de scaffold sans contenu prévu (ex. README vides de `06_Projets`) : les remplir
-      (Phase 2/3) ou les retirer s'ils ne correspondent à aucun contenu prévu. *(reporté à la
-      Phase 2 — ce sont des contenus à écrire, pas des fichiers mal placés)*
+- [x] 1.5 **Tranché le 2026-07-31, décision utilisateur** : suppression directe (pas de remplissage)
+      des 4 README scaffold de `06_Projets` (3 à 0 octet, 1 réduit à un titre `# Projet 3 API` sans
+      contenu). Section retirée de `data.js` (elle n'avait plus aucun fichier à référencer) et du
+      README de synthèse dans `CLAUDE.md`. Les dossiers `Projet_1_Blog_PHP/`, `Projet_2_Gestion_Stock/`,
+      `Projet_3_API/` restent sur le disque (vides, non trackés par Git tant que rien n'y est écrit)
+      pour accueillir le contenu réel des 3 projets guidés le jour où il sera rédigé.
 - [x] 1.6 Mettre à jour `CLAUDE.md` avec les décisions prises (nomenclature `Epreuve/`, état
       post-nettoyage, désync résolue, Git en place).
 

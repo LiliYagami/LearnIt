@@ -237,26 +237,6 @@ const CURRICULUM = [
     ]
   },
 
-  // ==================== 06_PROJETS ====================
-  {
-    id: "06_Projets",
-    label: "06_Projets",
-    icon: "🚀",
-    modules: [
-      {
-        id: "projets",
-        label: "Projets d'application",
-        icon: "🧱",
-        files: [
-          { id: "proj.readme", label: "Présentation", type: "cours", path: "06_Projets/README.md" },
-          { id: "proj.blog", label: "Projet 1 — Blog PHP", type: "cours", path: "06_Projets/Projet_1_Blog_PHP/README.md" },
-          { id: "proj.stock", label: "Projet 2 — Gestion de stock", type: "cours", path: "06_Projets/Projet_2_Gestion_Stock/README.md" },
-          { id: "proj.api", label: "Projet 3 — API", type: "cours", path: "06_Projets/Projet_3_API/README.md" }
-        ]
-      }
-    ]
-  },
-
   // ==================== 07_CHEATSHEETS ====================
   {
     id: "07_Cheatsheets",

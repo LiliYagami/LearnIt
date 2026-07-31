@@ -31,7 +31,10 @@ Ce fichier guide Claude Code pour travailler efficacement sur ce projet.
 
 Le contenu est **très majoritairement à l'état de squelette** :
 - Sur 65 fichiers `.md` référencés (hors `Epreuve/`), la **quasi-totalité sont vides** (0 octet)
-- Seuls quelques fichiers portent du texte : `ARBRES.txt`, README de `00_Accueil/` et `06_Projets/`
+- Seuls quelques fichiers portent du texte : `ARBRES.txt`, README de `00_Accueil/`. Les README
+  vides de `06_Projets/` (3 à 0 octet + 1 réduit à un titre) ont été supprimés le 2026-07-31
+  (décision utilisateur, cf `CahierDeCharge.md` §1.5) — la section n'est plus déclarée dans
+  `data.js` ; à recréer quand le contenu des 3 projets guidés sera réellement écrit
 
 ### ⚡ **Action importante avant toute intervention**
 
@@ -117,7 +120,8 @@ LearnIt/
 ├── 03_Donnees/             → BDD_SSI, SQL
 ├── 04_Reseaux_Systemes/    → Reseaux, Systemes, Linux
 ├── 05_Outils_Methodes/     → Git, Excel, Genie_Logiciel
-├── 06_Projets/             → 3 projets guidés
+├── 06_Projets/             → vide (scaffolds supprimés le 2026-07-31, non déclaré dans data.js —
+│                              à recréer quand le contenu des 3 projets guidés sera écrit)
 ├── 07_Cheatsheets/         → Aide-mémoire
 │   (chaque sujet ci-dessus suit le même squelette :
 │    cours.md + exercices/exoN.md + exercices/corrections/exoN_correction.md + ressources/liens.md)
