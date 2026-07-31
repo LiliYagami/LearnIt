@@ -99,7 +99,7 @@ d'épreuve), pas de refonte de la taxonomie.
 - [x] 0.2 Convenir d'une règle simple : un commit par sous-étape ci-dessous, pour pouvoir revenir
       en arrière facilement.
 
-### Phase 1 — Nettoyage et rééquilibrage du dépôt
+### Phase 1 — Nettoyage et rééquilibrage du dépôt ✅ terminée le 2026-07-31
 - [x] 1.1 Corriger les 5 fichiers déclarés dans `data.js` mais absents du disque (créés vides) et
       intégrer les 2 fichiers orphelins (`BDD_SSI/exercices/04_sous_requetes/exo.md` ajouté comme
       `bdd.sub`, `06_Projets/README.md` ajouté comme `proj.readme`) — `data.js` et le disque sont
@@ -132,7 +132,7 @@ d'épreuve), pas de refonte de la taxonomie.
 - [x] 1.6 Mettre à jour `CLAUDE.md` avec les décisions prises (nomenclature `Epreuve/`, état
       post-nettoyage, désync résolue, Git en place).
 
-### Phase 2 — Exploitation du corpus ministériel pour remplir les fiches de cours
+### Phase 2 — Exploitation du corpus ministériel pour remplir les fiches de cours ✅ terminée le 2026-07-31
 - [x] 2.1 Traiter en priorité les 4 fichiers déjà exploitables texte/synthèse
       (`Cours_Complet_SIL_Officiel.pdf`, `Rapport_Revision_SIL.pdf`,
       `Rapport_Revision_notions_SIL.pdf`, `retranscription_epreuves_SIL_p13_20.pdf`) : répartir
