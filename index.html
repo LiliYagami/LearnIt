@@ -33,6 +33,7 @@
 <nav class="tabs" aria-label="Navigation principale">
   <button type="button" class="tab-btn active" id="tabCours" aria-pressed="true">📚 Cours</button>
   <button type="button" class="tab-btn" id="tabEpreuves" aria-pressed="false">📝 Banque d'épreuves</button>
+  <button type="button" class="tab-btn" id="tabQcm" aria-pressed="false">🧪 Tests QCM</button>
 </nav>
 
 <!-- ========== VUE COURS ========== -->
@@ -125,6 +126,37 @@
 
 </div>
 
+<!-- ========== VUE TESTS QCM ========== -->
+<div class="app" id="viewQcm" hidden>
+
+  <!-- Colonne gauche : liste des tests par bloc -->
+  <aside class="sidebar-qcm" id="sidebarQcm">
+    <p class="epreuve-intro">Auto-correction locale, sans IA : les bonnes réponses viennent des
+    corrigés déjà retranscrits. Pilote sur 3 sujets (un par bloc officiel) — d'autres suivront.</p>
+    <input type="search" id="searchQcm" class="search" placeholder="Filtrer (ex : réseaux, UML…)" autocomplete="off">
+    <nav class="tree" id="treeQcm" aria-label="Tests QCM"></nav>
+  </aside>
+
+  <!-- Colonne droite : formulaire de test puis correction -->
+  <main class="reader-qcm" id="readerQcm">
+    <div class="reader-bar">
+      <button type="button" class="btn-back" id="backBtnQcm" aria-label="Retour à la liste">← Liste</button>
+      <div class="reader-meta">
+        <span class="reader-crumb" id="crumbQcm">Aucun test ouvert</span>
+      </div>
+    </div>
+
+    <article class="doc" id="docQcm">
+      <div class="empty-state">
+        <h2>Choisis un test</h2>
+        <p>Sélectionne un sujet dans la liste à gauche, réponds aux questions puis clique sur
+        « Corriger » pour une correction immédiate et automatique.</p>
+      </div>
+    </article>
+  </main>
+
+</div>
+
 <!-- ========== FOOTER ========== -->
 <footer class="footer">
   <span>Dernière ouverture : <span id="updateDate"></span></span>
@@ -133,6 +165,7 @@
 
 <script src="data.js"></script>
 <script src="epreuves.js"></script>
+<script src="qcm.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

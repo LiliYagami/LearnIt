@@ -288,17 +288,18 @@ body{
 .doc th{background:var(--bg-raise);font-weight:650;color:var(--text)}
 .doc tbody tr:nth-child(even){background:rgba(255,255,255,.017)}
 
-/* ============================ BANQUE D'ÉPREUVES ============================ */
-/* Structure dédiée (pas .sidebar/.reader) pour ne pas interférer avec le
-   toggle mobile de la vue Cours, qui se base sur ces classes précises. */
-.sidebar-ep{
+/* ============================ BANQUE D'ÉPREUVES / TESTS QCM ============================ */
+/* Structures dédiées (pas .sidebar/.reader, et .sidebar-ep/.reader-ep distincts de
+   .sidebar-qcm/.reader-qcm) pour ne pas interférer entre le toggle mobile de chaque
+   onglet — chaque paire de classes ne doit correspondre qu'à une seule vue à la fois. */
+.sidebar-ep,.sidebar-qcm{
   background:var(--bg-soft);border:1px solid var(--line);
   border-radius:var(--radius);overflow:hidden;
   position:sticky;top:96px;
   max-height:calc(100vh - 120px);display:flex;flex-direction:column;
 }
 .epreuve-intro{padding:12px;color:var(--muted);font-size:12.5px;border-bottom:1px solid var(--line)}
-.reader-ep{
+.reader-ep,.reader-qcm{
   background:var(--bg-soft);border:1px solid var(--line);
   border-radius:var(--radius);min-height:60vh;overflow:hidden;
 }
@@ -306,6 +307,7 @@ body{
   font-size:10.5px;color:var(--dim);border:1px solid var(--line);
   padding:1px 6px;border-radius:4px;flex:none;margin-left:6px;
 }
+.epreuve-tag.done{color:var(--green);border-color:rgba(63,185,80,.4)}
 .btn-reveal{
   display:block;margin:26px 0 0;font:inherit;font-size:13px;font-weight:600;cursor:pointer;
   background:transparent;border:1px solid var(--accent);color:var(--accent);
@@ -317,6 +319,39 @@ body{
   content:"Corrigé";display:inline-block;margin-bottom:12px;
   font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--green);
 }
+
+/* ============================ TESTS QCM ============================ */
+.qcm-section{
+  font-size:15px;font-weight:700;margin:26px 0 14px;padding-top:18px;
+  border-top:1px dashed var(--line);color:var(--text);
+}
+.qcm-question{
+  border:none;padding:0;margin:0 0 24px;
+}
+.qcm-question legend{
+  font-size:14.5px;font-weight:600;color:var(--text);margin-bottom:10px;padding:0;
+}
+.qcm-hint{font-size:12px;font-weight:500;color:var(--dim)}
+.qcm-option{
+  display:flex;align-items:flex-start;gap:9px;padding:7px 10px;margin-bottom:4px;
+  border:1px solid var(--line);border-radius:7px;cursor:pointer;font-size:13.5px;
+  transition:.15s;
+}
+.qcm-option:hover{border-color:var(--accent)}
+.qcm-option input{margin-top:3px;flex:none}
+.qcm-option input:disabled{cursor:default}
+.qcm-option.qcm-correct{border-color:var(--green);background:rgba(63,185,80,.1)}
+.qcm-option.qcm-wrong{border-color:var(--red);background:rgba(248,81,73,.1)}
+.qcm-note{
+  font-size:12.5px;color:var(--muted);background:var(--bg);border-left:3px solid var(--accent);
+  padding:8px 12px;border-radius:0 6px 6px 0;margin:8px 0 0;
+}
+.qcm-result{
+  margin-top:26px;padding:14px 18px;border-radius:8px;font-size:15px;
+  border:1px solid var(--line);
+}
+.qcm-result.passed{border-color:rgba(63,185,80,.4);background:rgba(63,185,80,.08);color:var(--green)}
+.qcm-result.failed{border-color:rgba(248,81,73,.35);background:rgba(248,81,73,.08);color:var(--red)}
 
 /* ============================ FOOTER ============================ */
 .footer{
@@ -330,7 +365,7 @@ body{
 /* ============================ RESPONSIVE ============================ */
 @media (max-width:1000px){
   .app{grid-template-columns:1fr;padding:0 16px 20px}
-  .sidebar,.sidebar-ep{position:static;max-height:none}
+  .sidebar,.sidebar-ep,.sidebar-qcm{position:static;max-height:none}
   .stats{padding:0 16px;grid-template-columns:repeat(4,1fr);gap:8px}
   .header{padding:14px 16px}
   .tabs{padding:0 16px}
@@ -341,6 +376,8 @@ body{
   body:not(.reading) .reader{display:none}
   body.reading-ep .sidebar-ep{display:none}
   body:not(.reading-ep) .reader-ep{display:none}
+  body.reading-qcm .sidebar-qcm{display:none}
+  body:not(.reading-qcm) .reader-qcm{display:none}
   .btn-back{
     display:inline-block;font:inherit;font-size:12.5px;cursor:pointer;flex:none;
     background:transparent;border:1px solid var(--line);color:var(--muted);

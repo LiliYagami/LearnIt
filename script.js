@@ -2,7 +2,7 @@
    LearnIt — script.js
    1. Stockage       2. Arbre          3. Progression
    4. Lecteur        5. Markdown       6. Recherche
-   7. Épreuves       8. Init
+   7. Épreuves       8. Tests QCM      9. Init
    ============================================================ */
 
 /* ==================== 1. STOCKAGE ==================== */
@@ -40,6 +40,7 @@ const KEY_DONE  = 'learnit.done';
 const KEY_OPEN  = 'learnit.open';
 const KEY_LAST  = 'learnit.last';
 const KEY_DATE  = 'learnit.date';
+const KEY_QCM   = 'learnit.qcm';
 
 let done   = new Set(Store.get(KEY_DONE, []));
 let opened = new Set(Store.get(KEY_OPEN, ['01_Fondamentaux', 'architecture']));
@@ -600,28 +601,228 @@ async function revealCorrige(ep) {
   }
 }
 
-function switchTab(target) {
-  const isCours = target === 'cours';
-  el('viewCours').hidden = !isCours;
-  el('viewEpreuves').hidden = isCours;
-  el('tabCours').classList.toggle('active', isCours);
-  el('tabEpreuves').classList.toggle('active', !isCours);
-  el('tabCours').setAttribute('aria-pressed', String(isCours));
-  el('tabEpreuves').setAttribute('aria-pressed', String(!isCours));
+/* ==================== 8. TESTS QCM ==================== */
+/* Auto-correction locale, sans IA ni backend : les bonnes réponses
+   sont déjà connues (retranscrites dans qcm.js à partir des corrigés
+   vérifiés de 08_Banque_Epreuves/). Meilleur score par test et nombre
+   d'essais sauvegardés dans Store sous KEY_QCM. Seuil de réussite
+   par défaut : 50% de bonnes réponses.                              */
+
+let qcmScores = Store.get(KEY_QCM, {});
+const saveQcmScores = () => Store.set(KEY_QCM, qcmScores);
+let currentQcmTest = null;
+
+function buildQcmTree() {
+  const treeQcm = el('treeQcm');
+  treeQcm.innerHTML = '';
+
+  EPREUVES.forEach(bloc => {
+    const tests = QCM_TESTS.filter(t => t.bloc === bloc.id);
+    if (!tests.length) return;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'section';
+
+    const head = document.createElement('div');
+    head.className = 'node section-node open';
+    head.innerHTML =
+      '<span class="ico">' + bloc.icon + '</span>' +
+      '<span class="name">' + esc(bloc.label) + '</span>' +
+      '<span class="badge">' + tests.length + '</span>';
+
+    const body = document.createElement('div');
+    body.className = 'children';
+
+    tests.forEach(test => {
+      const leaf = document.createElement('button');
+      leaf.type = 'button';
+      leaf.className = 'leaf no-check';
+      leaf.dataset.bloc = bloc.id;
+      leaf.dataset.test = test.id;
+      leaf.dataset.search = (bloc.label + ' ' + test.label).toLowerCase();
+      leaf.innerHTML =
+        '<span class="label">' + esc(test.label) + '</span>' +
+        '<span class="epreuve-tag" data-score-tag="' + test.id + '"></span>';
+      leaf.addEventListener('click', () => openQcmTest(test.id));
+      body.appendChild(leaf);
+    });
+
+    wrap.appendChild(head);
+    wrap.appendChild(body);
+    treeQcm.appendChild(wrap);
+  });
+
+  refreshQcmBadges();
 }
 
-/* ==================== 8. INIT ==================== */
+function refreshQcmBadges() {
+  QCM_TESTS.forEach(test => {
+    const tag = document.querySelector('[data-score-tag="' + test.id + '"]');
+    if (!tag) return;
+    const score = qcmScores[test.id];
+    if (!score) { tag.textContent = 'Pas encore tenté'; tag.classList.remove('done'); return; }
+    const pct = Math.round((score.best.correct / score.best.total) * 100);
+    tag.textContent = score.best.correct + '/' + score.best.total + ' (' + pct + '%)';
+    tag.classList.toggle('done', pct >= 50);
+  });
+}
+
+function filterQcm(query) {
+  const q = query.trim().toLowerCase();
+  const treeQcm = el('treeQcm');
+  const sections = treeQcm.querySelectorAll('.section');
+
+  clearNoResult(treeQcm);
+
+  if (!q) {
+    sections.forEach(s => { s.hidden = false; });
+    treeQcm.querySelectorAll('.leaf').forEach(l => { l.hidden = false; });
+    return;
+  }
+
+  let anyVisible = false;
+  sections.forEach(section => {
+    let sectionHit = false;
+    section.querySelectorAll('.leaf').forEach(leaf => {
+      const hit = leaf.dataset.search.includes(q);
+      leaf.hidden = !hit;
+      if (hit) sectionHit = true;
+    });
+    section.hidden = !sectionHit;
+    if (sectionHit) anyVisible = true;
+  });
+
+  if (!anyVisible) showNoResult(treeQcm, 'Aucun test ne correspond.');
+}
+
+function renderQcmForm(test) {
+  let html = '<form id="qcmForm" class="qcm-form">';
+  test.questions.forEach((q, qi) => {
+    if (q.section) html += '<h3 class="qcm-section">' + esc(q.section) + '</h3>';
+    const multi = q.correct.length > 1;
+    html += '<fieldset class="qcm-question" data-qi="' + qi + '">';
+    html += '<legend>' + (qi + 1) + '. ' + inline(q.text) +
+      (multi ? ' <span class="qcm-hint">(plusieurs réponses attendues)</span>' : '') + '</legend>';
+    q.options.forEach((opt, oi) => {
+      const inputType = multi ? 'checkbox' : 'radio';
+      const name = multi ? 'q' + qi + '_' + oi : 'q' + qi;
+      html += '<label class="qcm-option">' +
+        '<input type="' + inputType + '" name="' + name + '" value="' + oi + '"> ' +
+        '<span>' + inline(opt) + '</span></label>';
+    });
+    html += '</fieldset>';
+  });
+  html += '<button type="submit" class="btn-reveal">Corriger</button></form>';
+  return html;
+}
+
+function openQcmTest(testId) {
+  const test = QCM_TESTS.find(t => t.id === testId);
+  if (!test) return;
+  const bloc = EPREUVES.find(b => b.id === test.bloc);
+
+  currentQcmTest = test;
+  document.querySelectorAll('#treeQcm .leaf').forEach(l =>
+    l.classList.toggle('active', l.dataset.test === testId));
+
+  el('crumbQcm').textContent = (bloc ? bloc.label + ' / ' : '') + test.label;
+  document.body.classList.add('reading-qcm');
+  el('docQcm').innerHTML = renderQcmForm(test);
+
+  el('qcmForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    gradeQcm(test);
+  });
+
+  el('readerQcm').scrollTop = 0;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function gradeQcm(test) {
+  const form = el('qcmForm');
+  let correctCount = 0;
+
+  test.questions.forEach((q, qi) => {
+    const fieldset = form.querySelector('fieldset[data-qi="' + qi + '"]');
+    const inputs = [...fieldset.querySelectorAll('input')];
+    const checked = inputs.filter(i => i.checked).map(i => Number(i.value)).sort();
+    const expected = [...q.correct].sort();
+    const isCorrect = checked.length === expected.length && checked.every((v, i) => v === expected[i]);
+    if (isCorrect) correctCount++;
+
+    inputs.forEach(input => {
+      input.disabled = true;
+      const oi = Number(input.value);
+      const label = input.closest('.qcm-option');
+      if (q.correct.includes(oi)) label.classList.add('qcm-correct');
+      else if (input.checked) label.classList.add('qcm-wrong');
+    });
+
+    if (q.note) {
+      const note = document.createElement('p');
+      note.className = 'qcm-note';
+      note.innerHTML = inline(q.note);
+      fieldset.appendChild(note);
+    }
+    fieldset.classList.add(isCorrect ? 'qcm-question-ok' : 'qcm-question-ko');
+  });
+
+  const total = test.questions.length;
+  const pct = Math.round((correctCount / total) * 100);
+  const passed = pct >= 50;
+
+  const prev = qcmScores[test.id];
+  const isNewBest = !prev || correctCount > prev.best.correct;
+  qcmScores[test.id] = {
+    attempts: (prev ? prev.attempts : 0) + 1,
+    best: isNewBest ? { correct: correctCount, total, date: new Date().toISOString() } : prev.best
+  };
+  saveQcmScores();
+  refreshQcmBadges();
+
+  form.querySelector('button[type="submit"]').remove();
+
+  const result = document.createElement('div');
+  result.className = 'qcm-result' + (passed ? ' passed' : ' failed');
+  result.innerHTML = '<strong>' + correctCount + ' / ' + total + '</strong> (' + pct + '%) — ' +
+    (passed ? 'Réussi ✓' : 'À retravailler');
+  form.appendChild(result);
+}
+
+/* ==================== 9. INIT ==================== */
+
+const TAB_VIEWS = {
+  cours:    { view: 'viewCours',    tab: 'tabCours' },
+  epreuves: { view: 'viewEpreuves', tab: 'tabEpreuves' },
+  qcm:      { view: 'viewQcm',      tab: 'tabQcm' }
+};
+
+function switchTab(target) {
+  Object.entries(TAB_VIEWS).forEach(([key, cfg]) => {
+    const active = key === target;
+    el(cfg.view).hidden = !active;
+    el(cfg.tab).classList.toggle('active', active);
+    el(cfg.tab).setAttribute('aria-pressed', String(active));
+  });
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   buildTree();
   refresh();
   buildEpreuvesTree();
+  buildQcmTree();
 
   el('tabCours').addEventListener('click', () => switchTab('cours'));
   el('tabEpreuves').addEventListener('click', () => switchTab('epreuves'));
+  el('tabQcm').addEventListener('click', () => switchTab('qcm'));
   el('searchEp').addEventListener('input', (e) => filterEpreuves(e.target.value));
   el('backBtnEp').addEventListener('click', () => {
     document.body.classList.remove('reading-ep');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  el('searchQcm').addEventListener('input', (e) => filterQcm(e.target.value));
+  el('backBtnQcm').addEventListener('click', () => {
+    document.body.classList.remove('reading-qcm');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
