@@ -177,7 +177,7 @@ d'épreuve), pas de refonte de la taxonomie.
       pas de nouveau format inventé ; `ressources/liens.md` pointe vers les fichiers du dépôt
       (pas de lien externe inventé).
 
-### Phase 3 — Refonte de la couche de données de l'application (le « BDD » applicatif) ✅ pour 3.1-3.3 (30/07), 3.4 volet 1 en pilote (31/07), volet 2 en attente
+### Phase 3 — Refonte de la couche de données de l'application (le « BDD » applicatif) ✅ pour 3.1-3.4 volet 1 (terminé le 31/07), 3.4 volet 2 en attente
 
 *(Portée clarifiée avec l'utilisateur : il s'agit de la structure de données technique de l'app,
 pas du contenu pédagogique SQL/BDD, qui relève de la Phase 2.)*
@@ -209,26 +209,24 @@ pas du contenu pédagogique SQL/BDD, qui relève de la Phase 2.)*
       reposer sur une auto-déclaration de l'utilisateur en regardant le corrigé (pas fiable), il
       faut une composition + correction automatique. Décomposé en deux volets, décision utilisateur
       le 2026-07-31 :
-      - [x] **Volet 1 — QCM, correction 100% locale (sans IA ni backend)** : `Store.get('learnit.qcm')`
-        stocke `{ [testId]: { attempts, best: {correct, total, date} } }`. **Pilote livré** dans un
-        3ᵉ onglet dédié **« 🧪 Tests QCM »** (`qcm.js` + section 8 de `script.js`, cohérent avec le
-        choix de la Phase 4.2 de garder des vues séparées) : 3 épreuves entièrement structurées en
-        questions/options/bonne(s) réponse(s), une par bloc officiel — `G13_reseaux_serie_a` (20 Q,
-        Tronc Commun), `G15_specialite_qcm_uml` (23 Q, Spécialité), `G3_qcm_dev_web_entrainement`
-        (22 Q après restructuration d'une question de correspondance en 3 questions distinctes, EPP).
-        Le schéma supporte les réponses multiples (`correct` toujours un tableau) — nécessaire, un
-        vrai cas rencontré dans `G3` ("XML, JSON"). Seuil de réussite par défaut : 50%. Testé en
-        navigateur (score exact, surlignage bonne/mauvaise réponse, badge par test, persistance après
-        rechargement, recherche, aucune erreur console).
-        **Reliquat explicite** — 12 fichiers QCM déjà retranscrits restent à structurer par lots
-        suivants (même volume approximatif que l'OCR incrémental de la Phase 2.3) :
-        `G4_reseaux_serie_b` (18 Q), `G10_qcm_architecture_web` (23 Q), `G20_reseaux_serie_f` (20 Q),
-        `TC_architecture_excel_reseaux` (14 Q), `TC_qcm_architecture_web_tableur_reseaux` (31 Q),
-        `ESSF_5_qcm_uml_sql_web_reseaux_ato` (45 Q sur 5 dossiers), `G7_telecommunications` (10 Q),
-        `Specialite_qcm_uml_bdd_poo_reseaux` (20 Q), `G11_laravel_qcm` (25 Q), `G16_qcm_dev_web`
-        (35 Q), `ESSF_epp_qcm_2025` (23 Q), `EPP_qcm_web_php_etudecas_marches_kouande` (30 Q,
-        mélange QCM + étude de cas — vérifier au moment de le traiter si tout est vraiment
-        auto-corrigeable ou s'il faut n'en extraire qu'une partie).
+      - [x] **Volet 1 — QCM, correction 100% locale (sans IA ni backend)** — ✅ **terminé le
+        2026-07-31** (pilote + 3 lots de suite dans la même session). `Store.get('learnit.qcm')`
+        stocke `{ [testId]: { attempts, best: {correct, total, date} } }` dans un 3ᵉ onglet dédié
+        **« 🧪 Tests QCM »** (`qcm.js` + section 8 de `script.js`, cohérent avec le choix de la
+        Phase 4.2 de garder des vues séparées). Le schéma supporte les réponses multiples
+        (`correct` toujours un tableau) — nécessaire, cas rencontrés dans plusieurs sujets sources
+        (ex. G3 "XML, JSON", ESSF2025 "4 réponses"). Seuil de réussite par défaut : 50%.
+        **Bilan final : 19 tests / 362 questions**, les 15 fichiers QCM de la Banque d'épreuves
+        tous structurés (pilote : G13 20Q, G15 23Q, G3 22Q — puis G4 18Q, G10 23Q, G20 20Q,
+        TC_architecture_excel_reseaux 12Q/14 (2 questions exclues, options illisibles/coquille du
+        scan source), TC_qcm_web_tableur_reseaux 31Q, G7 10Q, Specialite_qcm_uml_bdd_poo_reseaux
+        20Q, les 5 dossiers d'ESSF_5_qcm_uml_sql_web_reseaux_ato (85Q au total, répartis sur leurs
+        3 blocs officiels comme les entrées correspondantes d'`epreuves.js`), G11 25Q, G16 35Q,
+        ESSF_epp_qcm_2025 23Q, et le questionnaire QCM (25Q) d'EPP_qcm_web_php_etudecas_marches_kouande
+        — son étude de cas associée reste un exercice ouvert non auto-corrigeable, toujours
+        consultable via la Banque d'épreuves). Testé en navigateur à chaque lot : score exact,
+        surlignage bonne/mauvaise réponse, badge par test, persistance après rechargement,
+        recherche, aucune erreur console.
       - [ ] **Volet 2 — sujets ouverts (UML, SQL, code, calculs réseau)** : toujours en attente.
         Une correction fiable demande un jugement sémantique (IA tierce), donc une clé d'API — qui
         ne peut jamais être posée côté client dans une appli 100% statique sans backend (visible par

@@ -15,7 +15,7 @@ Ce fichier guide Claude Code pour travailler efficacement sur ce projet.
 - **Systèmes** : Linux, Réseaux, Git
 - **Outils** : Excel, Génie logiciel, Méthodologies
 - **Projets** : 3 projets guidés (Blog PHP, Gestion Stock, API)
-- **Examens** : Banque de 40 épreuves (onglet dédié) + Tests QCM auto-corrigés (pilote sur 3 sujets, voir §3.4 du `CahierDeCharge.md`)
+- **Examens** : Banque de 40 épreuves (onglet dédié) + Tests QCM auto-corrigés (19 tests / 362 questions, voir §3.4 du `CahierDeCharge.md`)
 
 ### Nature du projet
 - ✅ **Contenu-d'abord** : 90% Markdown (cours, exercices, corrections)
@@ -71,7 +71,7 @@ python -m http.server 8000
 |---------|------|----------|
 | **`data.js`** | **Source de vérité du cursus** — Array `CURRICULUM` qui pilote l'onglet Cours | Tout nouveau fichier cours/exo doit y être déclaré ou il sera invisible |
 | **`epreuves.js`** | Array `EPREUVES` — Banque d'épreuves, regroupée par bloc officiel | Indépendant de `data.js` (deux onglets séparés, décision Phase 4.2) |
-| **`qcm.js`** | Array `QCM_TESTS` — Tests QCM auto-corrigés localement | Sous-ensemble structuré (question/options/bonne(s) réponse(s)) de certaines épreuves de `epreuves.js` ; pilote sur 3 sujets, voir `CahierDeCharge.md` §3.4 |
+| **`qcm.js`** | Array `QCM_TESTS` — Tests QCM auto-corrigés localement | Sous-ensemble structuré (question/options/bonne(s) réponse(s)) de certaines épreuves de `epreuves.js` ; 19 tests/362 questions, voir `CahierDeCharge.md` §3.4 |
 | **`script.js`** | Logique complète : storage, tree, progression, reader, Markdown, search, épreuves, QCM | Un seul fichier, 9 sections numérotées — **aucune lib externe** |
 | **`index.html`** | Structure HTML (3 onglets : Cours / Banque d'épreuves / Tests QCM) | Simple : charge data.js/epreuves.js/qcm.js puis script.js via `<script>` tags |
 | **`style.css`** | Thème et mise en page | CSS pur, aucun framework (pas de Bootstrap, Tailwind, etc.) |
