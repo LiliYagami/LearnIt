@@ -1120,5 +1120,542 @@ const QCM_TESTS = [
         note: "Appartient à la plage privée 172.16.0.0 – 172.31.255.255 (RFC 1918) ; les trois autres sont des adresses publiques."
       }
     ]
+  },
+  {
+    id: "g7_telecommunications",
+    label: "Télécommunications — synthèse & QCM",
+    bloc: "specialite",
+    epreuveRef: "g7",
+    questions: [
+      {
+        text: "Rôle principal d'un émetteur :",
+        options: ["convertir les signaux en données numériques", "convertir les données en signaux pour la transmission", "recevoir et transformer les signaux", "augmenter la bande passante"],
+        correct: [1]
+      },
+      {
+        text: "Signal représenté par des impulsions binaires (0/1) :",
+        options: ["analogique", "numérique", "électromagnétique", "radio"],
+        correct: [1]
+      },
+      {
+        text: "Technique de modulation qui varie l'amplitude du signal porteur :",
+        options: ["PM", "FM", "AM", "PWM"],
+        correct: [2]
+      },
+      {
+        text: "Principe du multiplexage TDM :",
+        options: ["fréquences différentes sur le même canal", "signaux en alternance à différents intervalles de temps", "plusieurs canaux pour le même signal", "compression avant transmission"],
+        correct: [1],
+        note: "Ne pas confondre FDM (bandes de fréquence différentes, simultané) et TDM (même bande, alternance dans le temps)."
+      },
+      {
+        text: "Protocole garantissant la livraison fiable des données sur Internet :",
+        options: ["HTTP", "FTP", "TCP", "UDP"],
+        correct: [2]
+      },
+      {
+        text: "Médium le mieux adapté aux communications très haute vitesse longue distance :",
+        options: ["cuivre", "fibre optique", "ondes radio", "micro-ondes"],
+        correct: [1]
+      },
+      {
+        text: "Norme définissant les protocoles Wi-Fi :",
+        options: ["IEEE 802.3", "IEEE 802.11", "IEEE 802.15", "IEEE 802.16"],
+        correct: [1]
+      },
+      {
+        text: "Principal avantage de la modulation numérique sur l'analogique :",
+        options: ["moins de bruit et d'interférences", "moins de bande passante requise", "moins de puissance nécessaire", "plus de distance de transmission"],
+        correct: [0]
+      },
+      {
+        text: "Terme désignant le temps de trajet d'un signal d'un point à un autre :",
+        options: ["bande passante", "latence", "débit", "atténuation"],
+        correct: [1]
+      },
+      {
+        text: "Technologie transmettant plusieurs signaux simultanément via des bandes de fréquence différentes :",
+        options: ["TDM", "FDM", "WDM", "CDM"],
+        correct: [1],
+        note: "Multiplexage par Répartition en Fréquence."
+      }
+    ]
+  },
+  {
+    id: "specialite_qcm_uml_bdd_poo_reseaux",
+    label: "QCM — UML, BDD, POO, Réseaux",
+    bloc: "specialite",
+    epreuveRef: "specialite_qcm_uml_bdd_poo_reseaux",
+    questions: [
+      {
+        section: "Dossier I — Modélisation UML",
+        text: "Que signifie une relation « include » entre les cas d'utilisation A et B (A → B) ?",
+        options: ["A est réalisé avant B", "A a toujours besoin du cas d'utilisation B", "A peut éventuellement avoir besoin de B", "B peut éventuellement avoir besoin de A"],
+        correct: [1],
+        note: "A → B en <<include>> signifie que l'exécution de A requiert systématiquement celle de B (contrairement à <<extend>>, qui est conditionnel/optionnel)."
+      },
+      {
+        text: "On considère une association entre la classe Patient et la classe Consultation. Quelle multiplicité mettre du côté Patient ?",
+        options: ["0..1", "0..*", "1..*", "1..1"],
+        correct: [3],
+        note: "La multiplicité indiquée à l'extrémité Patient d'une association exprime combien d'instances de Patient sont liées à une instance de Consultation : une consultation concerne toujours exactement un patient."
+      },
+      {
+        text: "Entre une classe Salle et une classe Table, quelle relation est adéquate ?",
+        options: ["Composition", "Association", "Héritage", "Agrégation"],
+        correct: [0],
+        note: "Une table appartient à une salle donnée et n'a pas de sens en dehors d'elle (lien fort, losange plein)."
+      },
+      {
+        text: "Entre une classe Répertoire et une classe Fichier, quelle relation est adéquate ?",
+        options: ["Composition", "Association", "Héritage", "Agrégation"],
+        correct: [0],
+        note: "Un fichier n'existe pas indépendamment de son répertoire ; supprimer le répertoire supprime ses fichiers — exemple classique de composition."
+      },
+      {
+        text: "Que doit-on faire lors de l'analyse des besoins principaux d'un projet logiciel ?",
+        options: ["Définir toutes les informations nécessaires du futur logiciel", "Découvrir les acteurs et les fonctionnalités du futur logiciel", "Décrire une fonctionnalité du futur logiciel", "Définir les grandes parties du logiciel à créer"],
+        correct: [1]
+      },
+      {
+        text: "Une association binaire est une association bidirectionnelle.",
+        options: ["Vrai", "Faux"],
+        correct: [1],
+        note: "« Binaire » qualifie l'arité de l'association (elle relie exactement 2 classes), pas sa navigabilité. Une association binaire peut très bien être unidirectionnelle."
+      },
+      {
+        section: "Dossier II — Bases de Données",
+        text: "Quelle clause faut-il utiliser pour modifier le champ existant d'une table ?",
+        options: ["ALTER", "FROM", "SELECT", "MODIFY"],
+        correct: [0],
+        note: "ALTER TABLE ... MODIFY/CHANGE ... sert à modifier la structure d'une table existante."
+      },
+      {
+        text: "Quelle clause faut-il utiliser pour filtrer les groupes ?",
+        options: ["HAVING", "FROM", "WHERE", "SELECT"],
+        correct: [0],
+        note: "WHERE filtre les lignes avant regroupement, HAVING filtre les groupes après GROUP BY."
+      },
+      {
+        text: "Pour quel type de données le nombre d'octets utilisés dépend des données d'entrée ?",
+        options: ["Varchar", "Char", "les deux Varchar et Char", "Aucune de ces réponses"],
+        correct: [0],
+        note: "Type à longueur variable : l'espace occupé dépend de la donnée réellement stockée ; Char réserve toujours une longueur fixe."
+      },
+      {
+        text: "Schéma : agent(Numagent, nom, prenom, salaire, qualification, departement). Quelle est la requête pour obtenir le salaire moyen des agents de qualification « programmeur » ?",
+        options: [
+          "Select Numagent, salaire from agent where qualification=\"programmeur\";",
+          "Select Numagent, moyenne(salaire) from agent where qualification=\"programmeur\";",
+          "Select moyenne(salaire) from agent where qualification=\"programmeur\";",
+          "Select avg(salaire) from agent where qualification=\"programmeur\";"
+        ],
+        correct: [3],
+        note: "AVG() est la fonction d'agrégation SQL standard pour une moyenne (moyenne() n'existe pas en SQL) ; inclure Numagent dans le SELECT sans GROUP BY serait de plus syntaxiquement invalide aux côtés d'un agrégat."
+      },
+      {
+        text: "Quelle est la requête pour obtenir le salaire minimum par département ?",
+        options: [
+          "Select min(sal), departement from agent;",
+          "Select Numagent, min(sal) from agent group by departement;",
+          "Select departement, min(sal) from employes group by departement;",
+          "Select min(sal) from agent group by departement;"
+        ],
+        correct: [2],
+        note: "Structurellement, seule la forme SELECT departement, MIN(sal) FROM ... GROUP BY departement; est correcte (les options a et d omettent une information ou une clause nécessaire, b regroupe sur un critère incohérent avec la colonne affichée). Cependant l'option c référence une table employes qui n'existe pas dans le schéma donné (agent) — vraisemblablement une coquille du document source pour agent. Réponse attendue : la structure de c, appliquée à la table agent."
+      },
+      {
+        section: "Dossier III — Programmation orientée objet (Java ou C++)",
+        text: "Quel est le modificateur d'accès le plus contraignant ?",
+        options: ["private", "public", "protected", "package"],
+        correct: [0]
+      },
+      {
+        text: "En Java ou C++, une association (dans un diagramme de classes UML) est-elle implémentée par ?",
+        options: ["une variable d'instance", "une opération", "une variable de classe", "un constructeur"],
+        correct: [0]
+      },
+      {
+        text: "Un rôle (dans un diagramme de classes UML) se traduit-il en Java par ?",
+        options: ["un nom de variable", "une association", "un constructeur", "une opération"],
+        correct: [0]
+      },
+      {
+        text: "À quoi servent les constructeurs ?",
+        options: ["Initialiser les attributs pour obtenir des objets", "Construire les membres de données", "À la fois initialiser les objets et construire les données membres", "Supprimer les objets"],
+        correct: [2]
+      },
+      {
+        text: "Quelle est la sortie du code C++ suivant ? class Calculer { int x, y; public: void val(int, int); int somme() { return (x + y); } }; void Calculer::val(int a, int b) { x = ++a; y = b++; } Calculer::Calculer() { x = 0; y = 0; } int main() { Calculer calcul; calcul.val(5, 10); cout << \"La somme = \" << calcul.somme(); return 0; }",
+        options: ["La somme = 16", "La somme = 17", "La somme = 15"],
+        correct: [0],
+        note: "val(5, 10) : x = ++a (pré-incrément : a devient 6 avant l'affectation) ⟹ x = 6 ; y = b++ (post-incrément : y reçoit la valeur avant incrémentation) ⟹ y = 10. somme() = x + y = 16. (Le second argument était partiellement illisible dans le scan source et a été reconstitué à 10 par cohérence avec les options proposées ; le raisonnement — x = argument+1, y = argument — reste valable quelle que soit sa valeur exacte.)"
+      },
+      {
+        section: "Dossier IV — Téléinformatique et Réseaux",
+        text: "Laquelle des propositions suivantes correspond à une topologie logique ?",
+        options: ["Étoile", "Personal Area Network (PAN)", "Token Ring", "Bus"],
+        correct: [2],
+        note: "Étoile et Bus décrivent un câblage physique ; Token Ring désigne une méthode d'accès/circulation logique du jeton, exemple classique de topologie logique indépendante du câblage réel."
+      },
+      {
+        text: "Quelle est la plage d'hôtes valide dont l'adresse IP 172.16.10.22 / 255.255.255.240 fait partie ?",
+        options: ["172.16.10.20 à 172.16.10.22", "172.16.10.1 à 172.16.10.255", "172.16.10.16 à 172.16.10.23", "172.16.10.17 à 172.16.10.31", "172.16.10.17 à 172.16.10.30"],
+        correct: [4],
+        note: "Masque /28 (255.255.255.240) ⟹ blocs de 16 adresses. 172.16.10.22 appartient au bloc .16–.31 : réseau .16, diffusion .31, plage hôtes utilisable = .17 à .30."
+      },
+      {
+        text: "Dans le modèle OSI, le switch est un périphérique de la couche :",
+        options: ["Réseau", "Liaison de données", "Application", "Physique"],
+        correct: [1]
+      },
+      {
+        text: "Quel protocole est utilisé pour trouver l'adresse MAC d'un périphérique local ?",
+        options: ["ICMP", "IP", "ARP", "RARP"],
+        correct: [2]
+      }
+    ]
+  },
+  /* Les 5 tests suivants viennent d'un seul fichier source (ESSF_5_qcm_uml_sql_web_reseaux_ato,
+     5 dossiers de révision chronométrés de 15 min) qui couvre 5 blocs officiels différents —
+     même découpage que les 5 entrées correspondantes dans epreuves.js (essf5_*). */
+  {
+    id: "essf5_uml",
+    label: "ESSF — Dossier 1 : UML (QCM)",
+    bloc: "specialite",
+    epreuveRef: "essf5_uml",
+    questions: [
+      {
+        text: "Quel type de diagramme représente les interactions entre objets dans un scénario temporel ?",
+        options: ["Diagramme de classes", "Diagramme de cas d'utilisation", "Diagramme de séquence", "Diagramme de composants"],
+        correct: [2],
+        note: "Le diagramme de séquence montre explicitement l'ordre temporel des messages entre objets."
+      },
+      {
+        text: "Quel diagramme UML permet de modéliser les fonctionnalités du système du point de vue de l'utilisateur ?",
+        options: ["Diagramme de séquence", "Diagramme d'activités", "Diagramme de cas d'utilisation", "Diagramme de déploiement"],
+        correct: [2],
+        note: "Le diagramme de cas d'utilisation décrit le système du point de vue des attentes de l'utilisateur (acteurs, fonctionnalités)."
+      },
+      {
+        text: "Dans un diagramme de classes, quel élément représente une relation d'héritage ?",
+        options: ["Une flèche en pointillé", "Une ligne pleine avec un triangle blanc", "Une ligne en zigzag", "Une flèche noire pleine"],
+        correct: [1],
+        note: "L'héritage/généralisation UML se note par une ligne pleine terminée par un triangle blanc (creux), pointant vers la classe parente."
+      },
+      {
+        text: "Quelle est la principale utilité du diagramme d'activités ?",
+        options: ["Représenter la hiérarchie des classes", "Décrire les flux de contrôle ou de données", "Montrer la structure physique du système", "Décrire les interactions entre classes"],
+        correct: [1],
+        note: "Le diagramme d'activités modélise des enchaînements d'actions (flux de contrôle/données), proche d'un algorigramme."
+      },
+      {
+        text: "UML peut être utilisé dans quels types de projets ?",
+        options: ["Uniquement les projets Java", "Tous types de projets logiciels, indépendamment du langage", "Les projets de design graphique", "Uniquement les projets en Python"],
+        correct: [1],
+        note: "UML est une notation de modélisation indépendante du langage de programmation cible."
+      },
+      {
+        text: "UML est principalement utilisé pour :",
+        options: ["Créer des feuilles de style CSS", "Concevoir des interfaces utilisateur", "Modéliser des systèmes logiciels", "Compiler du code"],
+        correct: [2],
+        note: "UML sert avant tout à modéliser (structure et comportement) des systèmes logiciels."
+      },
+      {
+        text: "Quel diagramme UML est utilisé pour représenter la structure statique d'un système ?",
+        options: ["Diagramme d'activités", "Diagramme de cas d'utilisation", "Diagramme de classes", "Diagramme de séquence"],
+        correct: [2],
+        note: "Le diagramme de classes fige la structure statique (classes, attributs, relations) du système."
+      },
+      {
+        text: "Un « acteur » dans un diagramme de cas d'utilisation représente :",
+        options: ["Une fonction du système", "Une table de base de données", "Un utilisateur ou un autre système interagissant avec le système", "Une classe du système"],
+        correct: [2],
+        note: "Un acteur représente toute entité externe (humain ou système) interagissant avec le système modélisé."
+      },
+      {
+        text: "Le diagramme de séquence est utilisé pour modéliser :",
+        options: ["La hiérarchie des classes", "L'interaction entre les objets dans le temps", "Les permissions d'accès", "L'héritage"],
+        correct: [1],
+        note: "Le diagramme de séquence modélise précisément l'interaction chronologique entre objets."
+      },
+      {
+        text: "UML a été créé pour :",
+        options: ["Remplacer les langages de programmation", "Uniformiser la modélisation des systèmes logiciels", "Créer des sites web", "Optimiser les requêtes SQL"],
+        correct: [1],
+        note: "UML a été conçu pour unifier/standardiser les notations de modélisation logicielle (fusion Booch/OMT/OOSE)."
+      }
+    ]
+  },
+  {
+    id: "essf5_sql",
+    label: "ESSF — Dossier 2 : Requêtes SQL (QCM)",
+    bloc: "specialite",
+    epreuveRef: "essf5_sql",
+    questions: [
+      {
+        section: "Dossier 2 — Partie A : correspondance commande → fonction",
+        text: "Quelle est la fonction de la commande SQL SELECT ?",
+        options: ["Supprimer des données", "Grouper des lignes par une colonne", "Ajouter une condition", "Trier les résultats", "Créer une nouvelle table", "Supprimer une table", "Combiner des données de plusieurs tables", "Lire des données", "Ajouter de nouvelles données", "Modifier des données existantes"],
+        correct: [7]
+      },
+      {
+        text: "Quelle est la fonction de la commande SQL INSERT ?",
+        options: ["Supprimer des données", "Grouper des lignes par une colonne", "Ajouter une condition", "Trier les résultats", "Créer une nouvelle table", "Supprimer une table", "Combiner des données de plusieurs tables", "Lire des données", "Ajouter de nouvelles données", "Modifier des données existantes"],
+        correct: [8]
+      },
+      {
+        text: "Quelle est la fonction de la commande SQL UPDATE ?",
+        options: ["Supprimer des données", "Grouper des lignes par une colonne", "Ajouter une condition", "Trier les résultats", "Créer une nouvelle table", "Supprimer une table", "Combiner des données de plusieurs tables", "Lire des données", "Ajouter de nouvelles données", "Modifier des données existantes"],
+        correct: [9]
+      },
+      {
+        text: "Quelle est la fonction de la commande SQL DELETE ?",
+        options: ["Supprimer des données", "Grouper des lignes par une colonne", "Ajouter une condition", "Trier les résultats", "Créer une nouvelle table", "Supprimer une table", "Combiner des données de plusieurs tables", "Lire des données", "Ajouter de nouvelles données", "Modifier des données existantes"],
+        correct: [0]
+      },
+      {
+        text: "Quelle est la fonction de la commande SQL CREATE TABLE ?",
+        options: ["Supprimer des données", "Grouper des lignes par une colonne", "Ajouter une condition", "Trier les résultats", "Créer une nouvelle table", "Supprimer une table", "Combiner des données de plusieurs tables", "Lire des données", "Ajouter de nouvelles données", "Modifier des données existantes"],
+        correct: [4]
+      },
+      {
+        text: "Quelle est la fonction de la commande SQL DROP TABLE ?",
+        options: ["Supprimer des données", "Grouper des lignes par une colonne", "Ajouter une condition", "Trier les résultats", "Créer une nouvelle table", "Supprimer une table", "Combiner des données de plusieurs tables", "Lire des données", "Ajouter de nouvelles données", "Modifier des données existantes"],
+        correct: [5]
+      },
+      {
+        text: "Quelle est la fonction de la clause SQL WHERE ?",
+        options: ["Supprimer des données", "Grouper des lignes par une colonne", "Ajouter une condition", "Trier les résultats", "Créer une nouvelle table", "Supprimer une table", "Combiner des données de plusieurs tables", "Lire des données", "Ajouter de nouvelles données", "Modifier des données existantes"],
+        correct: [2]
+      },
+      {
+        text: "Quelle est la fonction de la clause SQL JOIN ?",
+        options: ["Supprimer des données", "Grouper des lignes par une colonne", "Ajouter une condition", "Trier les résultats", "Créer une nouvelle table", "Supprimer une table", "Combiner des données de plusieurs tables", "Lire des données", "Ajouter de nouvelles données", "Modifier des données existantes"],
+        correct: [6]
+      },
+      {
+        text: "Quelle est la fonction de la clause SQL GROUP BY ?",
+        options: ["Supprimer des données", "Grouper des lignes par une colonne", "Ajouter une condition", "Trier les résultats", "Créer une nouvelle table", "Supprimer une table", "Combiner des données de plusieurs tables", "Lire des données", "Ajouter de nouvelles données", "Modifier des données existantes"],
+        correct: [1]
+      },
+      {
+        text: "Quelle est la fonction de la clause SQL ORDER BY ?",
+        options: ["Supprimer des données", "Grouper des lignes par une colonne", "Ajouter une condition", "Trier les résultats", "Créer une nouvelle table", "Supprimer une table", "Combiner des données de plusieurs tables", "Lire des données", "Ajouter de nouvelles données", "Modifier des données existantes"],
+        correct: [3]
+      },
+      {
+        section: "Dossier 2 — Partie B : QCM",
+        text: "Quelle commande est utilisée pour récupérer des données dans une table ?",
+        options: ["GET", "SELECT", "RETRIEVE", "SHOW"],
+        correct: [1]
+      },
+      {
+        text: "Que fait la commande suivante ? DELETE FROM clients WHERE id = 5;",
+        options: ["Supprime la table « clients »", "Supprime tous les clients sauf celui avec l'ID 5", "Supprime le client avec l'ID 5", "N'affiche que le client avec l'ID 5"],
+        correct: [2]
+      },
+      {
+        text: "Que permet de faire une clause WHERE ?",
+        options: ["Définir une nouvelle table", "Choisir une base de données", "Appliquer des conditions à une requête", "Trier les résultats"],
+        correct: [2]
+      },
+      {
+        text: "Quel mot-clé permet de trier les résultats d'une requête ?",
+        options: ["SORT", "FILTER", "GROUP BY", "ORDER BY"],
+        correct: [3]
+      },
+      {
+        text: "Que retourne cette requête ? SELECT COUNT(*) FROM commandes;",
+        options: ["Le nombre de commandes", "Toutes les commandes", "Le total des montants de commandes", "Les détails de la commande la plus récente"],
+        correct: [0]
+      }
+    ]
+  },
+  {
+    id: "essf5_techweb",
+    label: "ESSF — Dossier 3 : Technologies web (QCM)",
+    bloc: "epp",
+    epreuveRef: "essf5_techweb",
+    questions: [
+      {
+        text: "Quel langage est utilisé pour structurer une page web ?",
+        options: ["CSS", "JavaScript", "HTML", "PHP"],
+        correct: [2]
+      },
+      {
+        text: "Quelle est la fonction principale du CSS ?",
+        options: ["Créer une base de données", "Appliquer du style à une page web", "Générer des interactions dynamiques", "Envoyer des emails"],
+        correct: [1]
+      },
+      {
+        text: "Le JavaScript est exécuté principalement :",
+        options: ["Sur le serveur uniquement", "Dans le navigateur de l'utilisateur", "Dans une base de données", "Par un moteur de recherche"],
+        correct: [1]
+      },
+      {
+        text: "Quel est un langage couramment utilisé côté serveur (backend) ?",
+        options: ["HTML", "CSS", "PHP", "SVG"],
+        correct: [2]
+      },
+      {
+        text: "Quel type de données est retourné par la fonction typeof en JavaScript ?",
+        options: ["Une chaîne de caractères représentant le type de la variable", "Un objet contenant le type de la variable", "Un booléen indiquant si la variable est un objet", "Un nombre entier représentant le type de la variable"],
+        correct: [0]
+      },
+      {
+        text: "Quelle méthode JavaScript permet d'ajouter un écouteur d'événements à un élément ?",
+        options: ["addEventListener()", "attachEvent()", "setEvent()", "bindEvent()"],
+        correct: [0]
+      },
+      {
+        text: "Quelle syntaxe est correcte pour déclarer une fonction en JavaScript ?",
+        options: ["function myFunction[] {}", "function myFunction() {}", "function = myFunction() {}", "myFunction() = function {}"],
+        correct: [1]
+      },
+      {
+        text: "Quelle est la fonction principale de la balise <main> en HTML5 ?",
+        options: ["Structurer l'en-tête de la page", "Contenir le contenu principal de la page", "Contenir les éléments de navigation", "Structurer le pied de page"],
+        correct: [1]
+      },
+      {
+        text: "Quelle propriété CSS3 est utilisée pour animer un élément ?",
+        options: ["animation", "animate", "transition", "transform"],
+        correct: [0],
+        note: "La propriété nommément dédiée à l'animation est animation (associée à des règles @keyframes) : c'est la réponse la plus rigoureuse à la question posée. Le document source comportait des annotations peu claires sur les options C et D ; transition anime un changement d'état simple et transform applique une transformation statique — aucune des deux n'est, à proprement parler, « la propriété pour créer une animation »."
+      },
+      {
+        text: "Que permet la propriété transform: scale() en CSS3 ?",
+        options: ["Déplacer un élément dans la page", "Modifier la couleur d'un élément", "Redimensionner un élément", "Appliquer une animation à un élément"],
+        correct: [2]
+      }
+    ]
+  },
+  {
+    id: "essf5_reseaux",
+    label: "ESSF — Dossier 4 : Réseaux informatiques (QCM)",
+    bloc: "epp",
+    epreuveRef: "essf5_reseaux",
+    questions: [
+      {
+        text: "Quel est le rôle principal d'un routeur dans un réseau informatique ?",
+        options: ["Connecter des ordinateurs à un réseau local", "Diriger les paquets de données entre différents réseaux", "Fournir des services de stockage de données", "Assurer la sécurité d'un réseau"],
+        correct: [1],
+        note: "Le routeur achemine les paquets entre réseaux différents (contrairement au switch, qui opère au sein d'un même réseau local)."
+      },
+      {
+        text: "Quel est le masque de 10.35.89.5/19 ?",
+        options: ["255.255.255.0", "255.255.255.224", "255.255.224.0", "255.255.192.0"],
+        correct: [2],
+        note: "/19 = 16 bits (deux premiers octets) + 3 bits supplémentaires dans le 3ᵉ octet (11100000 = 224) ⟹ 255.255.224.0."
+      },
+      {
+        text: "Quelle est la principale différence entre un LAN et un WAN ?",
+        options: ["Un LAN couvre une zone géographique plus grande qu'un WAN", "Un WAN est utilisé pour les réseaux domestiques, tandis qu'un LAN est utilisé dans les entreprises", "Un LAN est limité à une petite zone géographique, tandis qu'un WAN couvre une grande zone géographique", "Un WAN est plus rapide qu'un LAN"],
+        correct: [2],
+        note: "Définition standard : LAN = réseau local restreint, WAN = réseau étendu (multi-sites, longue distance)."
+      },
+      {
+        text: "Quelle couche du modèle OSI est responsable du routage des paquets entre différents réseaux ?",
+        options: ["Couche 1", "Couche 2", "Couche 3", "Couche 7"],
+        correct: [2],
+        note: "La couche Réseau du modèle OSI gère l'adressage logique et le routage entre réseaux."
+      },
+      {
+        text: "Quelle est la notation CIDR d'un masque de sous-réseau de classe A par défaut ?",
+        options: ["/8", "/16", "/24", "/32"],
+        correct: [0],
+        note: "Une adresse de classe A réserve le premier octet au réseau ⟹ masque par défaut 255.0.0.0 = /8."
+      },
+      {
+        text: "Quel est le rôle du DNS dans un réseau informatique ?",
+        options: ["Traduire les adresses IP en noms de domaine", "Gérer la sécurité des réseaux", "Diriger les paquets de données entre les réseaux", "Fournir un accès Internet à un réseau"],
+        correct: [0],
+        note: "Le DNS fait correspondre noms de domaine et adresses IP ; la formulation de l'option (IP → nom) correspond en toute rigueur à la résolution inverse, la direction la plus courante étant nom → IP. Réponse retenue faute d'alternative plus pertinente parmi les choix proposés."
+      },
+      {
+        text: "Quel est l'objectif principal du cryptage dans un réseau informatique ?",
+        options: ["Rendre les données accessibles à tout le monde", "Protéger la confidentialité des données en rendant leur lecture impossible sans clé", "Accélérer la transmission des données", "Identifier les adresses IP des utilisateurs"],
+        correct: [1]
+      },
+      {
+        text: "Quelle couche du modèle OSI est responsable de l'établissement de la connexion entre les applications ?",
+        options: ["Couche 5 (Session)", "Couche 6 (Présentation)", "Couche 7 (Application)", "Couche 4 (Transport)"],
+        correct: [3],
+        note: "La couche Transport (ex. TCP, via son établissement de connexion en 3 temps) gère l'établissement/la fin de connexion entre processus applicatifs ; la couche Session (5) gère plutôt le dialogue une fois la connexion ouverte."
+      },
+      {
+        text: "Quelle est la capacité maximale d'hôtes dans un réseau de classe A avec le masque par défaut 255.0.0.0 ?",
+        options: ["65 536 hôtes", "16 777 214 hôtes", "256 hôtes", "256 000 hôtes"],
+        correct: [1],
+        note: "2²⁴ − 2 (24 bits hôtes disponibles sur un /8) = 16 777 214 adresses utilisables."
+      },
+      {
+        text: "Si un réseau de classe A avec l'adresse 10.0.0.0 est subdivisé en sous-réseaux avec un masque /11, combien de sous-réseaux peuvent être créés ?",
+        options: ["2", "4", "8", "16"],
+        correct: [2],
+        note: "Masque par défaut classe A = /8 ; passer à /11 emprunte 11 − 8 = 3 bits ⟹ 2³ = 8 sous-réseaux."
+      }
+    ]
+  },
+  {
+    id: "essf5_ato",
+    label: "ESSF — Dossier 5 : ATO / Architecture (QCM)",
+    bloc: "tronc_commun",
+    epreuveRef: "essf5_ato",
+    questions: [
+      {
+        text: "Quelle est la fonction principale du processeur (CPU) ?",
+        options: ["Stocker les données", "Exécuter les instructions des programmes", "Gérer les périphériques externes", "Fournir de l'énergie à l'ordinateur"],
+        correct: [1]
+      },
+      {
+        text: "Quelle est la principale différence entre la RAM et la ROM ?",
+        options: ["La RAM est permanente, tandis que la ROM est volatile", "La RAM est utilisée pour les données à court terme, tandis que la ROM contient des instructions permanentes", "La RAM est plus lente que la ROM", "La ROM est utilisée pour stocker les programmes en cours d'exécution"],
+        correct: [1]
+      },
+      {
+        text: "Quelle est la fonction d'un bus d'adresse dans un ordinateur ?",
+        options: ["Transférer les données entre les composants", "Spécifier les adresses mémoire pour les lectures et écritures de données", "Fournir l'alimentation aux composants", "Diriger les flux de données vers les périphériques externes"],
+        correct: [1]
+      },
+      {
+        text: "Quelle est la principale différence entre un HDD et un SSD ?",
+        options: ["Le SSD est plus rapide que le HDD car il utilise de la mémoire flash", "Le SSD utilise des disques rotatifs, tandis que le HDD utilise de la mémoire flash", "Le HDD est plus cher que le SSD", "Le SSD est plus lent que le HDD"],
+        correct: [0]
+      },
+      {
+        text: "Quelle est la fonction d'un GPU dans un ordinateur ?",
+        options: ["Gérer les entrées/sorties", "Traiter les graphiques et l'affichage", "Stocker les données", "Fournir de l'énergie aux composants"],
+        correct: [1]
+      },
+      {
+        text: "Quel est le rôle de la carte mère dans un ordinateur ?",
+        options: ["Fournir de l'énergie à l'ordinateur", "Relier tous les composants matériels entre eux et permettre leur communication", "Exécuter les instructions des programmes", "Gérer les périphériques externes"],
+        correct: [1]
+      },
+      {
+        text: "Quel est l'objectif de l'architecture von Neumann dans un ordinateur ?",
+        options: ["Séparer les mémoires pour les données et les instructions", "Utiliser la même mémoire pour stocker à la fois les données et les instructions", "Réduire la vitesse du processeur", "Ajouter des périphériques à l'ordinateur"],
+        correct: [1]
+      },
+      {
+        text: "Quelle est la principale fonction de l'alimentation d'un ordinateur ?",
+        options: ["Stocker les données", "Fournir l'énergie nécessaire pour faire fonctionner les composants", "Gérer les entrées et sorties", "Effectuer les calculs"],
+        correct: [1]
+      },
+      {
+        text: "Quel type de mémoire est utilisée pour stocker le BIOS dans un ordinateur ?",
+        options: ["RAM", "ROM", "Cache", "SSD"],
+        correct: [1],
+        note: "Le BIOS/firmware est stocké dans une mémoire non volatile (ROM/EEPROM), disponible dès la mise sous tension."
+      },
+      {
+        text: "Lorsque vous démarrez un ordinateur, qui est responsable du test de démarrage (POST) ?",
+        options: ["Le système d'exploitation", "Le BIOS", "La RAM", "Le processeur"],
+        correct: [1],
+        note: "Le BIOS exécute le POST (Power-On Self-Test) au démarrage, avant même le chargement du système d'exploitation."
+      }
+    ]
   }
 ];
