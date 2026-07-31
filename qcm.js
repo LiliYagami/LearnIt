@@ -1657,5 +1657,630 @@ const QCM_TESTS = [
         note: "Le BIOS exécute le POST (Power-On Self-Test) au démarrage, avant même le chargement du système d'exploitation."
       }
     ]
+  },
+  {
+    id: "g11_laravel_qcm",
+    label: "Laravel — QCM",
+    bloc: "epp",
+    epreuveRef: "g11",
+    questions: [
+      {
+        text: "Différence entre Eloquent et Query Builder ?",
+        options: ["aucune différence", "Eloquent retourne des objets modèles, Query Builder retourne des tableaux", "Query Builder est plus lent qu'Eloquent", "Eloquent n'utilise pas PDO"],
+        correct: [1],
+        note: "Eloquent (ORM) hydrate des objets modèles ; Query Builder retourne des tableaux/collections bruts."
+      },
+      {
+        text: "Que fait firstOrFail() ?",
+        options: ["retourne tous les résultats", "retourne le premier résultat ou génère une erreur 404", "retourne null si aucun résultat", "supprime le premier résultat"],
+        correct: [1],
+        note: "Lève une ModelNotFoundException (→ 404) si rien n'est trouvé, contrairement à first() qui renvoie null."
+      },
+      {
+        text: "Commande pour créer un seeder :",
+        options: ["php artisan make:seed", "php artisan create:seeder ProductSeeder", "php artisan make:seeder ProductSeeder", "php artisan db:seed ProductSeeder"],
+        correct: [2]
+      },
+      {
+        text: "Commande pour exécuter un seeder :",
+        options: ["php artisan run:seeder", "php artisan seeder:run", "php artisan db:seed", "php artisan migrate:seed"],
+        correct: [2]
+      },
+      {
+        text: "Directive Blade pour étendre un layout :",
+        options: ["@use('layouts.app')", "@extends('layouts.app')", "@layout('layouts.app')", "@template('layouts.app')"],
+        correct: [1]
+      },
+      {
+        text: "Que retourne pluck() sur un modèle ?",
+        options: ["tous les enregistrements en collection de modèles", "une liste de valeurs d'une colonne spécifique", "la première ligne de la table", "un tableau associatif clé-valeur automatique"],
+        correct: [1],
+        note: "Extrait les valeurs d'une seule colonne sous forme de collection simple."
+      },
+      {
+        text: "Directive Blade qui inclut une autre vue :",
+        options: ["@extends", "@section", "@include", "@yield"],
+        correct: [2],
+        note: "@extends/@yield/@section gèrent l'héritage de layout, pas l'inclusion de sous-vue."
+      },
+      {
+        text: "Que fait with() dans une requête Eloquent ?",
+        options: ["ajoute des colonnes au SELECT", "charge une relation pour éviter le N+1", "exécute une requête AJAX", "fait un groupBy automatique"],
+        correct: [1],
+        note: "with() = eager loading, charge une relation en une requête au lieu d'une par ligne (problème N+1)."
+      },
+      {
+        text: "Commande pour créer un middleware :",
+        options: ["php artisan make:provider CheckUser", "php artisan make:middleware CheckUser", "php artisan middleware:make CheckUser", "php artisan create:middleware CheckUser"],
+        correct: [1]
+      },
+      {
+        text: "Que fait php artisan storage:link ?",
+        options: ["supprime le dossier storage", "crée un lien symbolique entre storage/app/public et public/storage", "télécharge un fichier depuis le storage", "synchronise les assets vers un CDN"],
+        correct: [1],
+        note: "Rend accessibles publiquement les fichiers stockés dans storage/app/public."
+      },
+      {
+        text: "Que fait la méthode route() dans Blade ?",
+        options: ["génère un lien absolu sans nom de route", "génère l'URL d'une route nommée", "déclare une route dans Blade", "exécute une route directement"],
+        correct: [1]
+      },
+      {
+        text: "Que signifie RESTful ?",
+        options: ["une méthode de cryptage d'API", "un style d'architecture basé sur les verbes HTTP (GET/POST/PUT/DELETE)", "une commande artisan spéciale", "un type de modèle Laravel"],
+        correct: [1]
+      },
+      {
+        text: "Commande qui rafraîchit toutes les migrations en les recréant :",
+        options: ["migrate:reset", "migrate:rollback", "migrate:refresh", "migrate:fresh"],
+        correct: [2],
+        note: "Correspond littéralement à « rafraîchir » (rollback puis re-migration) ; migrate:fresh va plus loin en supprimant directement toutes les tables sans exécuter les down()."
+      },
+      {
+        text: "Méthode qui crée un enregistrement et le renvoie :",
+        options: ["Product::insert($data)", "Product::create($data)", "Product::update($data)", "Product::save($data)"],
+        correct: [1],
+        note: "Insère et renvoie l'instance du modèle créé (contrairement à insert(), qui ne renvoie pas de modèle)."
+      },
+      {
+        text: "Que fait hasMany() ?",
+        options: ["relation plusieurs-à-plusieurs", "relation un-à-plusieurs", "relation un-à-un", "relation polymorphe uniquement"],
+        correct: [1]
+      },
+      {
+        text: "Commande de rollback des migrations :",
+        options: ["migrate:rollback", "migrate:reverse", "rollback:migration", "down:migration"],
+        correct: [0]
+      },
+      {
+        text: "Que permet nullable() dans une migration ?",
+        options: ["ajouter une clé étrangère", "rendre un champ obligatoire", "permettre les valeurs nulles sur la colonne", "supprimer les champs automatiquement"],
+        correct: [2]
+      },
+      {
+        text: "Que permet php artisan make:request StoreBookRequest ?",
+        options: ["créer une migration", "créer une vue de formulaire", "créer une classe de validation personnalisée", "créer une route RESTful automatique"],
+        correct: [2],
+        note: "Une Form Request Laravel encapsule les règles de validation d'une requête."
+      },
+      {
+        text: "Méthode évitant les injections SQL en Eloquent :",
+        options: ["selectRaw()", "bindValues()", "requête préparée", "l'utilisation d'Eloquent directement"],
+        correct: [2],
+        note: "Eloquent utilise PDO avec liaison de paramètres (requêtes préparées) en interne, ce qui protège nativement des injections SQL."
+      },
+      {
+        text: "Que permet old('champ') dans Blade ?",
+        options: ["afficher une ancienne version d'un fichier", "récupérer la valeur saisie précédemment par l'utilisateur", "recharger une ancienne page", "réinitialiser un formulaire"],
+        correct: [1]
+      },
+      {
+        text: "Comment Laravel protège-t-il les formulaires contre le CSRF ?",
+        options: ["hash dans l'URL", "session utilisateur", "directive @csrf", "cryptage des champs input"],
+        correct: [2]
+      },
+      {
+        text: "Méthode pour vérifier qu'un champ est unique en base :",
+        options: ["unique('table')", "validateUnique('column')", "Rule::unique('table')", "Eloquent::check('unique')"],
+        correct: [2]
+      },
+      {
+        text: "Méthode qui supprime un fichier dans le storage Laravel :",
+        options: ["File::remove()", "Storage::delete('fichier.txt')", "unlink('fichier.txt')", "Storage::erase()"],
+        correct: [1]
+      },
+      {
+        text: "Helper Laravel générant une URL à partir d'une route nommée :",
+        options: ["generate_url()", "route()", "url()", "link_to()"],
+        correct: [1]
+      },
+      {
+        text: "Méthode pour récupérer les enregistrements mis à jour récemment :",
+        options: ["latest()", "updated_at()->get()", "whereUpdatedAt()", "recent()"],
+        correct: [0],
+        note: "Trie par défaut sur created_at décroissant (paramétrable, ex. latest('updated_at'))."
+      }
+    ]
+  },
+  {
+    id: "g16_qcm_dev_web",
+    label: "QCM — Développement Web (HTML/CSS/PHP/JS)",
+    bloc: "epp",
+    epreuveRef: "g16",
+    questions: [
+      {
+        text: "Trouver l'intrus :",
+        options: ["<ul>", "<li>", "<a>", "<div>", "<img>", "<span>"],
+        correct: [4],
+        note: "Seul élément auto-fermant (sans balise fermante) parmi la liste."
+      },
+      {
+        text: "Attribut indiquant la destination d'un lien :",
+        options: ["class", "href", "src", "link"],
+        correct: [1]
+      },
+      {
+        text: "Propriété appliquant une largeur de 100% moins 50px :",
+        options: ["width: auto - 50px;", "width: 100%- 50px;", "width: calc(100% - 50px);", "width: #captain.flam;"],
+        correct: [2]
+      },
+      {
+        text: "Comment faire qu'une div prenne toute la largeur disponible ?",
+        options: ["width:100%;padding:10%;", "min-width:100%;", "width:80%;padding:10%;", "c'est automatique, rien à spécifier"],
+        correct: [3],
+        note: "Un <div> est un élément de bloc : il occupe 100% de la largeur de son parent par défaut, sans qu'il soit nécessaire de le préciser."
+      },
+      {
+        text: "position: relative :",
+        options: ["positionne par rapport à un autre élément repère", "positionne par rapport aux limites du parent", "décale l'élément par rapport à sa position normale, en flux", "applique la relativité générale à la mise en page"],
+        correct: [2]
+      },
+      {
+        text: "Élément en position: absolute avec left: 100px se place à :",
+        options: ["100px du bord de la fenêtre", "100px du bord de <html>", "100px du bord de <body>", "100px du bord de son parent", "100px du bord de son plus proche ancêtre positionné"],
+        correct: [4],
+        note: "Un élément absolute se positionne par rapport à son plus proche ancêtre positionné (relative/absolute/fixed), ou à défaut à l'élément racine."
+      },
+      {
+        text: "Charger une feuille de style uniquement en format paysage :",
+        options: ["size=\"landscape\"", "media=\"screen\" size=\"landscape\"", "media=\"landscape\"", "media=\"(orientation: landscape)\""],
+        correct: [3]
+      },
+      {
+        text: "a:active {color: red;} s'applique à :",
+        options: ["liens vers des pages mises à jour régulièrement", "lien vers la page en cours", "n'importe quel lien, au moment où on clique dessus", "n'importe quel lien, au survol"],
+        correct: [2]
+      },
+      {
+        text: "Fonction retournant la longueur d'une chaîne :",
+        options: ["strlen", "strlength", "length", "substr"],
+        correct: [0]
+      },
+      {
+        text: "$tableau = Array('chaton','ornithorynque','dauphin'); — accès au premier élément :",
+        options: ["$tableau[1]", "$tableau[0]", "$tableau{0}", "$tableau.get(1)"],
+        correct: [1],
+        note: "Les tableaux PHP sont indexés à partir de 0."
+      },
+      {
+        text: "Vérifier l'égalité de $a et $b :",
+        options: ["$a = $b", "$a == $b", "$a != $b", "if($a,$b)"],
+        correct: [1]
+      },
+      {
+        text: "Utilité de l'opérateur || :",
+        options: ["toutes les conditions réalisées", "une seule condition réalisée", "au moins une condition réalisée"],
+        correct: [2]
+      },
+      {
+        text: "for ($i=0 ; $i<=3 ; $i++) { echo $i; } : exécutée",
+        options: ["2 fois", "3 fois", "4 fois"],
+        correct: [2],
+        note: "$i prend les valeurs 0, 1, 2, 3 (la boucle s'arrête quand $i<=3 devient faux, soit à $i=4)."
+      },
+      {
+        text: "$a = 4; — quelle instruction affiche 4 = quatre ?",
+        options: ["echo '$a = quatre';", "echo '$a = 2+2';", "echo \"$a = quatre\";"],
+        correct: [2],
+        note: "Les guillemets doubles interpolent les variables PHP ; les guillemets simples ne le font pas."
+      },
+      {
+        text: "Méthode à privilégier pour l'envoi d'informations sensibles par formulaire :",
+        options: ["get", "mailto", "post", "secret"],
+        correct: [2]
+      },
+      {
+        text: "Fonction retournant le nombre de secondes depuis le 1ᵉʳ janvier 1970 :",
+        options: ["time", "timestamp", "mktime", "microtime"],
+        correct: [0]
+      },
+      {
+        text: "Ouvrir un fichier en écriture pour ajouter des données à la fin :",
+        options: ["fopen(\"f\",\"r+\")", "fopen(\"f\",\"w\")", "fopen(\"f\",\"a\")"],
+        correct: [2],
+        note: "Le mode a (append) ajoute à la fin sans écraser le contenu existant."
+      },
+      {
+        text: "Fonction retirant un élément de la fin d'un tableau :",
+        options: ["array_splice()", "array_pop()", "array_pad()", "array_shift()"],
+        correct: [1]
+      },
+      {
+        text: "Fonction envoyant des en-têtes HTTP avant le contenu :",
+        options: ["parse_url()", "http_post()", "header()"],
+        correct: [2]
+      },
+      {
+        text: "Séparateurs de la méthode GET pour ajouter des données à l'URL :",
+        options: ["? puis %", "% puis &", "? puis &", "% puis ;"],
+        correct: [2]
+      },
+      {
+        text: "Créer une session utilisable via des variables de session :",
+        options: ["init_session()", "var_session()", "session_start()", "session()"],
+        correct: [2]
+      },
+      {
+        text: "Obtenir l'identifiant unique d'une session :",
+        options: ["get_session()", "session_id()", "$_SESSION[\"ID\"]", "$_SESSION[\"ID_PHP\"]"],
+        correct: [1]
+      },
+      {
+        text: "array_pop() :",
+        options: ["retourne le premier élément sans le supprimer", "retourne le dernier sans le supprimer", "retourne le dernier et le supprime", "retourne le premier et le supprime"],
+        correct: [2]
+      },
+      {
+        text: "continue dans une boucle for/foreach :",
+        options: ["sort de la boucle", "poursuit malgré une erreur", "passe à l'itération suivante", "n'existe pas en PHP"],
+        correct: [2]
+      },
+      {
+        text: "Préciser le script lancé par le bouton submit :",
+        options: ["<form type=\"page.php\">", "<form action=\"page.php\">", "<form script=\"page.php\">", "<form submit=\"page.php\">"],
+        correct: [1]
+      },
+      {
+        text: "Tableau contenant les cookies du visiteur :",
+        options: ["$SETCOOKIE", "$COOKIES", "$HTTP_COOKIES", "$_COOKIE", "$HTTP_COOKIES_VARS"],
+        correct: [3]
+      },
+      {
+        text: "Fonction lisant le résultat d'une ressource MySQL de mysql_query() :",
+        options: ["mysql_fetch_row()", "mysql_data_seek()", "mysql_affected_rows()"],
+        correct: [0],
+        note: "API mysql_*, dépréciée depuis PHP 7 — voir 02_Programmation/PHP_MySQL pour l'équivalent mysqli_*."
+      },
+      {
+        text: "Fonction effaçant un fichier :",
+        options: ["delete()", "unlink()", "remove()", "clearfile()"],
+        correct: [1]
+      },
+      {
+        text: "Trier un tableau en ordre inverse :",
+        options: ["$tableau = ksort($tableau);", "ksort($tableau)", "$tableau = rsort($tableau);", "rsort($tableau);"],
+        correct: [3],
+        note: "rsort() trie par référence et renvoie un booléen (pas le tableau) : l'écrire $tableau = rsort($tableau); écraserait $tableau avec true/false — piège classique. ksort() trie par clé, pas en ordre inverse de valeur : hors sujet ici."
+      },
+      {
+        text: "Syntaxe correcte :",
+        options: ["if (a != 2) { }", "if a != 2 { }", "if (a <> 2) { }", "if a <> 2 { }"],
+        correct: [0],
+        note: "Les parenthèses sont obligatoires autour de la condition (élimine b et d) ; != est l'opérateur de différence universel (valide en PHP et en JS, contrairement à <>, absent de JavaScript)."
+      },
+      {
+        text: "Dans un fichier JavaScript externe (.js), il faut :",
+        options: ["entourer le code de <script>", "préciser l'encodage via @charset", "échapper les caractères spéciaux (X)HTML", "aucune des réponses précédentes"],
+        correct: [3],
+        note: "Un fichier .js externe ne contient que du JavaScript brut : pas de balises <script>, pas de @charset (règle CSS), pas d'échappement HTML."
+      },
+      {
+        text: "Lequel de ces événements n'existe pas ?",
+        options: ["blur", "load", "mouseclick", "mouseout"],
+        correct: [2],
+        note: "L'événement standard s'appelle click, pas mouseclick."
+      },
+      {
+        text: "Quelle méthode n'existe pas dans le DOM ?",
+        options: ["getElementsByClassName", "getElementsByTagName", "getElementsByAttribute", "getElementById"],
+        correct: [2]
+      },
+      {
+        text: "var iNum = 12; iNum %= 2; — valeur finale de iNum ?",
+        options: ["6", "14", "0.12", "0", "10"],
+        correct: [3],
+        note: "12 % 2 = 0 (12 est divisible par 2 sans reste)."
+      },
+      {
+        text: "Méthode pour comparer deux chaînes en JavaScript :",
+        options: ["charAt()", "charCodeAt()", "indexOf()", "localeCompare()"],
+        correct: [3]
+      }
+    ]
+  },
+  {
+    id: "essf_epp_qcm_2025",
+    label: "ESSF — QCM HTML5/PHP/CSS/MySQL/JS (Session 2025)",
+    bloc: "epp",
+    epreuveRef: "essf_epp_qcm_2025",
+    questions: [
+      {
+        section: "HTML5",
+        text: "Balise à utiliser de préférence pour le titre principal d'une page HTML :",
+        options: ["<h1>", "<head>", "<heading>", "<h6>"],
+        correct: [0]
+      },
+      {
+        text: "Balise HTML pour définir un champ de saisie de texte :",
+        options: ["<input>", "<textarea>", "<select>", "<button>"],
+        correct: [0],
+        note: "<textarea> sert au texte multi-lignes, <select> aux listes déroulantes."
+      },
+      {
+        text: "Syntaxe correcte pour embarquer une image :",
+        options: ["<img>src=\"mon-image.jpg\" alt=\"Une image\"</img>", "<img src=\"mon-image.jpg\" alt=\"Une image\">", "<img href=\"mon-image.jpg\" alt=\"Une image\">"],
+        correct: [1],
+        note: "<img> est une balise auto-fermante (pas de balise fermante </img>), l'attribut source est src, pas href."
+      },
+      {
+        text: "Balise HTML pour insérer une vidéo :",
+        options: ["<video>", "<movie>", "<media>", "<film>"],
+        correct: [0]
+      },
+      {
+        text: "source.html est dans c:\\site\\, cible.html est dans c:\\site\\documents\\travaux\\. Quel est le bon lien ?",
+        options: ["<a href=\"documents/travaux/cible.html\">", "<a href=\"site/documents/travaux/cible.html\">", "<a href=\"cible.html\">"],
+        correct: [0]
+      },
+      {
+        text: "source.html est dans c:\\site\\ et fait un lien vers ../cible.html. Où se trouve cible.html ?",
+        options: ["c:\\dossier\\cible.html", "c:\\..\\cible.html", "c:\\cible.html"],
+        correct: [2],
+        note: "../ remonte d'un niveau depuis c:\\site\\, soit c:\\ (parent de site)."
+      },
+      {
+        section: "PHP",
+        text: "Que produit ce script ? <?php $a = 1.5; $b = 2.2; $c = $a + $b; print $c; ?>",
+        options: ["je ne sais pas", "3,7", "3.7", "le script génère une erreur"],
+        correct: [2],
+        note: "Addition de deux flottants ; PHP affiche . comme séparateur décimal (jamais ,)."
+      },
+      {
+        text: "Que produit ce script ? <?php $a = \"4\"; $b = \"2\"; $c = $a.$b; print $c; ?>",
+        options: ["je ne sais pas", "8", "24", "42"],
+        correct: [3],
+        note: "L'opérateur . concatène des chaînes : \"4\".\"2\" = \"42\" (pas d'addition numérique)."
+      },
+      {
+        section: "CSS",
+        text: "Propriété pour définir la largeur d'un élément :",
+        options: ["width", "height", "size", "margin"],
+        correct: [0]
+      },
+      {
+        text: "Propriété pour changer la police de caractères :",
+        options: ["font-family", "font-size", "text-transform", "font-style"],
+        correct: [0]
+      },
+      {
+        text: "Propriété pour modifier la couleur d'arrière-plan :",
+        options: ["background-color", "color", "border", "background-image"],
+        correct: [0]
+      },
+      {
+        text: "Principale différence entre include et require en PHP :",
+        options: [
+          "include exécute le code du fichier inclus, require importe seulement les variables/fonctions",
+          "(idem a)",
+          "(idem a)",
+          "include produit un avertissement si le fichier n'est pas trouvé, tandis que require génère une erreur fatale",
+          "include sert aux fichiers locaux, require aux fichiers distants",
+          "include est obsolète, require est recommandé"
+        ],
+        correct: [3],
+        note: "include émet un simple avertissement (le script continue) si le fichier est introuvable ; require provoque une erreur fatale (arrêt du script)."
+      },
+      {
+        text: "Opérateur de concaténation de chaînes en PHP :",
+        options: ["+", "&", ".", "%"],
+        correct: [2]
+      },
+      {
+        text: "Fonction PHP pour obtenir la longueur d'une chaîne :",
+        options: ["len()", "strlen()", "length()", "strlength()"],
+        correct: [1]
+      },
+      {
+        section: "MySQL",
+        text: "Fonction utilisée pour se connecter à une base MySQL en PHP :",
+        options: ["connect_db()", "open_db()", "mysql_connect()", "db_connect()"],
+        correct: [2],
+        note: "Fonction historique de connexion (dépréciée/supprimée depuis PHP 7 au profit de mysqli_connect(), mais c'est la réponse attendue par l'énoncé)."
+      },
+      {
+        text: "Interface d'administration MySQL la plus célèbre :",
+        options: ["MysqlWorkbench", "phpMyAdmin", "HeidiSQL", "PhpMySql"],
+        correct: [1]
+      },
+      {
+        text: "Questions à se poser avant de créer une base MySQL (4 réponses) :",
+        options: ["quels résultats doit-elle fournir ?", "de quelles données ai-je besoin ?", "comment éviter les redondances et lier les données ?", "comment manipuler efficacement ces données ?"],
+        correct: [0, 1, 2, 3],
+        note: "Les quatre questions sont pertinentes en amont de la conception d'une base : résultats attendus, données nécessaires, non-redondance/liens, exploitation."
+      },
+      {
+        text: "Utilitaires MySQL permettant de sauvegarder les données :",
+        options: ["Mysqlimport", "Mysqldump", "Myisamcheck", "phpMyAdmin", "mysql (avec load_file)"],
+        correct: [1],
+        note: "Utilitaire standard d'export/sauvegarde ; Mysqlimport sert à l'import, Myisamcheck à la vérification de tables MyISAM."
+      },
+      {
+        section: "JavaScript",
+        text: "Méthode pour comparer deux chaînes de texte :",
+        options: ["charAt()", "charCodeAt()", "indexOf()", "localeCompare()"],
+        correct: [3]
+      },
+      {
+        text: "Lequel de ces types d'événements n'existe pas ?",
+        options: ["blur", "load", "mouseclick", "mouseout"],
+        correct: [2]
+      },
+      {
+        text: "Par quoi est encadrée une chaîne de caractères ?",
+        options: ["guillemets \"\"", "chevrons <>", "apostrophes ''", "les trois précédents", "apostrophes ou guillemets, peu d'importance"],
+        correct: [4],
+        note: "En JavaScript, 'texte' et \"texte\" sont strictement équivalents."
+      },
+      {
+        text: "La bonne syntaxe de for :",
+        options: ["for j=1 to 10", "for(j<=10;j--)", "for(j=0;j<=10;j++)", "for(j=0;j<=10)"],
+        correct: [2]
+      },
+      {
+        text: "Comment écrire la condition « x n'est pas égal à 7 » ?",
+        options: ["if(x<>7)", "if x=!7", "if x<>7", "if (x != 7)"],
+        correct: [3],
+        note: "!= est l'opérateur d'inégalité en JavaScript (<> n'existe pas dans ce langage)."
+      }
+    ]
+  },
+  {
+    id: "epp_marches_kouande",
+    label: "QCM Web/PHP/MySQL (partie QCM de « Marchés de Kouandé »)",
+    bloc: "epp",
+    epreuveRef: "epp_marches_kouande",
+    // Seul le questionnaire QCM (25 questions) est repris ici. L'étude de cas qui suit dans
+    // enonce.md/corrige.md (schéma relationnel, SQL, classe PHP, fonction Python) est un exercice
+    // de conception/code ouvert, pas une question à choix — non auto-corrigeable par ce mécanisme,
+    // reste consultable dans son intégralité via l'onglet Banque d'épreuves.
+    questions: [
+      {
+        text: "Quel attribut HTML est obligatoire pour un champ input de type checkbox ?",
+        options: ["checked", "name", "id", "value"],
+        correct: [1],
+        note: "Sans attribut name, la valeur de la case à cocher ne sera pas transmise lors de la soumission du formulaire (checked est optionnel : il ne fait que présélectionner la case)."
+      },
+      {
+        text: "Quelle balise est utilisée pour intégrer du contenu interactif externe comme une vidéo YouTube ?",
+        options: ["<embed>", "<iframe>", "<object>", "<video>"],
+        correct: [1]
+      },
+      {
+        text: "Quelle balise est considérée comme sémantique ?",
+        options: ["<div>", "<span>", "<section>", "<br>"],
+        correct: [2]
+      },
+      {
+        text: "Quel attribut permet d'améliorer l'accessibilité d'une image ?",
+        options: ["srcset", "alt", "aria-hidden", "role"],
+        correct: [1]
+      },
+      {
+        text: "Laquelle de ces balises est obsolète en HTML5 ?",
+        options: ["<center>", "<strong>", "<em>", "<header>"],
+        correct: [0]
+      },
+      {
+        text: "Dans la spécificité CSS, quel sélecteur a le plus de poids ?",
+        options: ["#id", ".class", "div p", ":hover"],
+        correct: [0]
+      },
+      {
+        text: "Quelle unité relative s'adapte à la taille de police de l'élément parent ?",
+        options: ["rem", "em", "%", "vw"],
+        correct: [1]
+      },
+      {
+        text: "Quel module CSS permet de créer un layout en deux dimensions ?",
+        options: ["Flexbox", "Grid", "Float", "Inline-block"],
+        correct: [1]
+      },
+      {
+        text: "Quelle propriété permet de créer une animation CSS ?",
+        options: ["transform", "transition", "animation", "keyframes"],
+        correct: [2]
+      },
+      {
+        text: "Que signifie inherit en CSS ?",
+        options: ["Valeur par défaut", "Hérite de l'élément parent", "S'applique au document entier", "Aucune importance"],
+        correct: [1]
+      },
+      {
+        text: "Quel pseudo-élément permet d'ajouter du contenu avant un élément ?",
+        options: [":hover", "::before", "::after", ":first-child"],
+        correct: [1]
+      },
+      {
+        text: "Quelle est la valeur initiale de la propriété position ?",
+        options: ["relative", "absolute", "fixed", "static"],
+        correct: [3]
+      },
+      {
+        text: "Quelle règle CSS permet de définir une variable personnalisée ?",
+        options: ["--ma-variable", "$ma-variable", "@ma-variable", "var-ma-variable"],
+        correct: [0]
+      },
+      {
+        text: "Quel mot-clé définit une classe en PHP ?",
+        options: ["class", "object", "new", "define"],
+        correct: [0]
+      },
+      {
+        text: "Quelle superglobale contient les données envoyées par méthode POST ?",
+        options: ["$_GET", "$_REQUEST", "$_POST", "$_SESSION"],
+        correct: [2]
+      },
+      {
+        text: "Quel mot-clé permet d'hériter d'une classe en PHP ?",
+        options: ["extends", "implements", "inherits", "use"],
+        correct: [0]
+      },
+      {
+        text: "Quelle fonction PHP démarre une session ?",
+        options: ["start_session()", "session_start()", "open_session()", "begin_session()"],
+        correct: [1]
+      },
+      {
+        text: "Quelle est la valeur de retour de count([1,2,3]) ?",
+        options: ["2", "3", "4", "Erreur"],
+        correct: [1]
+      },
+      {
+        text: "Quel est le résultat de echo (true == '1'); ?",
+        options: ["true (l'expression s'évalue à vrai)", "false", "Erreur", "NULL"],
+        correct: [0],
+        note: "La comparaison true == '1' s'évalue bien à vrai (PHP convertit la chaîne non vide '1' en booléen true pour la comparaison). En revanche, l'affichage exact à l'écran ne serait pas le mot \"true\" mais 1 — echo sur un booléen true affiche \"1\". L'option correcte au sens « valeur de vérité de l'expression » est celle-ci."
+      },
+      {
+        text: "Quel mot-clé définit une constante de classe ?",
+        options: ["define", "const", "static", "final"],
+        correct: [1]
+      },
+      {
+        text: "Quelle clause permet de regrouper les résultats en MySQL ?",
+        options: ["WHERE", "GROUP BY", "ORDER BY", "HAVING"],
+        correct: [1]
+      },
+      {
+        text: "Quelle commande permet de créer un index sur une colonne ?",
+        options: ["ALTER TABLE table ADD INDEX (colonne)", "CREATE INDEX table(colonne)", "INDEX colonne ON table", "ADD INDEX colonne ON table"],
+        correct: [0]
+      },
+      {
+        text: "Quelle instruction permet de limiter le nombre de résultats retournés ?",
+        options: ["LIMIT", "TOP", "RANGE", "ROWNUM"],
+        correct: [0]
+      },
+      {
+        text: "Quelle commande supprime une base de données ?",
+        options: ["DROP DATABASE", "DELETE DATABASE", "REMOVE DATABASE", "DESTROY DATABASE"],
+        correct: [0]
+      },
+      {
+        text: "Quelle commande crée un utilisateur MySQL ?",
+        options: ["CREATE USER", "ADD USER", "NEW USER", "GRANT USER"],
+        correct: [0]
+      }
+    ]
   }
 ];
