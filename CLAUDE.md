@@ -106,6 +106,7 @@ python -m http.server 8000
 LearnIt/
 ├── index.html, script.js, style.css, data.js    → L'app
 ├── lancer.bat                                    → Démarrage Windows
+├── scripts/check-sync.sh                         → Vérif automatique data.js/epreuves.js ↔ disque
 ├── CLAUDE.md                                     → Ce fichier
 ├── CahierDeCharge.md                             → Feuille de route du rééquilibrage du projet
 ├── ARBRES.txt                                    → Notes personnelles (archive)
@@ -145,21 +146,17 @@ avec le script ci-dessous, pour ne pas laisser la dérive revenir.
 
 ### 🔍 Vérifier avant tout changement
 
-Avant d'ajouter/déplacer/renommer un fichier, comparez les chemins déclarés dans `data.js` avec ceux du disque :
+Avant d'ajouter/déplacer/renommer un fichier, lance le script de synchronisation (compare `data.js`
+**et** `epreuves.js` avec les `.md` réellement présents sur le disque, cours comme
+`08_Banque_Epreuves/`) :
 
 ```bash
-# Extraire les paths de data.js
-grep -o 'path: "[^"]*"' data.js | sed 's/path: "//;s/"$//' | sort > /tmp/data_paths.txt
-
-# Trouver tous les .md réels
-find 0[0-7]_* -name "*.md" | sort > /tmp/disk_paths.txt
-
-# Afficher les divergences
-comm -23 /tmp/data_paths.txt /tmp/disk_paths.txt   # dans data.js, absent du disque
-comm -13 /tmp/data_paths.txt /tmp/disk_paths.txt   # sur le disque, absent de data.js
+bash scripts/check-sync.sh
 ```
 
-**Un résultat non vide = une fiche invisible ou cassée dans l'app.** Corrigez avant de continuer.
+Sort avec un code non-nul et détaille les divergences s'il y en a (déclaré mais absent du disque,
+ou présent sur le disque mais non déclaré). **Un résultat non vide = une fiche invisible ou cassée
+dans l'app.** Corrigez avant de continuer.
 
 ---
 
@@ -184,7 +181,7 @@ comm -13 /tmp/data_paths.txt /tmp/disk_paths.txt   # sur le disque, absent de da
 }
 ```
 
-**Étape 3** : Vérifier la synchronisation (voir script ci-dessus)
+**Étape 3** : Vérifier la synchronisation avec `bash scripts/check-sync.sh` (voir plus haut)
 
 **Étape 4** : Recharger l'app → le fichier apparaît dans le sidebar
 
@@ -294,7 +291,7 @@ Quand vous posez une question à Claude Code sur LearnIt :
 | "Rends les exercices interactifs" | Ajoute logique dans `script.js` section Reader ou crée nouvelle section |
 | "Corrige la grammaire en [Z]" | Édite le `.md`, recharge. Fetch automatique. |
 | "Pourquoi le fichier [X] n'apparaît pas ?" | Vérifier `data.js` (`path` exact et `id` unique) + vérifier que le fichier existe vraiment |
-| "Synchronise data.js avec le disque" | Utilise le script bash ci-dessus pour identifier les divergences |
+| "Synchronise data.js avec le disque" | Lance `bash scripts/check-sync.sh` pour identifier les divergences |
 
 ### **Erreurs à éviter**
 
@@ -336,7 +333,7 @@ du projet avant le début du nettoyage (filet de sécurité, Phase 0 de `CahierD
 Avant de modifier `data.js`, l'arborescence ou `script.js`, vérifier :
 
 - [ ] État du contenu vérifié (fichiers vraiment vides ?)
-- [ ] Synchronisation data.js ↔ disque vérifiée (script bash lancé)
+- [ ] Synchronisation data.js/epreuves.js ↔ disque vérifiée (`bash scripts/check-sync.sh`)
 - [ ] Changement commité (ou committable) — le dépôt Git permet le rollback, encore faut-il committer régulièrement
 - [ ] Noms de fichiers en ASCII (accents uniquement dans labels)
 - [ ] App relancée et testée après modifs
