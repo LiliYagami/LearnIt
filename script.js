@@ -102,6 +102,7 @@ function buildTree() {
         '<span class="caret">▶</span>' +
         '<span class="ico">' + module.icon + '</span>' +
         '<span class="name">' + esc(module.label) + '</span>' +
+        (module.ecue ? '<span class="epreuve-tag">' + esc(module.ecue) + '</span>' : '') +
         '<span class="badge" data-badge-module="' + module.id + '">0/0</span>';
 
       const mBody = document.createElement('div');
@@ -115,7 +116,7 @@ function buildTree() {
         leaf.type = 'button';
         leaf.className = 'leaf';
         leaf.dataset.id = file.id;
-        leaf.dataset.search = (module.label + ' ' + file.label + ' ' + file.path).toLowerCase();
+        leaf.dataset.search = (module.label + ' ' + file.label + ' ' + file.path + ' ' + (module.ecue || '')).toLowerCase();
         leaf.innerHTML =
           '<span class="check" role="checkbox" tabindex="-1" aria-label="Marquer terminée">✔</span>' +
           '<span class="label">' + esc(file.label) + '</span>' +
@@ -415,12 +416,23 @@ function mdToHtml(md) {
 
 /* ==================== 6. RECHERCHE ==================== */
 
+function clearNoResult(container) {
+  const stale = container.querySelector('.no-result');
+  if (stale) stale.remove();
+}
+
+function showNoResult(container, message) {
+  const p = document.createElement('p');
+  p.className = 'no-result';
+  p.textContent = message;
+  container.appendChild(p);
+}
+
 function filterTree(query) {
   const q = query.trim().toLowerCase();
   const sections = treeEl.querySelectorAll('.section');
 
-  const stale = treeEl.querySelector('.no-result');
-  if (stale) stale.remove();
+  clearNoResult(treeEl);
 
   if (!q) {
     sections.forEach(s => { s.hidden = false; });
@@ -459,12 +471,7 @@ function filterTree(query) {
     }
   });
 
-  if (!anyVisible) {
-    const p = document.createElement('p');
-    p.className = 'no-result';
-    p.textContent = 'Aucune fiche ne correspond.';
-    treeEl.appendChild(p);
-  }
+  if (!anyVisible) showNoResult(treeEl, 'Aucune fiche ne correspond.');
 }
 
 /* ==================== 7. BANQUE D'ÉPREUVES ==================== */
@@ -492,7 +499,7 @@ function buildEpreuvesTree() {
     body.className = 'children';
 
     bloc.epreuves.forEach(ep => {
-      const tagText = [ep.annee, ep.duree].filter(Boolean).join(' · ');
+      const tagText = [ep.annee, ep.dossier ? 'Dossier ' + ep.dossier : null, ep.duree].filter(Boolean).join(' · ');
       const leaf = document.createElement('button');
       leaf.type = 'button';
       leaf.className = 'leaf no-check';
@@ -517,8 +524,7 @@ function filterEpreuves(query) {
   const treeEp = el('treeEpreuves');
   const sections = treeEp.querySelectorAll('.section');
 
-  const stale = treeEp.querySelector('.no-result');
-  if (stale) stale.remove();
+  clearNoResult(treeEp);
 
   if (!q) {
     sections.forEach(s => { s.hidden = false; });
@@ -538,12 +544,7 @@ function filterEpreuves(query) {
     if (sectionHit) anyVisible = true;
   });
 
-  if (!anyVisible) {
-    const p = document.createElement('p');
-    p.className = 'no-result';
-    p.textContent = 'Aucune épreuve ne correspond.';
-    treeEp.appendChild(p);
-  }
+  if (!anyVisible) showNoResult(treeEp, 'Aucune épreuve ne correspond.');
 }
 
 async function openEpreuve(blocId, epId) {

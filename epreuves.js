@@ -91,7 +91,7 @@ const EPREUVES = [
         source: "Epreuve/PDFs/ÉCOLE SUPÉRIEURE SAINTE FÉLICITÉ (ESSF)2.pdf"
       },
       {
-        id: "essf5_ato", label: "ESSF — Dossier 5 : ATO / Architecture (QCM)", duree: "15 min",
+        id: "essf5_ato", label: "ESSF — Dossier 5 : ATO / Architecture (QCM)", duree: "15 min", dossier: 5,
         enonce: "08_Banque_Epreuves/ESSF_5_qcm_uml_sql_web_reseaux_ato/enonce.md",
         corrige: "08_Banque_Epreuves/ESSF_5_qcm_uml_sql_web_reseaux_ato/corrige.md",
         source: "Epreuve/PDFs/ÉCOLE SUPÉRIEURE SAINTE FÉLICITÉ (ESSF)1.pdf (dossier 5)"
@@ -176,13 +176,13 @@ const EPREUVES = [
         source: "Epreuve/PDFs/ECOLE SUPÉRIEURE SAINTE FÉLICITÉ (ESSF) - 3.pdf"
       },
       {
-        id: "essf5_uml", label: "ESSF — Dossier 1 : UML (QCM)", duree: "15 min",
+        id: "essf5_uml", label: "ESSF — Dossier 1 : UML (QCM)", duree: "15 min", dossier: 1,
         enonce: "08_Banque_Epreuves/ESSF_5_qcm_uml_sql_web_reseaux_ato/enonce.md",
         corrige: "08_Banque_Epreuves/ESSF_5_qcm_uml_sql_web_reseaux_ato/corrige.md",
         source: "Epreuve/PDFs/ÉCOLE SUPÉRIEURE SAINTE FÉLICITÉ (ESSF)1.pdf (dossier 1)"
       },
       {
-        id: "essf5_sql", label: "ESSF — Dossier 2 : Requêtes SQL (QCM)", duree: "15 min",
+        id: "essf5_sql", label: "ESSF — Dossier 2 : Requêtes SQL (QCM)", duree: "15 min", dossier: 2,
         enonce: "08_Banque_Epreuves/ESSF_5_qcm_uml_sql_web_reseaux_ato/enonce.md",
         corrige: "08_Banque_Epreuves/ESSF_5_qcm_uml_sql_web_reseaux_ato/corrige.md",
         source: "Epreuve/PDFs/ÉCOLE SUPÉRIEURE SAINTE FÉLICITÉ (ESSF)1.pdf (dossier 2)"
@@ -255,13 +255,13 @@ const EPREUVES = [
         source: "Epreuve/PDFs/ÉPREUVES DE PRATIQUE PROFESSIONNELLE - PHP_MySQL.pdf"
       },
       {
-        id: "essf5_techweb", label: "ESSF — Dossier 3 : Technologies web (QCM)", duree: "15 min",
+        id: "essf5_techweb", label: "ESSF — Dossier 3 : Technologies web (QCM)", duree: "15 min", dossier: 3,
         enonce: "08_Banque_Epreuves/ESSF_5_qcm_uml_sql_web_reseaux_ato/enonce.md",
         corrige: "08_Banque_Epreuves/ESSF_5_qcm_uml_sql_web_reseaux_ato/corrige.md",
         source: "Epreuve/PDFs/ÉCOLE SUPÉRIEURE SAINTE FÉLICITÉ (ESSF)1.pdf (dossier 3)"
       },
       {
-        id: "essf5_reseaux", label: "ESSF — Dossier 4 : Réseaux informatiques (QCM)", duree: "15 min",
+        id: "essf5_reseaux", label: "ESSF — Dossier 4 : Réseaux informatiques (QCM)", duree: "15 min", dossier: 4,
         enonce: "08_Banque_Epreuves/ESSF_5_qcm_uml_sql_web_reseaux_ato/enonce.md",
         corrige: "08_Banque_Epreuves/ESSF_5_qcm_uml_sql_web_reseaux_ato/corrige.md",
         source: "Epreuve/PDFs/ÉCOLE SUPÉRIEURE SAINTE FÉLICITÉ (ESSF)1.pdf (dossier 4)"

@@ -31,6 +31,7 @@ const CURRICULUM = [
         id: "architecture",
         label: "Architecture",
         icon: "🏗️",
+        ecue: "CE 2101",
         files: [
           { id: "arch.cours", label: "Cours", type: "cours", path: "01_Fondamentaux/Architecture/cours.md" },
           { id: "arch.exo1", label: "Exercices", type: "exo", path: "01_Fondamentaux/Architecture/exercices/exo1.md" },
@@ -42,6 +43,7 @@ const CURRICULUM = [
         id: "merise",
         label: "MERISE",
         icon: "🗂️",
+        ecue: "ANA 2134",
         files: [
           { id: "merise.cours", label: "Cours", type: "cours", path: "01_Fondamentaux/MERISE/cours.md" },
           { id: "merise.exo1", label: "Exercices", type: "exo", path: "01_Fondamentaux/MERISE/exercices/exo1.md" },
@@ -53,6 +55,7 @@ const CURRICULUM = [
         id: "uml",
         label: "UML",
         icon: "📊",
+        ecue: "GLO 2135",
         files: [
           { id: "uml.cours", label: "Cours", type: "cours", path: "01_Fondamentaux/UML/cours.md" },
           { id: "uml.exo1", label: "Exercices", type: "exo", path: "01_Fondamentaux/UML/exercices/exo1.md" },
@@ -73,6 +76,7 @@ const CURRICULUM = [
         id: "web",
         label: "HTML / CSS / Bootstrap",
         icon: "🎨",
+        ecue: "PRF 2142 / IRX 2134",
         files: [
           { id: "web.cours", label: "Cours", type: "cours", path: "02_Programmation/HTML_CSS_Bootstrap/cours.md" },
           { id: "web.html", label: "Exos — HTML", type: "exo", path: "02_Programmation/HTML_CSS_Bootstrap/exercices/01_html/exo.md" },
@@ -86,6 +90,7 @@ const CURRICULUM = [
         id: "php",
         label: "PHP / MySQL",
         icon: "🐘",
+        ecue: "PRF 2142 / IRX 2134",
         files: [
           { id: "php.cours", label: "Cours", type: "cours", path: "02_Programmation/PHP_MySQL/cours.md" },
           { id: "php.bases", label: "Exos — Bases", type: "exo", path: "02_Programmation/PHP_MySQL/exercices/01_bases/exo.md" },
@@ -98,6 +103,7 @@ const CURRICULUM = [
         id: "poo",
         label: "POO",
         icon: "🧬",
+        ecue: "POO 2135",
         files: [
           { id: "poo.cours", label: "Cours", type: "cours", path: "02_Programmation/POO/cours.md" },
           { id: "poo.classes", label: "Exos — Classes", type: "exo", path: "02_Programmation/POO/exercices/01_classes/exo.md" },
@@ -119,6 +125,7 @@ const CURRICULUM = [
         id: "bdd",
         label: "BDD / SSI",
         icon: "🏛️",
+        ecue: "SSI 2102",
         files: [
           { id: "bdd.cours", label: "Cours", type: "cours", path: "03_Donnees/BDD_SSI/cours.md" },
           { id: "bdd.rel", label: "Exos — Modèle relationnel", type: "exo", path: "03_Donnees/BDD_SSI/exercices/01_modele_relationnel/exo.md" },
@@ -132,6 +139,7 @@ const CURRICULUM = [
         id: "sql",
         label: "SQL",
         icon: "⚡",
+        ecue: "SSI 2134",
         files: [
           { id: "sql.cours", label: "Cours", type: "cours", path: "03_Donnees/SQL/cours.md" },
           { id: "sql.bases", label: "Exos — Bases", type: "exo", path: "03_Donnees/SQL/exercices/01_bases/exo.md" },
@@ -154,6 +162,7 @@ const CURRICULUM = [
         id: "reseaux",
         label: "Réseaux",
         icon: "📡",
+        ecue: "RIM 2144",
         files: [
           { id: "res.cours", label: "Cours", type: "cours", path: "04_Reseaux_Systemes/Reseaux/cours.md" },
           { id: "res.osi", label: "Exos — OSI / TCP-IP", type: "exo", path: "04_Reseaux_Systemes/Reseaux/exercices/01_osi_tcpip/exo.md" },
@@ -165,6 +174,7 @@ const CURRICULUM = [
         id: "systemes",
         label: "Systèmes",
         icon: "🖥️",
+        ecue: "RSE 2135",
         files: [
           { id: "sys.cours", label: "Cours", type: "cours", path: "04_Reseaux_Systemes/Systemes/cours.md" },
           { id: "sys.exo1", label: "Exercices", type: "exo", path: "04_Reseaux_Systemes/Systemes/exercices/exo1.md" },
@@ -175,6 +185,7 @@ const CURRICULUM = [
         id: "linux",
         label: "Linux",
         icon: "🐧",
+        ecue: "RSE 2135",
         files: [
           { id: "lin.cours", label: "Cours", type: "cours", path: "04_Reseaux_Systemes/Linux/cours.md" },
           { id: "lin.bash", label: "Exos — Bash", type: "exo", path: "04_Reseaux_Systemes/Linux/exercices/01_bash/exo.md" },
@@ -206,6 +217,7 @@ const CURRICULUM = [
         id: "excel",
         label: "Excel",
         icon: "📈",
+        ecue: "NEB 2103",
         files: [
           { id: "xl.cours", label: "Cours", type: "cours", path: "05_Outils_Methodes/Excel/cours.md" },
           { id: "xl.exo1", label: "Exercices", type: "exo", path: "05_Outils_Methodes/Excel/exercices/exo1.md" },
