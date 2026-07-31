@@ -175,27 +175,50 @@ d'épreuve), pas de refonte de la taxonomie.
       pas de nouveau format inventé ; `ressources/liens.md` pointe vers les fichiers du dépôt
       (pas de lien externe inventé).
 
-### Phase 3 — Refonte de la couche de données de l'application (le « BDD » applicatif)
+### Phase 3 — Refonte de la couche de données de l'application (le « BDD » applicatif) ✅ pour 3.1-3.3, 3.4 reporté, le 2026-07-31
 
 *(Portée clarifiée avec l'utilisateur : il s'agit de la structure de données technique de l'app,
 pas du contenu pédagogique SQL/BDD, qui relève de la Phase 2.)*
 
-- [ ] 3.1 Limites actuelles de `data.js` à corriger :
+- [x] 3.1 Limites actuelles de `data.js` identifiées, toutes traitées ci-dessous (3.2/3.3) sauf le
+      suivi des résultats de tests, sciemment reporté (3.4) :
       - tableau JS statique édité à la main, sans validation automatique de cohérence avec le
-        disque (cf script de vérification déjà donné dans `CLAUDE.md`, à intégrer dans le
-        processus plutôt qu'à lancer manuellement) ;
+        disque → **fait**, voir 3.3.
       - aucun champ pour rattacher une fiche au référentiel ministère (code ECUE, durée
-        d'épreuve, numéro de dossier) ;
-      - aucun schéma pour un futur type de contenu « épreuve » (nécessaire pour la Phase 4).
-- [ ] 3.2 Étendre le schéma d'entrée de `CURRICULUM` (rester sur du JS statique, pas de build ni
-      de backend — cohérent avec l'existant) pour accueillir : `id`, `label`, `type` (`cours` /
-      `exo` / `correction` / `ressource` / `fiche` / **`epreuve`**), `path`, et en option
-      `ecue` (code ministère), `duree`, `dossier` (n° de dossier dans l'épreuve).
-- [ ] 3.3 Faire du script de vérification data ↔ disque (Phase 1.1) une étape systématique avant
-      tout ajout de contenu, pour que la désynchronisation actuelle ne se reproduise pas une fois
-      le volume de fiches multiplié par l'exploitation du corpus (Phase 2).
-- [ ] 3.4 Étendre le `Store` (`localStorage`) si nécessaire pour stocker, en plus de la
-      progression de lecture actuelle, les résultats des tests passés (Phase 4).
+        d'épreuve, numéro de dossier) → **fait**, voir 3.2.
+      - aucun schéma pour un futur type de contenu « épreuve » → **sans objet**, la Phase 4.2 avait
+        déjà tranché pour deux arbres séparés plutôt qu'un type fusionné dans `CURRICULUM`.
+- [x] 3.2 Étendre le schéma d'entrée — **révisé le 2026-07-31, décision utilisateur** : pas de
+      type `epreuve` fusionné dans `CURRICULUM` (ça reviendrait sur le choix de la Phase 4.2 de
+      garder deux onglets séparés). À la place : champ optionnel `ecue` sur les **modules** de
+      `data.js` qui ont une correspondance officielle vérifiée en §1.3 (11 modules sur 16 —
+      `accueil`, `git`, `gl`, `projets`, `cheat` n'ont pas d'équivalent ECUE, laissés tels quels,
+      rien d'inventé), affiché en tag à côté du badge module et indexé dans la recherche. Côté
+      `epreuves.js`, le numéro de dossier déjà présent en texte libre dans `source` pour les 5
+      entrées `essf5_*` (un même PDF ESSF couvrant 5 dossiers/blocs différents) a été structuré en
+      champ `dossier`. Pas de champ `ecue` ajouté aux épreuves individuelles : contrairement aux
+      modules de cours, assigner un code précis à chacune des 40 épreuves aurait été une
+      supposition non vérifiée.
+- [x] 3.3 Script de vérification data ↔ disque rendu systématique — **fait le 2026-07-31** :
+      `scripts/check-sync.sh` (étend le snippet bash de la Phase 1.1 à `epreuves.js` en plus de
+      `data.js`, compare aussi `08_Banque_Epreuves/`, sort avec code non-nul si divergence).
+      `CLAUDE.md` mis à jour partout où l'ancien snippet copié-collé était référencé.
+- [ ] 3.4 **Reporté le 2026-07-31, portée revue avec l'utilisateur** — étendre `Store` pour les
+      résultats de tests s'avère plus lourd que prévu : un vrai statut "réussi" ne peut pas
+      reposer sur une auto-déclaration de l'utilisateur en regardant le corrigé (pas fiable), il
+      faut une composition + correction automatique. Or la banque mélange QCM et sujets ouverts
+      (UML, SQL, code PHP, calculs réseau) stockés en Markdown libre, pas en questions
+      structurées. Décomposé en deux volets distincts, à cadrer plus tard :
+      1. **QCM** (déjà la majorité des intitulés "QCM — …" du corpus) : correction 100% locale
+         possible, sans IA ni dépendance externe — nécessite d'abord de restructurer ces
+         épreuves-là en questions/options/réponse au lieu de Markdown libre. Réaliste sans
+         changement d'architecture.
+      2. **Sujets ouverts** (UML, SQL, code, calculs réseau) : une correction fiable demande un
+         jugement sémantique (IA tierce), donc une clé d'API — qui ne peut jamais être posée côté
+         client dans une appli 100% statique sans backend (visible par quiconque ouvre les
+         DevTools). Implique un vrai backend/proxy, donc une rupture du principe "zéro dépendance"
+         actuel. À trancher consciemment comme une phase à part entière, pas un sous-point de
+         Phase 3.
 
 ### Phase 4 — Module « Épreuves » et amélioration de l'interface ✅ pour l'essentiel, le 2026-07-30
 
