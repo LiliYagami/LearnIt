@@ -3,7 +3,70 @@
 > Matière officielle de tronc commun de la filière SIL (Systèmes Informatiques et Logiciels),
 > épreuve de 3h. Source : programme MESRS/DGES/DEPES, sous-commission SIL.
 
-## 1. Composants internes vs périphériques
+## 1. Architecture de Von Neumann
+
+La quasi-totalité des ordinateurs actuels suivent le modèle de **Von Neumann** : programmes et
+données partagent la **même mémoire** (par opposition au modèle Harvard, qui les sépare). Trois
+blocs communiquent via un jeu de bus :
+
+- **Mémoire** : stocke à la fois les programmes et les données, via un registre d'adresse et un
+  registre de données.
+- **Unité centrale (CPU)** : contient l'**unité arithmétique et logique** (ALU, qui calcule sur
+  deux opérandes) et des **registres** (mémoire temporaire ultra-rapide).
+- **Unité de contrôle** : pilote la séquence via le **compteur ordinal** (adresse de la
+  prochaine instruction) et le **registre d'instruction** (instruction en cours de traitement).
+- **Bus** : bus de données/adresses (transport de l'information) et bus de contrôle (signaux de
+  synchronisation) relient ces blocs entre eux et aux périphériques d'entrée/sortie.
+
+Le fonctionnement de l'unité de contrôle suit la séquence **FETCH → DECODE → EXECUTE →
+WRITEBACK** : aller chercher l'instruction en mémoire, l'interpréter, l'exécuter, puis écrire le
+résultat.
+
+> 📎 Schéma de référence : `CoursEcole/COMPUTERS ARCHITECTURE/COURS PDF/VAN NEURMAN.jpg`
+> (mémoire / CPU / unité de contrôle / bus — à ouvrir directement depuis le disque, l'app ne
+> rend pas les images).
+
+**Couches d'abstraction** d'un système, du matériel au logiciel :
+
+1. **Matériel** — circuits, transistors.
+2. **Firmware** — logiciel embarqué en ROM/EPROM/EEPROM, non modifiable par un programme
+   applicatif classique.
+3. **Assembleur** — traduit le code assembleur (mnémoniques) en code machine (opcodes).
+4. **Noyau (kernel)** — gère mémoire, processeur et périphériques, expose ces ressources aux
+   applications.
+5. **Système d'exploitation** — construit sur le noyau, gère fichiers, réseau, interface.
+6. **Logiciels d'application** — utilisent les capacités du système pour une tâche utilisateur.
+
+## 2. Jeu d'instructions
+
+Une instruction machine est une suite de **0 et de 1** : chaque motif binaire encode une
+opération précise, reconnue par le câblage du CPU (aucune "compréhension", juste des
+interrupteurs électroniques mis dans un état donné).
+
+Exemple de jeu d'instructions simplifié (registres `R0`-`R3`, mémoire `M[...]`) :
+
+| Catégorie | Instruction | Exemple | Effet |
+|---|---|---|---|
+| Transfert | `LOAD` | `LOAD R2 13` | `R2 = M[13]` |
+| Transfert | `STORE` | `STORE 8 R3` | `M[8] = R3` |
+| Transfert | `MOVE` | `MOVE R2 R0` | `R2 = R0` |
+| Arithmétique/logique | `ADD` | `ADD R3 R2 R1` | `R3 = R2 + R1` |
+| Arithmétique/logique | `AND` / `OR` | `AND R0 R3 R1` | `R0 = R3 & R1` |
+| Branchement | `BRANCH` | `BRANCH 10` | `PC = 10` |
+| Branchement | `BZERO` / `BNEG` | `BZERO 2` | `PC = 2` si le résultat ALU est nul/négatif |
+| Autre | `NOP` / `HALT` | — | ne rien faire / arrêter le processeur |
+
+**RISC vs CISC** :
+- **RISC** (*Reduced Instruction Set Computer*) : jeu d'instructions restreint et régulier — les
+  opérations ALU travaillent uniquement sur des registres, les accès mémoire sont isolés dans des
+  instructions dédiées. Sélection d'instruction simple, correspondance directe avec les types de
+  données d'un langage haut niveau.
+- **CISC** (*Complex Instruction Set Computer*, ex. x86) : instructions plus riches, souvent
+  capables d'opérer directement sur une combinaison mémoire+registre. La sélection
+  d'instructions est plus complexe (plusieurs façons d'encoder la même opération selon où sont
+  les valeurs), mais chaque instruction fait davantage de travail.
+
+## 3. Composants internes vs périphériques
 
 L'architecture d'un micro-ordinateur repose sur une séparation fonctionnelle claire entre deux
 familles d'éléments matériels.
@@ -15,7 +78,7 @@ familles d'éléments matériels.
   données avec l'extérieur (entrée, sortie, communication).
   - Exemples : moniteur (affichage), disque dur (stockage de masse), modem (transmission réseau).
 
-## 2. Métrologie : caractéristiques et unités de mesure
+## 4. Métrologie : caractéristiques et unités de mesure
 
 Chaque élément matériel se caractérise par une grandeur physique précise, mesurée dans une unité
 standardisée. C'est ce lien **élément → caractéristique → unité** qui est systématiquement
@@ -29,7 +92,7 @@ demandé à l'épreuve.
 | Modem | Périphérique | Débit de transmission | Mbits/s (mégabits par seconde) | Vitesse de modulation/démodulation des signaux sur la ligne |
 | Moniteur / écran | Périphérique | Résolution d'affichage | Pixel (px) | Nombre de points lumineux élémentaires composant l'image (ex. 1920×1080) |
 
-## 3. Ce que l'épreuve attend
+## 5. Ce que l'épreuve attend
 
 Le format type du dossier « Architecture des ordinateurs » (Dossier 1 du tronc commun) est un
 tableau à remplir, à partir d'une liste de termes en vrac, avec 4 colonnes : **Élément**,

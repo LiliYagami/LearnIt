@@ -6,5 +6,14 @@
   d'épreuve — `Epreuve/PDFs/Rapports/document_31.pdf`
 - Synthèse complète du programme (module 1 : Architecture) — `Epreuve/PDFs/Rapports/Cours_Complet_SIL_Officiel.pdf`
 - Sujet original scanné (Tronc commun 2018) — `Epreuve/G1/SIL - Tronc commun 2018.pdf`
+- `CoursEcole/COMPUTERS ARCHITECTURE/COURS PDF/VAN NEURMAN.jpg` — schéma Von Neumann (mémoire /
+  CPU / unité de contrôle / bus), source de la section 1 du `cours.md`.
+- `CoursEcole/COMPUTERS ARCHITECTURE/COURS PDF/Computer Architecture ang.pdf` — support
+  personnel ; source des sections 1-2 du `cours.md` (couches d'abstraction, jeu d'instructions,
+  RISC/CISC). ⚠️ Document de qualité inégale : plusieurs sections (cycle d'instruction,
+  hiérarchie mémoire, cache) sont des gabarits jamais complétés par leur auteur d'origine
+  (« Copy from page X… ») et une partie du fichier ne concerne même pas l'architecture (bascule
+  vers un cours de gestion des ressources humaines après la p. 41) — ne pas s'y fier pour
+  compléter ces sujets, chercher une autre source.
 
 *(Pas de lien externe pour l'instant — à compléter au fil des recherches personnelles.)*
