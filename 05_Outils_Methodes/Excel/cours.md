@@ -24,6 +24,9 @@ cellules et son type (saisie ou formule).
 | `CONCATENER(a; " "; b)` | Assembler plusieurs cellules en une chaîne (ex. prénom + nom) |
 | `SOMME(plage)` | Total simple |
 | `SOMME.SI(plage_critère; critère; plage_somme)` | Total conditionnel (ex. total des heures d'un salarié précis) |
+| `NB.SI(plage; critère)` | Compter les cellules qui remplissent une condition (ex. nombre d'étudiants d'une filière) |
+| `MOYENNE(plage)` / `MAX(plage)` / `MIN(plage)` | Statistiques simples sur une plage |
+| `ET(condition1; condition2; …)` | Vrai seulement si **toutes** les conditions le sont — se combine avec `SI(ET(...); alors; sinon)` |
 | `SI(condition; alors; sinon)` | Calcul par tranches (imbrication de `SI` pour plusieurs seuils) |
 
 ## 3. Étude de cas résolue — paie BTP (heures supplémentaires par tranches)
@@ -52,6 +55,33 @@ dépassement, puis **+50 %** au-delà.
 pas d'heures sup (`≤140`), heures sup partielles (`140` à `160`), heures sup plafonnées à 20
 (`≥160`, la suite étant absorbée par la tranche 2).
 
+## 4. Remises échelonnées et lecture par seuils
+
+Autre schéma classique de `SI` imbriqués : une **remise dont le taux dépend d'un seuil de
+montant**, plutôt qu'un cumul par tranches successives (comme en section 3).
+
+```
+' Taux de remise selon le total hors taxes (Total HT en H2) :
+'   < 50 000  → 0 %
+'   50 000 à 80 000  → 5 %
+'   80 000 à 100 000 → 8 %
+'   > 100 000        → 10 %
+=SI(H2<50000; 0; SI(H2<80000; 5%; SI(H2<100000; 8%; 10%)))
+```
+
+**Lecture** : contrairement aux tranches cumulatives (chaque palier ajoute son propre montant),
+ici **un seul taux s'applique à la totalité** du montant une fois le seuil franchi — piège
+fréquent de confondre les deux logiques.
+
+**Combiner deux conditions** avec `ET` : une remise supplémentaire de 5 % s'applique aux
+grossistes **uniquement si** leur montant hors taxes dépasse 10 000 €.
+
+```
+=SI(ET(B2="Grossiste"; H2>10000); 5%; 0)
+```
+
 ## Ressources
 - `Epreuve/PDFs/Rapports/Cours_Complet_SIL_Officiel.pdf` — module 2 (Bureautique).
 - `Epreuve/PDFs/retranscription_epreuves_SIL_p13_20.pdf` — sujet Tronc Commun complet (Dossier 2 + annexes).
+- `CoursEcole/excel/exo excel.pdf` — planche de TD bureautique (BTS 2008, filières GC/MRH) +
+  partiel IRGIB Africa 2023 : source des sections 2 (NB.SI/MOYENNE/ET) et 4 (remises échelonnées).
