@@ -37,7 +37,41 @@ Machine du standard : `212.122.148.50/24`, besoin de sous-réseaux de 20 machine
 4. Numéro d'hôte : 5 bits de poids faible de `50` → `10010₂ = 18₁₀` ⟹ **poste n° 18** du
    sous-réseau `212.122.148.32`.
 
-## 4. Couche physique et liaison : câblage, MAC, collision
+## 4. Signal et transmission
+
+- **Signal** : information transmise sous forme d'ondes — **analogique** (continu, ex. la voix
+  captée par un micro) ou **numérique** (discret, impulsions binaires 0/1).
+- **Chaîne de transmission** : **émetteur** (convertit les données en signal, ex. un modem) →
+  **canal de transmission** (support physique/virtuel emprunté par le signal) → **récepteur**
+  (reconvertit le signal en données).
+- **Supports de transmission** :
+  - **Câbles en cuivre** : lignes téléphoniques, câbles Ethernet.
+  - **Fibre optique** : signaux lumineux, grande vitesse, très longue distance, faible perte de
+    signal — support le mieux adapté aux communications à très haute vitesse.
+  - **Ondes radio** : communications sans fil (Wi-Fi, téléphonie mobile).
+  - **Faisceaux hertziens / micro-ondes** : liaisons satellite, liaisons point à point.
+
+**Modulation** (encoder les données dans un signal porteur) :
+| Technique | Principe |
+|---|---|
+| **AM** (Amplitude) | fait varier l'**amplitude** du signal porteur |
+| **FM** (Fréquence) | fait varier la **fréquence** du signal porteur |
+| **PM** (Phase) | fait varier la **phase** du signal porteur |
+
+> 💡 La transmission **numérique** est généralement moins sensible au bruit et aux interférences
+> que l'analogique — un signal numérique se régénère (0/1), un signal analogique dégradé reste
+> dégradé.
+
+**Multiplexage** (transmettre plusieurs signaux sur un seul canal) :
+- **FDM** (Répartition en Fréquence) : chaque signal occupe une **bande de fréquence**
+  différente, tous transmis **simultanément**.
+- **TDM** (Répartition Temporelle) : les signaux se partagent le canal en **alternant** dans le
+  temps, à tour de rôle.
+
+**Normes** : `IEEE 802.11` (Wi-Fi), `ITU-T` (organisme international de normalisation des
+télécommunications).
+
+## 5. Couche physique et liaison : câblage, MAC, collision
 
 - **Atténuation** : dégradation d'un signal au cours de son passage dans un support de
   transmission (le signal s'affaiblit avec la distance).
@@ -56,7 +90,7 @@ Machine du standard : `212.122.148.50/24`, besoin de sous-réseaux de 20 machine
 - **CSMA/CD** : méthode d'accès historique d'Ethernet en LAN — avant de transmettre, un
   équipement **écoute si le média est libre** ; un seul équipement transmet à la fois.
 
-## 5. ARP, DHCP, DNS
+## 6. ARP, DHCP, DNS
 
 - **ARP** (*Address Resolution Protocol*) : résout une **adresse IP en adresse MAC** sur le
   réseau local. Si un hôte connaît l'IP mais pas la MAC de destination, il envoie une
@@ -67,7 +101,7 @@ Machine du standard : `212.122.148.50/24`, besoin de sous-réseaux de 20 machine
 - **`ping 127.0.0.1`** : teste la pile TCP/IP de la machine **elle-même** (adresse de
   **bouclage/loopback**) — ne vérifie ni le réseau local ni la connexion à un hôte distant.
 
-## 6. TCP vs UDP et encapsulation
+## 7. TCP vs UDP et encapsulation
 
 | | TCP | UDP |
 |---|---|---|
@@ -80,7 +114,7 @@ Machine du standard : `212.122.148.50/24`, besoin de sous-réseaux de 20 machine
 `Données → Segments (transport) → Paquets (réseau) → Trames (liaison) → Bits (physique)`.
 Chaque couche ajoute son propre en-tête à l'unité de la couche du dessus.
 
-## 7. Architecture réseau : DMZ et table de routage
+## 8. Architecture réseau : DMZ et table de routage
 
 - **Routeur** : équipement d'interconnexion (couche 3 OSI), route les paquets entre réseaux
   distincts.
@@ -101,7 +135,10 @@ Réseau `192.168.20.0/24` (DMZ), réseau administratif `192.168.10.0/24`, routeu
 - `Epreuve/PDFs/Rapports/Cours_Complet_SIL_Officiel.pdf` — module 3 (Réseaux).
 - `Epreuve/PDFs/retranscription_epreuves_SIL_p13_20.pdf` — sujets Tronc commun et Spécialité (Dossier réseaux).
 - `04_Reseaux_Systemes/Systemes/` — volet systèmes d'exploitation de RSE 2135.
+- `Epreuve/G7/telecommunications_cours_qcm.pdf` — synthèse de cours + QCM avec corrigé officiel
+  (signal, modulation, multiplexage, supports de transmission, normes) : source de la section 4
+  et de `exercices/04_telecoms/exo.md`.
 - `Epreuve/G4/Épreuve - Réseaux et Protocoles (Série B).pdf` et
   `Epreuve/G20/Epreuve_Reseaux_Serie_F.pdf` — QCM type Cisco (ARP, MAC, câblage, CSMA/CD,
-  TCP/UDP, encapsulation, subnetting), sans corrigé officiel : source des sections 4 à 6 et de
+  TCP/UDP, encapsulation, subnetting), sans corrigé officiel : source des sections 5 à 7 et de
   `exercices/03_qcm_reseaux/exo.md`, réponses construites et vérifiées.

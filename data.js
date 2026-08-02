@@ -175,6 +175,7 @@ const CURRICULUM = [
           { id: "res.osi", label: "Exos — OSI / TCP-IP", type: "exo", path: "04_Reseaux_Systemes/Reseaux/exercices/01_osi_tcpip/exo.md" },
           { id: "res.ip", label: "Exos — IP & routage", type: "exo", path: "04_Reseaux_Systemes/Reseaux/exercices/02_ip_routage/exo.md" },
           { id: "res.qcm", label: "Exos — QCM réseaux", type: "exo", path: "04_Reseaux_Systemes/Reseaux/exercices/03_qcm_reseaux/exo.md" },
+          { id: "res.telecom", label: "Exos — QCM télécoms", type: "exo", path: "04_Reseaux_Systemes/Reseaux/exercices/04_telecoms/exo.md" },
           { id: "res.res", label: "Ressources", type: "ressource", path: "04_Reseaux_Systemes/Reseaux/ressources/liens.md" }
         ]
       },
