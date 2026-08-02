@@ -16,7 +16,24 @@ Une adresse IPv4 (32 bits) se décompose en **partie réseau** (NetID) et **part
 frontière fixée par le masque. Pour obtenir l'adresse réseau à partir d'une adresse hôte : **ET
 logique (AND) bit à bit** entre l'adresse IP et le masque.
 
-## 3. Méthode de subnetting (découpage en sous-réseaux)
+## 3. Classes d'adresses et adresses privées
+
+| Classe | Plage du 1ᵉʳ octet | Masque par défaut | Hôtes utilisables |
+|---|---|---|---|
+| A | 1 – 126 | `255.0.0.0` (`/8`) | `2²⁴ − 2 = 16 777 214` |
+| B | 128 – 191 | `255.255.0.0` (`/16`) | `2¹⁶ − 2 = 65 534` |
+| C | 192 – 223 | `255.255.255.0` (`/24`) | `2⁸ − 2 = 254` |
+
+**Adresses privées** (RFC 1918, non routables sur Internet, réservées aux réseaux internes) :
+`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`. Une adresse publique (routable sur Internet)
+doit être unique mondialement — les adresses privées, elles, peuvent se répéter d'un réseau local
+à l'autre sans conflit.
+
+**Adressage statique vs dynamique** : un poste client peut recevoir son IP automatiquement (via
+DHCP) ou en statique. Un **serveur**, en revanche, doit avoir une IP **statique** — s'il changeait
+automatiquement d'adresse, les clients ne sauraient plus où le joindre.
+
+## 4. Méthode de subnetting (découpage en sous-réseaux)
 
 Pour segmenter un réseau afin d'accueillir **N machines** par sous-réseau :
 
@@ -37,7 +54,7 @@ Machine du standard : `212.122.148.50/24`, besoin de sous-réseaux de 20 machine
 4. Numéro d'hôte : 5 bits de poids faible de `50` → `10010₂ = 18₁₀` ⟹ **poste n° 18** du
    sous-réseau `212.122.148.32`.
 
-## 4. Signal et transmission
+## 5. Signal et transmission
 
 - **Signal** : information transmise sous forme d'ondes — **analogique** (continu, ex. la voix
   captée par un micro) ou **numérique** (discret, impulsions binaires 0/1).
@@ -71,7 +88,7 @@ Machine du standard : `212.122.148.50/24`, besoin de sous-réseaux de 20 machine
 **Normes** : `IEEE 802.11` (Wi-Fi), `ITU-T` (organisme international de normalisation des
 télécommunications).
 
-## 5. Couche physique et liaison : câblage, MAC, collision
+## 6. Couche physique et liaison : câblage, MAC, collision
 
 - **Atténuation** : dégradation d'un signal au cours de son passage dans un support de
   transmission (le signal s'affaiblit avec la distance).
@@ -89,8 +106,12 @@ télécommunications).
   domaine).
 - **CSMA/CD** : méthode d'accès historique d'Ethernet en LAN — avant de transmettre, un
   équipement **écoute si le média est libre** ; un seul équipement transmet à la fois.
+- **Topologies physiques** : **bus** (tous les équipements sur un même câble partagé),
+  **anneau/Token Ring** (câblage en boucle, jeton circulant pour autoriser l'émission),
+  **étoile** (chaque équipement relié individuellement à un concentrateur/commutateur central —
+  la plus courante aujourd'hui).
 
-## 6. ARP, DHCP, DNS
+## 7. ARP, DHCP, DNS
 
 - **ARP** (*Address Resolution Protocol*) : résout une **adresse IP en adresse MAC** sur le
   réseau local. Si un hôte connaît l'IP mais pas la MAC de destination, il envoie une
@@ -101,7 +122,7 @@ télécommunications).
 - **`ping 127.0.0.1`** : teste la pile TCP/IP de la machine **elle-même** (adresse de
   **bouclage/loopback**) — ne vérifie ni le réseau local ni la connexion à un hôte distant.
 
-## 7. TCP vs UDP et encapsulation
+## 8. TCP vs UDP et encapsulation
 
 | | TCP | UDP |
 |---|---|---|
@@ -114,7 +135,17 @@ télécommunications).
 `Données → Segments (transport) → Paquets (réseau) → Trames (liaison) → Bits (physique)`.
 Chaque couche ajoute son propre en-tête à l'unité de la couche du dessus.
 
-## 8. Architecture réseau : DMZ et table de routage
+## 9. Sécurité réseau de base
+
+- **DDoS** (*Distributed Denial of Service*) : attaque qui **sature un serveur de requêtes**
+  (souvent depuis de nombreuses machines à la fois), l'empêchant de répondre aux demandes
+  légitimes. À ne pas confondre avec le phishing (hameçonnage) ou l'injection SQL, qui visent à
+  voler des données plutôt qu'à saturer un service.
+- **Mot de passe robuste** : combine lettres, chiffres et symboles — un mot de passe composé
+  d'un seul type de caractère (que des chiffres, que des lettres) ou trop court est vulnérable
+  aux attaques par force brute.
+
+## 10. Architecture réseau : DMZ et table de routage
 
 - **Routeur** : équipement d'interconnexion (couche 3 OSI), route les paquets entre réseaux
   distincts.
@@ -136,9 +167,14 @@ Réseau `192.168.20.0/24` (DMZ), réseau administratif `192.168.10.0/24`, routeu
 - `Epreuve/PDFs/retranscription_epreuves_SIL_p13_20.pdf` — sujets Tronc commun et Spécialité (Dossier réseaux).
 - `04_Reseaux_Systemes/Systemes/` — volet systèmes d'exploitation de RSE 2135.
 - `Epreuve/G7/telecommunications_cours_qcm.pdf` — synthèse de cours + QCM avec corrigé officiel
-  (signal, modulation, multiplexage, supports de transmission, normes) : source de la section 4
+  (signal, modulation, multiplexage, supports de transmission, normes) : source de la section 5
   et de `exercices/04_telecoms/exo.md`.
 - `Epreuve/G4/Épreuve - Réseaux et Protocoles (Série B).pdf` et
   `Epreuve/G20/Epreuve_Reseaux_Serie_F.pdf` — QCM type Cisco (ARP, MAC, câblage, CSMA/CD,
-  TCP/UDP, encapsulation, subnetting), sans corrigé officiel : source des sections 5 à 7 et de
+  TCP/UDP, encapsulation, subnetting), sans corrigé officiel : source des sections 6 à 8 et de
   `exercices/03_qcm_reseaux/exo.md`, réponses construites et vérifiées.
+- `Epreuve/G10/Epreuve_Informatique_QCM.pdf` et
+  `Epreuve/G22/Epreuve_Examen_National_Licence_SIL.pdf` — QCM généralistes sans corrigé officiel :
+  source de la section 3 (classes IP/privées, adressage statique) et de la section 9 (DDoS, mot
+  de passe robuste), réponses construites et vérifiées. Le reste de G22 (Dossier 1 Architecture,
+  cas Excel MIWA) recoupe respectivement G8 et le cas BTP déjà traités ailleurs — non repris ici.
