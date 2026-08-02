@@ -37,7 +37,50 @@ Machine du standard : `212.122.148.50/24`, besoin de sous-réseaux de 20 machine
 4. Numéro d'hôte : 5 bits de poids faible de `50` → `10010₂ = 18₁₀` ⟹ **poste n° 18** du
    sous-réseau `212.122.148.32`.
 
-## 4. Architecture réseau : DMZ et table de routage
+## 4. Couche physique et liaison : câblage, MAC, collision
+
+- **Atténuation** : dégradation d'un signal au cours de son passage dans un support de
+  transmission (le signal s'affaiblit avec la distance).
+- **Latence** : délai entre le moment où une trame quitte l'équipement source et celui où elle
+  atteint sa destination.
+- **Câble droit** (*straight-through*) : relie deux équipements de **types différents** (hôte ↔
+  switch, switch ↔ routeur). **Câble croisé** (*crossover*) : relie deux équipements de **même
+  type** (hôte ↔ hôte, switch ↔ switch, routeur ↔ routeur).
+- **Adresse MAC** : adresse **physique** (pas logique, contrairement à l'IP), codée sur **48
+  bits**. Les 3 premiers octets identifient le fabricant (**OUI**). Toute interface réseau en a
+  une — PC, imprimante réseau, routeur — pas seulement les PC.
+- **Domaine de collision** : ensemble d'équipements qui se disputent le même support de
+  transmission. Un **concentrateur (hub)** prolonge le domaine de collision (diffuse à tous les
+  ports) ; un **commutateur (switch)** ou un **routeur** le segmentent (chaque port = son propre
+  domaine).
+- **CSMA/CD** : méthode d'accès historique d'Ethernet en LAN — avant de transmettre, un
+  équipement **écoute si le média est libre** ; un seul équipement transmet à la fois.
+
+## 5. ARP, DHCP, DNS
+
+- **ARP** (*Address Resolution Protocol*) : résout une **adresse IP en adresse MAC** sur le
+  réseau local. Si un hôte connaît l'IP mais pas la MAC de destination, il envoie une
+  **requête ARP en diffusion (broadcast)** à tout le réseau local ; l'équipement possédant cette
+  IP répond avec sa MAC.
+- **DHCP** : attribue automatiquement IP, masque et passerelle aux machines qui se connectent.
+- **DNS** : fait le lien entre un **nom de domaine** et une **adresse IP**.
+- **`ping 127.0.0.1`** : teste la pile TCP/IP de la machine **elle-même** (adresse de
+  **bouclage/loopback**) — ne vérifie ni le réseau local ni la connexion à un hôte distant.
+
+## 6. TCP vs UDP et encapsulation
+
+| | TCP | UDP |
+|---|---|---|
+| Mode | Orienté connexion (établit une session) | Sans connexion |
+| Fiabilité | Accusés de réception, retransmission des paquets perdus | Aucune garantie de livraison |
+| Coût | Overhead réseau plus élevé (retransmissions, contrôle) | Plus léger, plus rapide |
+| Usage typique | HTTP, transfert de fichiers | Streaming, DNS, VoIP |
+
+**Encapsulation** (en émission, du plus haut niveau au plus bas) :
+`Données → Segments (transport) → Paquets (réseau) → Trames (liaison) → Bits (physique)`.
+Chaque couche ajoute son propre en-tête à l'unité de la couche du dessus.
+
+## 7. Architecture réseau : DMZ et table de routage
 
 - **Routeur** : équipement d'interconnexion (couche 3 OSI), route les paquets entre réseaux
   distincts.
@@ -58,3 +101,7 @@ Réseau `192.168.20.0/24` (DMZ), réseau administratif `192.168.10.0/24`, routeu
 - `Epreuve/PDFs/Rapports/Cours_Complet_SIL_Officiel.pdf` — module 3 (Réseaux).
 - `Epreuve/PDFs/retranscription_epreuves_SIL_p13_20.pdf` — sujets Tronc commun et Spécialité (Dossier réseaux).
 - `04_Reseaux_Systemes/Systemes/` — volet systèmes d'exploitation de RSE 2135.
+- `Epreuve/G4/Épreuve - Réseaux et Protocoles (Série B).pdf` et
+  `Epreuve/G20/Epreuve_Reseaux_Serie_F.pdf` — QCM type Cisco (ARP, MAC, câblage, CSMA/CD,
+  TCP/UDP, encapsulation, subnetting), sans corrigé officiel : source des sections 4 à 6 et de
+  `exercices/03_qcm_reseaux/exo.md`, réponses construites et vérifiées.
