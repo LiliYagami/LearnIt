@@ -48,8 +48,10 @@ const CURRICULUM = [
         ecue: "ANA 2134",
         files: [
           { id: "merise.cours", label: "Cours", type: "cours", path: "01_Fondamentaux/MERISE/cours.md" },
-          { id: "merise.exo1", label: "Exercices", type: "exo", path: "01_Fondamentaux/MERISE/exercices/exo1.md" },
+          { id: "merise.exo1", label: "Exercices — MCD (cas SNE)", type: "exo", path: "01_Fondamentaux/MERISE/exercices/exo1.md" },
           { id: "merise.corr1", label: "Corrigé", type: "correction", path: "01_Fondamentaux/MERISE/exercices/corrections/exo1_correction.md" },
+          { id: "merise.exo2", label: "Exercices — Couverture minimale et MLD", type: "exo", path: "01_Fondamentaux/MERISE/exercices/exo2.md" },
+          { id: "merise.corr2", label: "Corrigé", type: "correction", path: "01_Fondamentaux/MERISE/exercices/corrections/exo2_correction.md" },
           { id: "merise.res", label: "Ressources", type: "ressource", path: "01_Fondamentaux/MERISE/ressources/liens.md" }
         ]
       },
