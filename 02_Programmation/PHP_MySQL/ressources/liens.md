@@ -8,5 +8,8 @@
 - `07_Cheatsheets/php_functions.md` — aide-mémoire des fonctions PHP.
 - `CoursEcole/PHP DEVELOPPEMENT/irgib-2025-php-course/` — mini-cours personnel (variables,
   chaînes, nombres, tableaux, superglobales, upload) : source des sections 1 à 5 du `cours.md`.
+- `Epreuve/G17/epreuve_pratique_professionnelle_2018.pdf` — EPP 2018 (gestion adhérents ONG,
+  2 tables liées `ADHERENT`/`INSCRIPTION`, recherche à 2 critères) : source de
+  `exercices/02_CRUD/exo2.md`, complémentaire de `exo.md` (table unique, source G9).
 
 *(Pas de lien externe pour l'instant — à compléter au fil des recherches personnelles.)*

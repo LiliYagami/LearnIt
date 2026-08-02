@@ -100,7 +100,8 @@ const CURRICULUM = [
         files: [
           { id: "php.cours", label: "Cours", type: "cours", path: "02_Programmation/PHP_MySQL/cours.md" },
           { id: "php.bases", label: "Exos — Bases", type: "exo", path: "02_Programmation/PHP_MySQL/exercices/01_bases/exo.md" },
-          { id: "php.crud", label: "Exos — CRUD", type: "exo", path: "02_Programmation/PHP_MySQL/exercices/02_CRUD/exo.md" },
+          { id: "php.crud", label: "Exos — CRUD (table unique)", type: "exo", path: "02_Programmation/PHP_MySQL/exercices/02_CRUD/exo.md" },
+          { id: "php.crud2", label: "Exos — CRUD (tables liées)", type: "exo", path: "02_Programmation/PHP_MySQL/exercices/02_CRUD/exo2.md" },
           { id: "php.auth", label: "Exos — Authentification", type: "exo", path: "02_Programmation/PHP_MySQL/exercices/03_auth/exo.md" },
           { id: "php.res", label: "Ressources", type: "ressource", path: "02_Programmation/PHP_MySQL/ressources/liens.md" }
         ]
