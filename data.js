@@ -89,6 +89,7 @@ const CURRICULUM = [
           { id: "web.flex", label: "Exos — Flexbox", type: "exo", path: "02_Programmation/HTML_CSS_Bootstrap/exercices/02_css_flexbox/exo.md" },
           { id: "web.grid", label: "Exos — Grid", type: "exo", path: "02_Programmation/HTML_CSS_Bootstrap/exercices/03_css_grid/exo.md" },
           { id: "web.boot", label: "Exos — Bootstrap", type: "exo", path: "02_Programmation/HTML_CSS_Bootstrap/exercices/04_bootstrap/exo.md" },
+          { id: "web.qcm", label: "Exos — QCM bases", type: "exo", path: "02_Programmation/HTML_CSS_Bootstrap/exercices/05_qcm_bases/exo.md" },
           { id: "web.res", label: "Ressources", type: "ressource", path: "02_Programmation/HTML_CSS_Bootstrap/ressources/liens.md" }
         ]
       },
