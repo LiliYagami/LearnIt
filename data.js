@@ -120,6 +120,17 @@ const CURRICULUM = [
           { id: "poo.java", label: "Exos — Notions Java/C++", type: "exo", path: "02_Programmation/POO/exercices/04_java_notions/exo.md" },
           { id: "poo.res", label: "Ressources", type: "ressource", path: "02_Programmation/POO/ressources/liens.md" }
         ]
+      },
+      {
+        id: "laravel",
+        label: "Laravel",
+        icon: "🚀",
+        files: [
+          { id: "laravel.cours", label: "Cours", type: "cours", path: "02_Programmation/Laravel/cours.md" },
+          { id: "laravel.qcm", label: "Exos — QCM", type: "exo", path: "02_Programmation/Laravel/exercices/01_qcm/exo.md" },
+          { id: "laravel.crud", label: "Exos — Projet CRUD", type: "exo", path: "02_Programmation/Laravel/exercices/02_crud_projet/exo.md" },
+          { id: "laravel.res", label: "Ressources", type: "ressource", path: "02_Programmation/Laravel/ressources/liens.md" }
+        ]
       }
     ]
   },
