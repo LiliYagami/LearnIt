@@ -75,6 +75,64 @@ et `categorie`) : c'est suffisant pour l'épreuve, mais ce n'est pas encore de l
 polymorphisme. Les exercices `exercices/02_heritage` et `exercices/03_polymorphisme` proposent le
 refactoring orienté objet complet de ce même cas.
 
+## 3. Passage de paramètres
+
+- **Par valeur** : la fonction reçoit une **copie** — la modifier à l'intérieur ne change rien à
+  l'original. Disponible en Java et en C++.
+- **Par référence** (C++ uniquement, `Type& nom`) : la fonction reçoit un **alias** de la
+  variable d'origine — la modifier à l'intérieur modifie directement l'original, sans copie.
+- **Par adresse/pointeur** (C++ uniquement, `Type* nom`) : la fonction reçoit l'**adresse
+  mémoire** de la variable — il faut déréférencer (`*ptr`) pour lire/écrire la valeur pointée.
+
+> ⚠️ **Piège classique** : en **Java**, il n'existe **que le passage par valeur** — y compris
+> pour les objets, où c'est la **valeur de la référence** (l'adresse de l'objet) qui est copiée,
+> pas l'objet lui-même. Cela donne l'illusion d'un passage par référence (modifier l'objet à
+> l'intérieur de la méthode affecte bien l'original), mais réassigner le paramètre à un nouvel
+> objet, à l'intérieur de la méthode, n'affecte pas la variable appelante. Le C++, lui, propose
+> explicitement les trois modes (`valeur`, `Type&` référence, `Type*` pointeur).
+
+## 4. Exceptions (Java)
+
+```java
+try {
+    // code pouvant lever une exception
+} catch (TypeException e) {
+    // traitement de l'exception
+} finally {
+    // exécuté dans tous les cas (erreur ou non) — libération de ressources typiquement
+}
+```
+
+- `catch` **ne peut pas s'utiliser sans `try`** (l'inverse est vrai aussi : un `try` doit être
+  suivi d'au moins un `catch` ou d'un `finally`).
+- `throws` (dans la signature d'une méthode) déclare qu'une méthode **peut** lever une exception,
+  laissant l'appelant la gérer — à ne pas confondre avec `throw`, qui **lève effectivement**
+  l'exception à l'intérieur du code.
+
+## 5. Classes abstraites vs interfaces
+
+- Une **classe abstraite** peut avoir des attributs, un **constructeur**, des méthodes concrètes
+  ET des méthodes abstraites (sans corps, à implémenter par les sous-classes — voir
+  `02_heritage`, où `tauxMajoreTranche1()` est `virtual ... = 0` en C++).
+- Une classe abstraite **ne peut pas être instanciée directement** (`new Agent(...)` est
+  interdit si `Agent` est abstraite) — seules ses sous-classes concrètes le peuvent.
+- Une **interface** ne définit (historiquement) que des signatures de méthodes, sans état ni
+  constructeur — une classe abstraite est donc un concept **plus riche** qu'une interface, pas
+  interchangeable avec elle.
+
+## 6. Repères Java
+
+- Point d'entrée d'un programme : `public static void main(String[] args)` — signature fixe,
+  à ne pas confondre avec des variantes proches (`int main`, ordre des mots-clés).
+- Le code source Java (`.java`) est compilé en **bytecode** (fichier `.class`), exécuté ensuite
+  par la machine virtuelle (JVM) — c'est ce qui rend un programme Java portable d'une machine à
+  l'autre sans recompilation.
+- Bibliothèques standard courantes : `java.util` (collections, structures de données),
+  `java.awt`/`javax.swing` (interfaces graphiques) — à ne pas confondre avec `iostream`, qui est
+  une bibliothèque **C++**, pas Java.
+
 ## Ressources
 - `Epreuve/PDFs/Rapports/Cours_Complet_SIL_Officiel.pdf` — module 6 (POO).
 - `Epreuve/PDFs/retranscription_epreuves_SIL_p13_20.pdf` — énoncé officiel du cas SNE (Dossier III).
+- `Epreuve/G19/Epreuve_SIL_Specialite_2022.pdf` — Dossier 3 (QCM Java/C++ : passage de
+  paramètres, exceptions, classes abstraites, bytecode) : source des sections 3 à 6.

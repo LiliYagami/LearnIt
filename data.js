@@ -111,6 +111,7 @@ const CURRICULUM = [
           { id: "poo.classes", label: "Exos — Classes", type: "exo", path: "02_Programmation/POO/exercices/01_classes/exo.md" },
           { id: "poo.herit", label: "Exos — Héritage", type: "exo", path: "02_Programmation/POO/exercices/02_heritage/exo.md" },
           { id: "poo.poly", label: "Exos — Polymorphisme", type: "exo", path: "02_Programmation/POO/exercices/03_polymorphisme/exo.md" },
+          { id: "poo.java", label: "Exos — Notions Java/C++", type: "exo", path: "02_Programmation/POO/exercices/04_java_notions/exo.md" },
           { id: "poo.res", label: "Ressources", type: "ressource", path: "02_Programmation/POO/ressources/liens.md" }
         ]
       }
