@@ -66,7 +66,35 @@ Exemple de jeu d'instructions simplifié (registres `R0`-`R3`, mémoire `M[...]`
   d'instructions est plus complexe (plusieurs façons d'encoder la même opération selon où sont
   les valeurs), mais chaque instruction fait davantage de travail.
 
-## 3. Composants internes vs périphériques
+## 3. Stockage, cache et fiabilité
+
+- **Mémoire cache** : mémoire ultra-rapide (SRAM), placée près ou dans le processeur, qui réduit
+  le temps d'attente d'accès à la RAM en gardant les données les plus demandées à portée de
+  main. Hiérarchie **L1** (la plus proche du CPU, la plus rapide, la plus petite) puis **L2**
+  (plus grande, un peu plus lente).
+- **RAID** (*Redundant Array of Independent Disks*) : technologie qui répartit/duplique les
+  données sur plusieurs disques pour qu'un serveur reste **tolérant aux pannes** en cas de
+  défaillance d'un disque.
+- **SSD** : classé dans les mémoires **flash** (NAND), non volatile — à distinguer de la RAM,
+  volatile.
+- **Mémoire swap** : espace réservé sur le disque, utilisé comme extension de la RAM quand
+  celle-ci est saturée (mémoire secondaire d'une instance du système d'exploitation).
+- **Hot-Plug** : possibilité de brancher/débrancher un disque **pendant que la machine reste
+  allumée**, sans l'éteindre.
+- **Bus de stockage** : **IDE/PATA** (ancienne norme, parallèle) et **SATA** (norme actuelle,
+  série) — c'est sur l'un de ces bus que se branchent lecteurs/graveurs CD-DVD et disques.
+- **MMU** (*Memory Management Unit*) : circuit qui gère la **mémoire virtuelle**, traduit les
+  adresses utilisées par les programmes en adresses physiques réelles.
+- **Overclocking** : augmenter la fréquence d'horloge au-delà de sa valeur nominale pour gagner
+  en performance (au prix d'une chauffe accrue).
+- **Multi-cœur** : plusieurs unités de traitement sur un même processeur, pour exécuter des
+  tâches en parallèle plutôt que strictement en séquence.
+
+> ⚠️ **Piège classique d'énoncé** : la mémoire cache n'est **pas** "une partie de la RAM" ni
+> "une mémoire cachée contenant des données confidentielles" — c'est une mémoire **distincte**,
+> plus rapide, qui accélère l'accès du processeur aux données.
+
+## 4. Composants internes vs périphériques
 
 L'architecture d'un micro-ordinateur repose sur une séparation fonctionnelle claire entre deux
 familles d'éléments matériels.
@@ -78,7 +106,7 @@ familles d'éléments matériels.
   données avec l'extérieur (entrée, sortie, communication).
   - Exemples : moniteur (affichage), disque dur (stockage de masse), modem (transmission réseau).
 
-## 4. Métrologie : caractéristiques et unités de mesure
+## 5. Métrologie : caractéristiques et unités de mesure
 
 Chaque élément matériel se caractérise par une grandeur physique précise, mesurée dans une unité
 standardisée. C'est ce lien **élément → caractéristique → unité** qui est systématiquement
@@ -92,13 +120,24 @@ demandé à l'épreuve.
 | Modem | Périphérique | Débit de transmission | Mbits/s (mégabits par seconde) | Vitesse de modulation/démodulation des signaux sur la ligne |
 | Moniteur / écran | Périphérique | Résolution d'affichage | Pixel (px) | Nombre de points lumineux élémentaires composant l'image (ex. 1920×1080) |
 
-## 5. Ce que l'épreuve attend
+## 6. Ce que l'épreuve attend
 
-Le format type du dossier « Architecture des ordinateurs » (Dossier 1 du tronc commun) est un
-tableau à remplir, à partir d'une liste de termes en vrac, avec 4 colonnes : **Élément**,
-**Composant (C) / Périphérique (P)**, **Caractéristique**, **Unité de mesure**. Voir
-`exercices/exo1.md` pour un sujet type et sa correction.
+Deux formats reviennent systématiquement au Dossier 1 (Architecture) du tronc commun :
+- un **tableau à remplir**, à partir d'une liste de termes en vrac, avec 4 colonnes : **Élément**,
+  **Composant (C) / Périphérique (P)**, **Caractéristique**, **Unité de mesure** — voir
+  `exercices/exo1.md`.
+- un **QCM de définitions/associations** (concept ↔ définition, sigle ↔ signification) portant
+  sur le vocabulaire matériel (CPU, RAM, ROM, DMA, bus, registre, antémémoire…) — voir
+  `exercices/exo2.md`.
 
 ## Ressources
 - Rapport officiel de la sous-commission SIL : `Epreuve/PDFs/Rapports/document_31.pdf`
 - Synthèse complète du programme : `Epreuve/PDFs/Rapports/Cours_Complet_SIL_Officiel.pdf` (module 1)
+- `Epreuve/G8/Epreuve_SIL_Tronc_Commun_2022.pdf` + `correction_epreuve_sil_2022.pdf` — QCM
+  Dossier 1 avec corrigé officiel détaillé et expliqué : source principale de la section 3.
+- `Epreuve/G23/REVISIONS_ATO_SIL3_2023.pdf` — Partie 1 (association concepts/définitions,
+  QCM matériel/démarrage) : source de `exercices/exo2.md`.
+- `Epreuve/G24/Epreuve_G24_Systeme_Informatique_Retranscription.pdf` — QCM cache L1/L2, MMU,
+  overclocking, multi-cœur : complète la section 3. ⚠️ Retranscription à la qualité inégale
+  (titre corrompu par l'OCR, numérotation de questions par endroits incohérente) — contenu
+  technique vérifié avant reprise, mais rester prudent en cas de citation directe future.

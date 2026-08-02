@@ -34,8 +34,10 @@ const CURRICULUM = [
         ecue: "CE 2101",
         files: [
           { id: "arch.cours", label: "Cours", type: "cours", path: "01_Fondamentaux/Architecture/cours.md" },
-          { id: "arch.exo1", label: "Exercices", type: "exo", path: "01_Fondamentaux/Architecture/exercices/exo1.md" },
+          { id: "arch.exo1", label: "Exercices — Tableau composants/périphériques", type: "exo", path: "01_Fondamentaux/Architecture/exercices/exo1.md" },
           { id: "arch.corr1", label: "Corrigé", type: "correction", path: "01_Fondamentaux/Architecture/exercices/corrections/exo1_correction.md" },
+          { id: "arch.exo2", label: "Exercices — Vocabulaire matériel", type: "exo", path: "01_Fondamentaux/Architecture/exercices/exo2.md" },
+          { id: "arch.corr2", label: "Corrigé", type: "correction", path: "01_Fondamentaux/Architecture/exercices/corrections/exo2_correction.md" },
           { id: "arch.res", label: "Ressources", type: "ressource", path: "01_Fondamentaux/Architecture/ressources/liens.md" }
         ]
       },
