@@ -56,6 +56,11 @@ Exemple de jeu d'instructions simplifié (registres `R0`-`R3`, mémoire `M[...]`
 | Branchement | `BZERO` / `BNEG` | `BZERO 2` | `PC = 2` si le résultat ALU est nul/négatif |
 | Autre | `NOP` / `HALT` | — | ne rien faire / arrêter le processeur |
 
+**Pipeline** : technique qui découpe l'exécution d'une instruction en plusieurs étapes (fetch,
+decode, execute…) traitées par des étages distincts du processeur, de sorte que **plusieurs
+instructions progressent simultanément**, chacune à une étape différente — augmente le débit
+d'instructions sans augmenter la fréquence d'horloge.
+
 **RISC vs CISC** :
 - **RISC** (*Reduced Instruction Set Computer*) : jeu d'instructions restreint et régulier — les
   opérations ALU travaillent uniquement sur des registres, les accès mémoire sont isolés dans des
@@ -72,6 +77,9 @@ Exemple de jeu d'instructions simplifié (registres `R0`-`R3`, mémoire `M[...]`
   le temps d'attente d'accès à la RAM en gardant les données les plus demandées à portée de
   main. Hiérarchie **L1** (la plus proche du CPU, la plus rapide, la plus petite) puis **L2**
   (plus grande, un peu plus lente).
+- **Hiérarchie de vitesse** (du plus rapide au plus lent) : **SRAM** (cache) > **DRAM** (RAM
+  principale) > **SSD/Flash** > disque dur mécanique (HDD). La SRAM est la plus rapide mais la
+  plus coûteuse par octet — d'où sa réservation aux petites quantités de cache.
 - **RAID** (*Redundant Array of Independent Disks*) : technologie qui répartit/duplique les
   données sur plusieurs disques pour qu'un serveur reste **tolérant aux pannes** en cas de
   défaillance d'un disque.
@@ -94,7 +102,30 @@ Exemple de jeu d'instructions simplifié (registres `R0`-`R3`, mémoire `M[...]`
 > "une mémoire cachée contenant des données confidentielles" — c'est une mémoire **distincte**,
 > plus rapide, qui accélère l'accès du processeur aux données.
 
-## 4. Composants internes vs périphériques
+## 4. Numération et capacité mémoire
+
+**Systèmes de numération** : l'ordinateur travaille en base 2 (binaire), mais l'épreuve teste
+parfois le principe général de numération en base `b` : après le chiffre `b − 1`, on repart à
+`0` en incrémentant la position suivante. Ex. en **base 5** (chiffres `0` à `4`), le nombre qui
+suit `4` est `10` (et non `5`, qui n'existe pas en base 5) — exactement comme `9` est suivi de
+`10` en base 10, ou `1` de `10` en base 2.
+
+**Conversion binaire → décimal** : somme des puissances de 2 des bits à `1`. Ex. `1011₂` =
+`8 + 0 + 2 + 1 = 11₁₀`.
+
+**Capacité d'une mémoire** : déterminée par ses lignes d'adresse et de données.
+- Nombre de cases mémoire adressables = `2^(nombre de fils d'adresse)`.
+- Taille d'une case = nombre de fils de données (en bits).
+- Capacité totale (en octets) = `2^(fils d'adresse) × fils de données / 8`.
+- Exemple : 8 fils d'adresse, 16 fils de données → `2⁸ = 256` cases de 16 bits (2 octets) =
+  `256 × 2 = 512 octets`.
+
+**Unités de capacité (base 2, à ne pas confondre avec les unités décimales du marketing)** :
+- `1 Ko = 2¹⁰ = 1 024 octets`
+- `1 Mo = 2²⁰ = 1 048 576 octets`
+- `1 Go = 2³⁰ = 1 073 741 824 octets`
+
+## 5. Composants internes vs périphériques
 
 L'architecture d'un micro-ordinateur repose sur une séparation fonctionnelle claire entre deux
 familles d'éléments matériels.
@@ -106,7 +137,7 @@ familles d'éléments matériels.
   données avec l'extérieur (entrée, sortie, communication).
   - Exemples : moniteur (affichage), disque dur (stockage de masse), modem (transmission réseau).
 
-## 5. Métrologie : caractéristiques et unités de mesure
+## 6. Métrologie : caractéristiques et unités de mesure
 
 Chaque élément matériel se caractérise par une grandeur physique précise, mesurée dans une unité
 standardisée. C'est ce lien **élément → caractéristique → unité** qui est systématiquement
@@ -120,7 +151,7 @@ demandé à l'épreuve.
 | Modem | Périphérique | Débit de transmission | Mbits/s (mégabits par seconde) | Vitesse de modulation/démodulation des signaux sur la ligne |
 | Moniteur / écran | Périphérique | Résolution d'affichage | Pixel (px) | Nombre de points lumineux élémentaires composant l'image (ex. 1920×1080) |
 
-## 6. Ce que l'épreuve attend
+## 7. Ce que l'épreuve attend
 
 Deux formats reviennent systématiquement au Dossier 1 (Architecture) du tronc commun :
 - un **tableau à remplir**, à partir d'une liste de termes en vrac, avec 4 colonnes : **Élément**,
@@ -141,3 +172,7 @@ Deux formats reviennent systématiquement au Dossier 1 (Architecture) du tronc c
   overclocking, multi-cœur : complète la section 3. ⚠️ Retranscription à la qualité inégale
   (titre corrompu par l'OCR, numérotation de questions par endroits incohérente) — contenu
   technique vérifié avant reprise, mais rester prudent en cas de citation directe future.
+- `Epreuve/G10/Epreuve_Informatique_QCM.pdf` (pipeline, SRAM/DRAM) et
+  `Epreuve/G22/Epreuve_Examen_National_Licence_SIL.pdf` (capacité mémoire, numération base 5,
+  Ko/Go exacts) — QCM généralistes sans corrigé officiel : source de la section 4 et des ajouts
+  pipeline/hiérarchie de vitesse en sections 2-3, réponses construites et vérifiées.
