@@ -60,8 +60,10 @@ const CURRICULUM = [
         ecue: "GLO 2135",
         files: [
           { id: "uml.cours", label: "Cours", type: "cours", path: "01_Fondamentaux/UML/cours.md" },
-          { id: "uml.exo1", label: "Exercices", type: "exo", path: "01_Fondamentaux/UML/exercices/exo1.md" },
+          { id: "uml.exo1", label: "Exercices — Cas SNE", type: "exo", path: "01_Fondamentaux/UML/exercices/exo1.md" },
           { id: "uml.corr1", label: "Corrigé", type: "correction", path: "01_Fondamentaux/UML/exercices/corrections/exo1_correction.md" },
+          { id: "uml.exo2", label: "Exercices — QCM relations", type: "exo", path: "01_Fondamentaux/UML/exercices/exo2.md" },
+          { id: "uml.corr2", label: "Corrigé", type: "correction", path: "01_Fondamentaux/UML/exercices/corrections/exo2_correction.md" },
           { id: "uml.res", label: "Ressources", type: "ressource", path: "01_Fondamentaux/UML/ressources/liens.md" }
         ]
       }
