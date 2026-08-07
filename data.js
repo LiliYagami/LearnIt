@@ -242,7 +242,11 @@ const CURRICULUM = [
         ecue: "NEB 2103",
         files: [
           { id: "xl.cours", label: "Cours", type: "cours", path: "05_Outils_Methodes/Excel/cours.md" },
-          { id: "xl.exo1", label: "Exercices", type: "exo", path: "05_Outils_Methodes/Excel/exercices/exo1.md" },
+          { id: "xl.exo1", label: "Exercices — Dictionnaire des formules (paie, filières)", type: "exo", path: "05_Outils_Methodes/Excel/exercices/exo1.md" },
+          { id: "xl.exo2", label: "Exercices — Facturation, prêts, statistiques", type: "exo", path: "05_Outils_Methodes/Excel/exercices/exo2.md" },
+          { id: "xl.exo3", label: "Exercices — Recopie de formules, crédits, primes", type: "exo", path: "05_Outils_Methodes/Excel/exercices/exo3.md" },
+          { id: "xl.exo4", label: "Exercices — Récapitulatifs, assurance, livraisons, paie", type: "exo", path: "05_Outils_Methodes/Excel/exercices/exo4.md" },
+          { id: "xl.exo5", label: "Exercices — Crédit, ristournes, heures sup, notes, commissions", type: "exo", path: "05_Outils_Methodes/Excel/exercices/exo5.md" },
           { id: "xl.res", label: "Ressources", type: "ressource", path: "05_Outils_Methodes/Excel/ressources/liens.md" }
         ]
       },

@@ -15,7 +15,7 @@ Ce fichier guide Claude Code pour travailler efficacement sur ce projet.
 - **Systèmes** : Linux, Réseaux, Git
 - **Outils** : Excel, Génie logiciel, Méthodologies
 - **Projets** : 3 projets guidés (Blog PHP, Gestion Stock, API)
-- **Examens** : Banque de 40 épreuves (onglet dédié) + Tests QCM auto-corrigés (19 tests / 362 questions, voir §3.4 du `CahierDeCharge.md`)
+- **Examens** : Banque de 46 épreuves (onglet dédié) + Tests QCM auto-corrigés (23 tests / 515 questions, voir §3.4 du `CahierDeCharge.md`)
 
 ### Nature du projet
 - ✅ **Contenu-d'abord** : 90% Markdown (cours, exercices, corrections)
@@ -71,7 +71,7 @@ python -m http.server 8000
 |---------|------|----------|
 | **`data.js`** | **Source de vérité du cursus** — Array `CURRICULUM` qui pilote l'onglet Cours | Tout nouveau fichier cours/exo doit y être déclaré ou il sera invisible |
 | **`epreuves.js`** | Array `EPREUVES` — Banque d'épreuves, regroupée par bloc officiel | Indépendant de `data.js` (deux onglets séparés, décision Phase 4.2) |
-| **`qcm.js`** | Array `QCM_TESTS` — Tests QCM auto-corrigés localement | Sous-ensemble structuré (question/options/bonne(s) réponse(s)) de certaines épreuves de `epreuves.js` ; 19 tests/362 questions, voir `CahierDeCharge.md` §3.4 |
+| **`qcm.js`** | Array `QCM_TESTS` — Tests QCM auto-corrigés localement | Sous-ensemble structuré (question/options/bonne(s) réponse(s)) de certaines épreuves de `epreuves.js` ; 23 tests/515 questions, voir `CahierDeCharge.md` §3.4 |
 | **`script.js`** | Logique complète : storage, tree, progression, reader, Markdown, search, épreuves, QCM | Un seul fichier, 9 sections numérotées — **aucune lib externe** |
 | **`index.html`** | Structure HTML (3 onglets : Cours / Banque d'épreuves / Tests QCM) | Simple : charge data.js/epreuves.js/qcm.js puis script.js via `<script>` tags |
 | **`style.css`** | Thème et mise en page | CSS pur, aucun framework (pas de Bootstrap, Tailwind, etc.) |
@@ -146,6 +146,10 @@ LearnIt/
     │                   des doublons — ne pas en supprimer un en pensant que l'autre suffit)
     ├── PDFs/         → Documents scannés originaux, PAS ENCORE retranscrits (vérifié : aucune
     │                   couche texte via `pdftotext`, sauf `retranscription_epreuves_SIL_p13_20.pdf`)
+    ├── PDFs/ADITIONALPDFs/ → 7 PDF ajoutés le 2026-08-06 (6 sujets HOREB ACADEMY, déjà retranscrits
+    │                   dans `08_Banque_Epreuves/*_horeb_*` + `exo complet excel.pdf`, manuel
+    │                   SoftDom 33p scanné, retranscrit dans `05_Outils_Methodes/Excel/exercices/
+    │                   exo2.md` à `exo5.md` — voir CahierDeCharge.md §6)
     └── PDFs/Rapports/→ Synthèses déjà rédigées à partir du corpus (Cours_Complet_SIL_Officiel.pdf,
                         Rapport_Revision_SIL.pdf, Rapport_Revision_notions_SIL.pdf) + document_31.pdf
                         (le rapport officiel MESRS/DGES/DEPES, scan 24p sans texte — voir CahierDeCharge.md)
@@ -328,7 +332,8 @@ du projet avant le début du nettoyage (filet de sécurité, Phase 0 de `CahierD
 
 - Pratique adoptée pour la suite : un commit par sous-étape du `CahierDeCharge.md`, pour pouvoir
   revenir en arrière facilement pendant la réorganisation.
-- Pas de remote configuré — dépôt local uniquement pour l'instant.
+- Remote configuré : `origin` → `https://github.com/LiliYagami/LearnIt.git`, diffusé sur
+  `https://learnitirgib.netlify.app/`.
 - `localStorage` reste le seul mécanisme qui sauvegarde la **progression de lecture** ; Git ne
   couvre que le contenu versionné sur disque.
 
@@ -367,12 +372,12 @@ Avant de modifier `data.js`, l'arborescence ou `script.js`, vérifier :
 | **Langue** | Français (100%) |
 | **Tech stack** | Vanilla HTML/CSS/JS, aucune dépendance |
 | **Déploiement** | HTTP local (`python -m http.server`) |
-| **Contrôle de version** | Git local, initialisé le 2026-07-30 (commit initial `bdb4994`) |
-| **État du contenu** | Squelette (~99% vide) |
-| **Dernière vérif sync** | 2026-07-31 (`scripts/check-sync.sh`, data.js + epreuves.js ↔ disque) |
+| **Contrôle de version** | Git, initialisé le 2026-07-30 (commit initial `bdb4994`), remote `origin` sur GitHub |
+| **État du contenu** | Squelette pour les fiches de cours (~99% vide) ; Banque d'épreuves (46) et module Excel bien fournis |
+| **Dernière vérif sync** | 2026-08-06 (`scripts/check-sync.sh`, data.js + epreuves.js ↔ disque) |
 
 ---
 
-**Dernière mise à jour** : 31 juillet 2026  
+**Dernière mise à jour** : 6 août 2026  
 **Version Claude Code** : 2.1.220  
 **Auteur** : Light (lightstudy15@gmail.com)

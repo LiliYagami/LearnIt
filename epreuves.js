@@ -95,6 +95,24 @@ const EPREUVES = [
         enonce: "08_Banque_Epreuves/ESSF_5_qcm_uml_sql_web_reseaux_ato/enonce.md",
         corrige: "08_Banque_Epreuves/ESSF_5_qcm_uml_sql_web_reseaux_ato/corrige.md",
         source: "Epreuve/PDFs/ÉCOLE SUPÉRIEURE SAINTE FÉLICITÉ (ESSF)1.pdf (dossier 5)"
+      },
+      {
+        id: "tc_horeb_td1", label: "HOREB — TD 1 : QCM Web, Architecture, Excel, Réseaux", annee: "2026", duree: "2h",
+        enonce: "08_Banque_Epreuves/TC_horeb_td1_technoweb_ato_excel_reseaux/enonce.md",
+        corrige: "08_Banque_Epreuves/TC_horeb_td1_technoweb_ato_excel_reseaux/corrige.md",
+        source: "Epreuve/PDFs/ADITIONALPDFs/SUJET TC TD1 du 4 JUILLET.pdf"
+      },
+      {
+        id: "tc_horeb_td2", label: "HOREB — TD 2 : Web, Architecture (QCM) + Excel, Réseaux (exercices)", annee: "2026", duree: "2h",
+        enonce: "08_Banque_Epreuves/TC_horeb_td2_technoweb_ato_excel_reseaux/enonce.md",
+        corrige: "08_Banque_Epreuves/TC_horeb_td2_technoweb_ato_excel_reseaux/corrige.md",
+        source: "Epreuve/PDFs/ADITIONALPDFs/TD_02_TC SIL.pdf"
+      },
+      {
+        id: "tc_horeb_td3", label: "HOREB — TD 3 : Web, ATO (QCM) + Excel, Réseaux VLSM (exercices)", annee: "2026", duree: "2h",
+        enonce: "08_Banque_Epreuves/TC_horeb_td3_technoweb_ato_excel_reseaux/enonce.md",
+        corrige: "08_Banque_Epreuves/TC_horeb_td3_technoweb_ato_excel_reseaux/corrige.md",
+        source: "Epreuve/PDFs/ADITIONALPDFs/TD_3_TC.pdf"
       }
     ]
   },
@@ -186,6 +204,24 @@ const EPREUVES = [
         enonce: "08_Banque_Epreuves/ESSF_5_qcm_uml_sql_web_reseaux_ato/enonce.md",
         corrige: "08_Banque_Epreuves/ESSF_5_qcm_uml_sql_web_reseaux_ato/corrige.md",
         source: "Epreuve/PDFs/ÉCOLE SUPÉRIEURE SAINTE FÉLICITÉ (ESSF)1.pdf (dossier 2)"
+      },
+      {
+        id: "specialite_horeb_td1", label: "HOREB — TD 1 : Cas « Loisirs & Compagnie » (UML/SQL/POO/Réseaux)", annee: "2026", duree: "5h",
+        enonce: "08_Banque_Epreuves/Specialite_horeb_td1_loisirs_compagnie/enonce.md",
+        corrige: "08_Banque_Epreuves/Specialite_horeb_td1_loisirs_compagnie/corrige.md",
+        source: "Epreuve/PDFs/ADITIONALPDFs/SUJET ES TD1 du 5 JUILLET.pdf"
+      },
+      {
+        id: "specialite_horeb_td2", label: "HOREB — TD 2 : Cas « COOPCAJOU » (MERISE/SQL/POO/Sécurité réseau)", annee: "2026", duree: "5h",
+        enonce: "08_Banque_Epreuves/Specialite_horeb_td2_coopcajou/enonce.md",
+        corrige: "08_Banque_Epreuves/Specialite_horeb_td2_coopcajou/corrige.md",
+        source: "Epreuve/PDFs/ADITIONALPDFs/SUJET ES TD2 du 12 JUILLET.pdf"
+      },
+      {
+        id: "specialite_horeb_td3", label: "HOREB — TD 3 : QCM UML, BDD, POO, Réseaux", annee: "2026", duree: "5h",
+        enonce: "08_Banque_Epreuves/Specialite_horeb_td3_qcm/enonce.md",
+        corrige: "08_Banque_Epreuves/Specialite_horeb_td3_qcm/corrige.md",
+        source: "Epreuve/PDFs/ADITIONALPDFs/SUJET ES TD3 du 19 JUILLET.pdf"
       }
     ]
   },

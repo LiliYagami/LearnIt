@@ -324,3 +324,46 @@ Phase 0 (sécurité git)
   chiffres en indice — signalé question par question dans le corrigé plutôt que forcé.
 - **Bilan cumulé Banque d'épreuves : 40 sujets** (Tronc Commun 14, Spécialité 14, EPP 12),
   vérifié dans l'app sans erreur console après ajout des 20 nouvelles entrées à `epreuves.js`.
+
+### 5.3 Troisième passage — 2026-08-06, PDF `Epreuve/PDFs/ADITIONALPDFs/` (7 fichiers → 6 nouveaux sujets + module Excel enrichi)
+
+- **6 sujets de préparation HOREB ACADEMY** (TD1-3 Tronc Commun, TD1-3 Spécialité, session
+  d'examen national de juillet 2026) : contrairement aux PDF de `G1…G25` et de `PDFs/` racine,
+  ces documents sont des sujets **sans aucun corrigé fourni** (vérifié : aucune occurrence de
+  « corrig/solution », les documents se terminent sur « Bonne réflexion » ou le numéro de page).
+  Les 6 corrigés ont donc été **rédigés intégralement** (pas de retranscription d'un corrigé
+  existant), sur la base des connaissances du domaine (réseaux, architecture, UML/MERISE, SQL,
+  POO, Excel), avec le même souci de signaler les incohérences du sujet plutôt que de les
+  masquer silencieusement (ex. dossier POO de `Specialite_horeb_td3_qcm` intitulé « JAVA » mais
+  portant en réalité sur des notions C++ ; libellé « Class.getInstance() » sans équivalent réel
+  en Java, probable confusion avec `Class.newInstance()`). Deux nécessitaient de rasteriser une
+  page (schémas réseau non capturés par `pdftotext`) via la méthode WinRT déjà validée en
+  Phase 2.3, pour lire les adresses IP exactes des schémas plutôt que de les supposer.
+  → **Bilan cumulé Banque d'épreuves : 46 sujets** (Tronc Commun 17, Spécialité 17, EPP 12).
+- **Portions QCM des 6 sujets structurées dans `qcm.js`** : `tc_horeb_td1` (50 questions, sujet
+  entièrement QCM), `tc_horeb_td2` (35 questions QCM sur les 4 dossiers, le dossier Excel restant
+  un exercice ouvert), `tc_horeb_td3` (20 questions QCM sur 2 des 4 dossiers, Excel et Réseaux
+  restant des exercices ouverts/calculs VLSM), `specialite_horeb_td3` (48 questions, sujet
+  entièrement QCM, dont 2 questions à réponses multiples). → **Bilan cumulé Tests QCM : 23
+  tests / 515 questions** (+153 questions sur les 362 précédentes).
+- **`exo complet excel.pdf`** : contrairement aux 6 PDF ci-dessus, ce fichier n'est pas un sujet
+  d'épreuve mais un **extrait scanné (33 pages, sans couche texte) d'un manuel d'exercices**
+  « Tableur Excel — Applications » (éditeur SoftDom), contenant 21 exercices indépendants
+  (Application 10 à Application 30 — la numérotation du manuel source démarre avant l'extrait
+  fourni). Rasterisé page par page (méthode WinRT) puis transcrit en 4 nouveaux fichiers
+  `05_Outils_Methodes/Excel/exercices/exo2.md` à `exo5.md` (le module n'avait jusque-là qu'un
+  seul exercice, `exo1.md`). Chaque corrigé donne le **dictionnaire des formules** (et non un
+  recalcul manuel de chaque cellule), vérifié contre les valeurs déjà calculées dans le classeur
+  scanné quand elles étaient lisibles. **Deux points signalés plutôt que forcés** : (1) App20
+  (TRANSFINANCE), la dernière ligne de synthèse (« 2 caissières sous 5 000 000 ») ne se recoupe
+  pas avec les totaux visibles sur le scan ; (2) App24, la feuille `PAYE` utilise des matricules
+  préfixés `E` alors que la feuille `ENSEIGNANT` de la même application utilise des matricules
+  préfixés `M` pour la même liste — incohérence du document source, transcrite telle quelle.
+  → Module Excel : 1 → 5 fichiers d'exercices, ~21 nouvelles applications couvrant VPM/VAN/TRI,
+  recherches à double entrée (INDEX/EQUIV, RECHERCHEH), barèmes progressifs par tranches, et
+  recopie de formules (références relatives/absolues/mixtes).
+- Les 6 sujets HOREB + le module Excel ont été vérifiés par contrôles automatisés (`node --check`
+  sur les 3 fichiers de données, recoupement programmatique `epreuveRef` ↔ `epreuves.js`, absence
+  de doublons d'`id`, existence de tous les fichiers `enonce`/`corrige`/`path` référencés,
+  validité des indices `correct[]` de `qcm.js`) plutôt qu'en navigateur : l'extension Chrome
+  n'était pas connectée dans cette session pour une vérification visuelle directe.
